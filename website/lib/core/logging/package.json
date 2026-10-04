@@ -5,12 +5,12 @@
   "description": "Exports functionality for handling logging functionality",
   "main": "src/index",
   "scripts": {
-    "test": "jest",
-    "test:ci": "jest --ci --coverage"
+    "test": "vitest run",
+    "test:ci": "vitest run --coverage"
   },
   "devDependencies": {
-    "@types/jest": "^30.0.0",
-    "jest": "^30.4.2",
-    "ts-jest": "^29.4.11"
+    "@vitest/coverage-v8": "^5.0.3",
+    "vite": "^8.0.0",
+    "vitest": "^5.0.3"
   }
 }
