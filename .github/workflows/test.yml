@@ -33,22 +33,30 @@ jobs:
         run: cd website && DATABASE_URL="postgresql://user:pass@localhost:5432/db" yarn workspace @whitelotus/back-api-crosslex exec prisma generate
 
       - name: Run tests with coverage 🧪
+        # Calls the root `test` script rather than spelling out the
+        # `workspaces foreach` fan-out here, so the `--exclude .` that
+        # script carries applies to CI too. Without that exclude, foreach
+        # also runs the ROOT workspace's `test` script — which is itself a
+        # fan-out — so every package got a second, concurrent run writing
+        # to the same coverage directory. Jest let the two processes
+        # silently overwrite each other's reports; Vitest locks the
+        # directory and fails the job outright, which is how this was
+        # found. One definition, one run per package.
+        #
         # Appends --coverage to each workspace's own `test` script rather
         # than switching to `test:ci` — the backend's `test:ci` has
         # different semantics (runs e2e too, needs `migrate:test-db`
         # against a live Postgres this job doesn't provision), while its
         # `test` script (`vitest run --project unit`) is already correctly
-        # scoped for a DB-less CI run. `workspaces foreach ... run test`
-        # passes trailing args straight through to each package's script,
-        # so this becomes `vitest run --coverage` for frontend packages and
-        # `vitest run --project unit --coverage` for the backend.
+        # scoped for a DB-less CI run. Trailing args pass straight through
+        # to each package's script, so this becomes `vitest run --coverage`
+        # for frontend packages and `vitest run --project unit --coverage`
+        # for the backend.
         #
-        # --coverage is valid for both Jest and Vitest, which is why this
-        # step needed no change during the Jest -> Vitest migration.
         # sites/crosslex-next is the one package with no runner at all: its
         # `test` script just echoes that tests are not implemented and
         # exits 0, so the fan-out still reaches it without failing.
-        run: cd website && yarn workspaces foreach --worktree --parallel run test --coverage
+        run: cd website && yarn test --coverage
 
       - name: Report coverage 📊
         # Self-hosted (getsentry/coverage-action): no external account,
