@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "jest",
-    "test:ci": "jest --ci --coverage",
+    "test": "vitest run",
+    "test:ci": "vitest run --coverage",
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview"
@@ -22,18 +22,17 @@
     "react-dom": "18.3.1"
   },
   "devDependencies": {
-    "@types/jest": "^30.0.0",
     "@types/react": "18.3.5",
     "@types/react-dom": "18.3.0",
-    "@vitejs/plugin-react": "^4.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/coverage-v8": "^5.0.3",
     "autoprefixer": "10.4.15",
-    "jest": "^30.4.2",
-    "jest-environment-jsdom": "^30.4.1",
+    "jsdom": "^27.0.0",
     "postcss": "^8.4.39",
     "tailwindcss": "3.4.1",
-    "ts-jest": "^29.4.11",
     "typescript": "5.5.4",
-    "vite": "^5.4.0",
-    "vite-plugin-pwa": "^1.3.0"
+    "vite": "^8.0.0",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.0.3"
   }
 }
