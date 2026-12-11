@@ -1,3 +1,9 @@
+import {
+  describe,
+  it,
+  expect,
+  beforeEach,
+} from 'vitest';
 import { Test, TestingModule } from '@nestjs/testing';
 import { WordsService } from './words.service';
 

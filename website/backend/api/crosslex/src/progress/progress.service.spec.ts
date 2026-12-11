@@ -1,3 +1,11 @@
+import {
+  describe,
+  it,
+  expect,
+  beforeEach,
+  vi,
+  type Mock,
+} from 'vitest';
 import { NotFoundException } from '@nestjs/common';
 
 import { ProgressService } from './progress.service';
@@ -5,19 +13,19 @@ import type { PrismaService } from '../prisma/prisma.service';
 
 describe('ProgressService', () => {
   let prisma: {
-    exercise: { findUnique: jest.Mock };
-    exerciseEvent: { create: jest.Mock };
-    wordProgress: { upsert: jest.Mock; findMany: jest.Mock };
-    $transaction: jest.Mock;
+    exercise: { findUnique: Mock };
+    exerciseEvent: { create: Mock };
+    wordProgress: { upsert: Mock; findMany: Mock };
+    $transaction: Mock;
   };
   let service: ProgressService;
 
   beforeEach(() => {
     prisma = {
-      exercise: { findUnique: jest.fn() },
-      exerciseEvent: { create: jest.fn() },
-      wordProgress: { upsert: jest.fn(), findMany: jest.fn() },
-      $transaction: jest.fn((ops: Promise<unknown>[]) => Promise.all(ops)),
+      exercise: { findUnique: vi.fn() },
+      exerciseEvent: { create: vi.fn() },
+      wordProgress: { upsert: vi.fn(), findMany: vi.fn() },
+      $transaction: vi.fn((ops: Promise<unknown>[]) => Promise.all(ops)),
     };
 
     service = new ProgressService(prisma as unknown as PrismaService);

@@ -1,19 +1,27 @@
 import {
+  describe,
+  it,
+  expect,
+  beforeEach,
+  vi,
+  type Mock,
+} from 'vitest';
+import {
   BadRequestException,
   ConflictException,
   UnauthorizedException,
 } from '@nestjs/common';
 import * as argon2 from 'argon2';
 
-// argon2's real exports are frozen (jest.spyOn can't redefine them), and
+// argon2's real exports are frozen (vi.spyOn can't redefine them), and
 // the no-enumeration test below needs to assert verify() actually ran —
 // not just that the two rejection paths produce the same error. Mocking
-// the whole module with a jest.fn() wrapping the real implementation
+// the whole module with a vi.fn() wrapping the real implementation
 // keeps every other test's hashing/verification genuinely real while
 // making just this one call trackable.
-jest.mock('argon2', () => {
-  const actual = jest.requireActual('argon2');
-  return { ...actual, verify: jest.fn(actual.verify) };
+vi.mock('argon2', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('argon2')>();
+  return { ...actual, verify: vi.fn(actual.verify) };
 });
 
 import { AuthService } from './auth.service';
@@ -29,23 +37,23 @@ const FAKE_TOKEN_PAIR = {
 
 describe('AuthService', () => {
   let prisma: {
-    user: { create: jest.Mock; findUnique: jest.Mock };
+    user: { create: Mock; findUnique: Mock };
   };
   let tokenService: {
-    issueTokenPair: jest.Mock;
-    rotateRefreshToken: jest.Mock;
-    revokeFamilyByRawToken: jest.Mock;
+    issueTokenPair: Mock;
+    rotateRefreshToken: Mock;
+    revokeFamilyByRawToken: Mock;
   };
   let service: AuthService;
 
   beforeEach(async () => {
     prisma = {
-      user: { create: jest.fn(), findUnique: jest.fn() },
+      user: { create: vi.fn(), findUnique: vi.fn() },
     };
     tokenService = {
-      issueTokenPair: jest.fn().mockResolvedValue(FAKE_TOKEN_PAIR),
-      rotateRefreshToken: jest.fn().mockResolvedValue(FAKE_TOKEN_PAIR),
-      revokeFamilyByRawToken: jest.fn().mockResolvedValue(undefined),
+      issueTokenPair: vi.fn().mockResolvedValue(FAKE_TOKEN_PAIR),
+      rotateRefreshToken: vi.fn().mockResolvedValue(FAKE_TOKEN_PAIR),
+      revokeFamilyByRawToken: vi.fn().mockResolvedValue(undefined),
     };
 
     service = new AuthService(
@@ -161,7 +169,7 @@ describe('AuthService', () => {
       // This is the actual no-enumeration mechanism: skipping verify() for a
       // nonexistent user would make the two rejection paths take
       // measurably different time, leaking which one occurred.
-      (argon2.verify as jest.Mock).mockClear();
+      (argon2.verify as Mock).mockClear();
       prisma.user.findUnique.mockResolvedValue(null);
 
       await expect(
