@@ -1,3 +1,12 @@
+import {
+  describe,
+  it,
+  expect,
+  beforeEach,
+  afterEach,
+  vi,
+  type Mock,
+} from 'vitest';
 import { createHash } from 'node:crypto';
 import { UnauthorizedException } from '@nestjs/common';
 
@@ -24,27 +33,27 @@ function makeRow(overrides: Partial<Record<string, unknown>> = {}) {
 }
 
 describe('TokenService', () => {
-  let jwt: { sign: jest.Mock };
+  let jwt: { sign: Mock };
   let prisma: {
     refreshToken: {
-      create: jest.Mock;
-      findUnique: jest.Mock;
-      updateMany: jest.Mock;
+      create: Mock;
+      findUnique: Mock;
+      updateMany: Mock;
     };
   };
-  let configService: { get: jest.Mock };
+  let configService: { get: Mock };
   let service: TokenService;
 
   beforeEach(() => {
-    jwt = { sign: jest.fn().mockReturnValue('signed.access.token') };
+    jwt = { sign: vi.fn().mockReturnValue('signed.access.token') };
     prisma = {
       refreshToken: {
-        create: jest.fn().mockResolvedValue(undefined),
-        findUnique: jest.fn(),
-        updateMany: jest.fn(),
+        create: vi.fn().mockResolvedValue(undefined),
+        findUnique: vi.fn(),
+        updateMany: vi.fn(),
       },
     };
-    configService = { get: jest.fn().mockReturnValue(undefined) };
+    configService = { get: vi.fn().mockReturnValue(undefined) };
 
     service = new TokenService(
       jwt as never,
@@ -57,7 +66,7 @@ describe('TokenService', () => {
   // ones (a no-op then) — guarantees no leakage into a later test if an
   // assertion throws before a test's own cleanup would have run.
   afterEach(() => {
-    jest.useRealTimers();
+    vi.useRealTimers();
   });
 
   describe('issueTokenPair', () => {
@@ -100,7 +109,7 @@ describe('TokenService', () => {
       // Jest fake timers freeze Date itself, not just setTimeout/setInterval,
       // so both reads land on the identical instant regardless of how long
       // the actual async work takes.
-      jest.useFakeTimers();
+      vi.useFakeTimers();
       const before = Date.now();
 
       const { refreshTokenExpiresAt } = await service.issueTokenPair('user-1');
@@ -111,7 +120,7 @@ describe('TokenService', () => {
 
     it('honors REFRESH_TOKEN_TTL_DAYS when set', async () => {
       configService.get.mockReturnValue('7');
-      jest.useFakeTimers();
+      vi.useFakeTimers();
       const before = Date.now();
 
       const { refreshTokenExpiresAt } = await service.issueTokenPair('user-1');

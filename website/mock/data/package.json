@@ -5,15 +5,15 @@
   "main": "src/index",
   "description": "Exports structured mock data to be used for testing and storybook",
   "scripts": {
-    "test": "jest",
-    "test:ci": "jest --ci --coverage"
+    "test": "vitest run",
+    "test:ci": "vitest run --coverage"
   },
   "dependencies": {
     "@whitelotus/common-crosslex-view": "*"
   },
   "devDependencies": {
-    "@types/jest": "^30.0.0",
-    "jest": "^30.4.2",
-    "ts-jest": "^29.4.11"
+    "@vitest/coverage-v8": "^5.0.3",
+    "vite": "^8.0.0",
+    "vitest": "^5.0.3"
   }
 }

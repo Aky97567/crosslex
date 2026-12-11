@@ -1,3 +1,12 @@
+import {
+  describe,
+  test,
+  expect,
+  beforeEach,
+  afterEach,
+  vi,
+  type MockInstance,
+} from 'vitest';
 import { WordIntroModule, WordContextModule, MeaningGuessQuestionModule } from '@whitelotus/common-crosslex-view';
 import { pickNextCard, generateExerciseData, generateExerciseDataSafe, SessionSnapshot } from './sessionAlgorithm';
 import { WordsSeenStore } from './sessionStorage';
@@ -40,12 +49,12 @@ const baseSession = (overrides: Partial<SessionSnapshot> = {}): SessionSnapshot 
 });
 
 describe('pickNextCard', () => {
-  let mathRandom: jest.SpiedFunction<typeof Math.random>;
+  let mathRandom: MockInstance<typeof Math.random>;
   // Re-spy fresh each test: mockRestore() fully detaches the previous spy
   // from Math.random, so reusing one spy instance across tests via
   // mockReturnValue() after a restore silently falls through to the real
   // (non-deterministic) Math.random.
-  beforeEach(() => { mathRandom = jest.spyOn(Math, 'random'); });
+  beforeEach(() => { mathRandom = vi.spyOn(Math, 'random'); });
   afterEach(() => mathRandom.mockRestore());
 
   test('cold start (no stats at all) always introduces a word', () => {
@@ -91,7 +100,7 @@ describe('pickNextCard', () => {
 
   test('weights review picks toward lower accuracy / longer-unseen words', () => {
     const now = 1_000_000;
-    jest.spyOn(Date, 'now').mockReturnValue(now);
+    vi.spyOn(Date, 'now').mockReturnValue(now);
     const sessionDurationMs = 300_000;
     const wordData: Fixture = {
       low: { content: { moduleType: 'content', modules: [wordIntro()] } },
@@ -109,7 +118,7 @@ describe('pickNextCard', () => {
     const session = baseSession({ sessionDurationMs });
     const result = pickNextCard(['low', 'high'], wordStats, session, 'balanced', wordData);
     expect(result.wordKey).toBe('high');
-    jest.spyOn(Date, 'now').mockRestore();
+    vi.spyOn(Date, 'now').mockRestore();
   });
 
   test('typeTheWord only becomes selectable once round(count * accuracy) >= 3', () => {

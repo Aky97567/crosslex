@@ -3,9 +3,24 @@ export type ChangelogEntry = {
   returningUser: { heading: string; body: string; changes: string[] };
 };
 
-export const CURRENT_BUILD_ID = 'alpha-2026-10-01-auto-advance';
+export const CURRENT_BUILD_ID = 'alpha-2026-12-11-tooling-upgrade';
 
 export const CHANGELOG: Record<string, ChangelogEntry> = {
+  'alpha-2026-12-11-tooling-upgrade': {
+    newUser: {
+      heading: "You're testing Crosslex Alpha",
+      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      cta: "Let's go →",
+    },
+    returningUser: {
+      heading: "You're back — something's new",
+      body: 'Housekeeping build — nothing in the learning flow has changed.',
+      changes: [
+        'Under the hood: the test and build tooling behind Crosslex was upgraded. No exercise, word or setting behaves differently.',
+        'If you use Crosslex as an installed app on your phone, it may refresh itself once on this build — the offline cache was rebuilt as part of the upgrade.',
+      ],
+    },
+  },
   'alpha-2026-10-01-auto-advance': {
     newUser: {
       heading: "You're testing Crosslex Alpha",

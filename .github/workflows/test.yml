@@ -33,16 +33,30 @@ jobs:
         run: cd website && DATABASE_URL="postgresql://user:pass@localhost:5432/db" yarn workspace @whitelotus/back-api-crosslex exec prisma generate
 
       - name: Run tests with coverage 🧪
+        # Calls the root `test` script rather than spelling out the
+        # `workspaces foreach` fan-out here, so the `--exclude .` that
+        # script carries applies to CI too. Without that exclude, foreach
+        # also runs the ROOT workspace's `test` script — which is itself a
+        # fan-out — so every package got a second, concurrent run writing
+        # to the same coverage directory. Jest let the two processes
+        # silently overwrite each other's reports; Vitest locks the
+        # directory and fails the job outright, which is how this was
+        # found. One definition, one run per package.
+        #
         # Appends --coverage to each workspace's own `test` script rather
         # than switching to `test:ci` — the backend's `test:ci` has
         # different semantics (runs e2e too, needs `migrate:test-db`
         # against a live Postgres this job doesn't provision), while its
-        # `test` script (`jest --selectProjects unit`) is already correctly
-        # scoped for a DB-less CI run. `workspaces foreach ... run test`
-        # passes trailing args straight through to each package's script,
-        # so this becomes `jest --coverage` for frontend packages and
-        # `jest --selectProjects unit --coverage` for the backend.
-        run: cd website && yarn workspaces foreach --worktree --parallel run test --coverage
+        # `test` script (`vitest run --project unit`) is already correctly
+        # scoped for a DB-less CI run. Trailing args pass straight through
+        # to each package's script, so this becomes `vitest run --coverage`
+        # for frontend packages and `vitest run --project unit --coverage`
+        # for the backend.
+        #
+        # sites/crosslex-next is the one package with no runner at all: its
+        # `test` script just echoes that tests are not implemented and
+        # exits 0, so the fan-out still reaches it without failing.
+        run: cd website && yarn test --coverage
 
       - name: Report coverage 📊
         # Self-hosted (getsentry/coverage-action): no external account,
@@ -54,8 +68,16 @@ jobs:
         # compares the combined total against the base branch. No JUnit
         # XML is produced anywhere in this repo, so enable-tests is off —
         # coverage only. `if: always()` so a result still posts even if a
-        # test step failed (jest writes its coverage report regardless of
+        # test step failed (Vitest writes its coverage report regardless of
         # pass/fail).
+        #
+        # Note on reading the diff this posts: every package now reports a
+        # denominator, including the ones with no test files, because the
+        # shared vitest.config.base.mts sets coverage.include. Jest only
+        # ever reported files a test actually imported, so a PR that
+        # changes which packages report at all will show a large
+        # percentage swing that is a change in measurement, not in how
+        # well the code is covered.
         if: always()
         uses: getsentry/coverage-action@0.3.8
         with:
