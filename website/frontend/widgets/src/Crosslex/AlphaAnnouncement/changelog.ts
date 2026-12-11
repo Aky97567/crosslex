@@ -3,9 +3,26 @@ export type ChangelogEntry = {
   returningUser: { heading: string; body: string; changes: string[] };
 };
 
-export const CURRENT_BUILD_ID = 'alpha-2026-12-11-tooling-upgrade';
+export const CURRENT_BUILD_ID = 'alpha-2026-12-11-tailwind-v4';
 
 export const CHANGELOG: Record<string, ChangelogEntry> = {
+  'alpha-2026-12-11-tailwind-v4': {
+    newUser: {
+      heading: "You're testing Crosslex Alpha",
+      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      cta: "Let's go →",
+    },
+    returningUser: {
+      heading: "You're back — something's new",
+      body: 'A few small visual details that were silently missing are now showing.',
+      changes: [
+        'Fix: badge icons and the session progress bar are now properly round — the rounding was specified all along but never actually rendered',
+        'Fix: streak and badge tips sit tighter now, with the line spacing they were always meant to have',
+        'Fix: the blank in "Fill in the Blank" keeps a minimum width, so short answers no longer collapse the gap to almost nothing',
+        'Fix: the separator lines in "Type the word" are now visible',
+      ],
+    },
+  },
   'alpha-2026-12-11-tooling-upgrade': {
     newUser: {
       heading: "You're testing Crosslex Alpha",

@@ -1,4 +1,5 @@
 import type { StorybookConfig } from '@storybook/react-vite';
+import tailwindcss from '@tailwindcss/vite';
 import { dirname, join, resolve } from 'path';
 
 const config: StorybookConfig = {
@@ -28,10 +29,11 @@ const config: StorybookConfig = {
   async viteFinal(config) {
     const { mergeConfig } = await import('vite');
     return mergeConfig(config, {
+      plugins: [tailwindcss()],
       resolve: {
         alias: {
           '@whitelotus/common-crosslex-view': resolve(__dirname, '../../../common/crosslex/view/src'),
-          '@whitelotus/config-tailwindcss': resolve(__dirname, '../../../config/tailwindcss'),
+          '@whitelotus/config-tailwindcss': resolve(__dirname, '../../../config/tailwind'),
           '@whitelotus/front-entities': resolve(__dirname, '../../../frontend/entities/src'),
           '@whitelotus/front-features': resolve(__dirname, '../../../frontend/features/src'),
           '@whitelotus/front-pages-next': resolve(__dirname, '../../../frontend/pages-next/src'),

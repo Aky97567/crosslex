@@ -1,10 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import path from 'path';
 import { elevenLabsProxyPlugin } from './server/elevenLabsProxy';
 
 export default defineConfig({
-  plugins: [react(), elevenLabsProxyPlugin()],
+  plugins: [react(), tailwindcss(), elevenLabsProxyPlugin()],
   resolve: {
     alias: {
       '@whitelotus/common-crosslex-view': path.resolve(__dirname, '../../common/crosslex/view/src'),

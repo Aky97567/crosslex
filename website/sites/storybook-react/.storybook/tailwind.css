@@ -1,0 +1,8 @@
+/* Storybook's Tailwind entry. Replaces the v3-only `tailwindcss/tailwind.css`
+ * import, which does not exist in v4. Pulls in Tailwind plus the shared theme
+ * through one import. */
+@import "@whitelotus/config-tailwindcss/theme.css";
+
+/* v3 `content` globs, relative to this file. */
+@source "../../../frontend/**/src/**/*.{js,ts,jsx,tsx}";
+@source "../**/*.{js,ts,jsx,tsx}";

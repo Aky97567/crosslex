@@ -1,4 +1,4 @@
-import 'tailwindcss/tailwind.css';
+import './tailwind.css';
 import { useEffect } from 'react';
 
 export const parameters = {

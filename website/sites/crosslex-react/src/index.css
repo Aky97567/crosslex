@@ -1,3 +1,9 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Pulls in Tailwind itself plus the shared theme — one import, so a missing
+ * import fails loudly (no utilities at all) rather than silently. */
+@import "@whitelotus/config-tailwindcss/theme.css";
+
+/* v3 `content` globs, relative to this file. */
+@source "../index.html";
+@source "./**/*.{ts,tsx}";
+@source "../../../frontend/**/*.{ts,tsx}";
+@source "../../../common/**/*.{ts,tsx}";

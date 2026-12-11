@@ -29,7 +29,7 @@ const Card: FC<CardProps> = ({
           {needClose && (
             <button
               onClick={onClose}
-              className="hover:text-brand focus:outline-none text-text"
+              className="hover:text-brand focus:outline-hidden text-text"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
