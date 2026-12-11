@@ -1,4 +1,12 @@
 import {
+  describe,
+  test,
+  expect,
+  beforeEach,
+  afterEach,
+  vi,
+} from 'vitest';
+import {
   recordSessionForStreak,
   readStreak,
   hasSessionToday,
@@ -23,14 +31,14 @@ import {
 
 beforeEach(() => {
   localStorage.clear();
-  jest.useFakeTimers();
+  vi.useFakeTimers();
 });
 
 afterEach(() => {
-  jest.useRealTimers();
+  vi.useRealTimers();
 });
 
-const setNow = (isoDate: string) => jest.setSystemTime(new Date(`${isoDate}T12:00:00`));
+const setNow = (isoDate: string) => vi.setSystemTime(new Date(`${isoDate}T12:00:00`));
 
 describe('streak', () => {
   test('readStreak returns null when nothing has been recorded yet', () => {
@@ -209,7 +217,7 @@ describe('healWordsSeen', () => {
   });
 
   test('is a no-op (same reference, no write) when every entry is still in the pool', () => {
-    const setItemSpy = jest.spyOn(Storage.prototype, 'setItem');
+    const setItemSpy = vi.spyOn(Storage.prototype, 'setItem');
     writeWordsSeen({ a: { count: 1, accuracy: 1, lastSeen: 0 } });
     setItemSpy.mockClear();
     const result = healWordsSeen(['a', 'b']);
