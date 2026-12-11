@@ -1,7 +1,7 @@
 import { defineConfig } from 'vitest/config';
 
-// Shared Vitest config, mirroring jest.config.base.js's role: every
-// package's own vitest.config.ts extends this via mergeConfig.
+// Shared Vitest config: every package's own vitest.config.mts extends this
+// via mergeConfig. Replaces the jest.config.base.js this migration removed.
 //
 // coverage.include is the reason this migration exists — Vitest reports a
 // 0%-filled coverage entry for every file matching `include`, even in a
