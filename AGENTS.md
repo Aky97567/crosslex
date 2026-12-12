@@ -14,12 +14,10 @@ All commands run from `website/`.
 # Dev servers
 yarn dev:crosslex-react  # Main app (Vite React SPA)
 yarn dev:crosslex-next   # Next.js app (legacy)
-yarn dev:storybook-next  # Next.js Storybook (port 6006)
 yarn dev:storybook-react # React/Vite Storybook (port 6007)
 
 # Builds
 yarn build:crosslex-react   # Build React SPA (deployed to GitHub Pages)
-yarn build:storybook-next   # Build Next.js Storybook
 yarn build:storybook-react  # Build React/Vite Storybook
 yarn workspace @whitelotus/crosslex-next build   # Production build of Next.js app (legacy)
 yarn workspace @whitelotus/crosslex-next lint    # Lint Next.js app (legacy)
@@ -61,8 +59,7 @@ The monorepo follows a layered frontend architecture (Feature-Sliced Design):
 website/
 ├── sites/crosslex-react/   # Main app (Vite React SPA, deployed to GitHub Pages)
 ├── sites/crosslex-next/    # Next.js app (legacy, pages router)
-├── sites/storybook-next/   # Next.js Storybook (port 6006, deployed to GitHub Pages)
-├── sites/storybook-react/  # React/Vite Storybook (port 6007)
+├── sites/storybook-react/  # React/Vite Storybook (port 6007, deployed to GitHub Pages under /storybook)
 ├── frontend/
 │   ├── entities/         # Domain entities (data + UI)
 │   ├── features/         # User-facing features
@@ -75,7 +72,7 @@ website/
 │   ├── core/             # logging, perf, types
 │   ├── external/next/    # Next.js server bindings
 │   └── system/           # app-tier and runtime utilities
-├── config/tailwind/      # Shared Tailwind config
+├── config/tailwind/      # Shared Tailwind theme (theme.css, CSS-first)
 └── mock/data/            # Mock data for tests and Storybook
 ```
 
@@ -85,7 +82,7 @@ website/
 
 **TypeScript**: Strict mode everywhere (`noImplicitAny`, `noUnusedLocals`, `noUnusedParameters`). Base config at `website/tsconfig.base.json`; each package extends it.
 
-**Styling**: Tailwind CSS with a shared config at `config/tailwind/tailwind.config.js`. Prettier is set to 80-char width, single quotes, trailing commas.
+**Styling**: Tailwind CSS v4, CSS-first. The single source of truth is `config/tailwind/theme.css`, which each site pulls in with one `@import "@whitelotus/config-tailwindcss/theme.css"` plus its own `@source` globs. There is no `tailwind.config.js` anywhere in the repo, and no PostCSS config — the Vite builds use `@tailwindcss/vite`. Prettier is set to 80-char width, single quotes, trailing commas.
 
 **Package naming & layout**: workspace directories follow `<layer>/<product>` (e.g. `backend/runtime/crosslex`, `backend/api/crosslex`, `common/crosslex/view`). Product-specific packages always carry the product qualifier — backends are named for the product/domain they serve, never for a consuming client or repo. Package names follow `@whitelotus/<layer>-<rest>` (`back-*`, `front-*`, `common-*`, `lib-*`, `config-*`) — match the existing aliases in `tsconfig.base.json`.
 
@@ -93,14 +90,14 @@ website/
 
 **IMPORTANT — `front-shared` has two index files**: When adding a new export to `frontend/shared/src/UI/`, update BOTH `frontend/shared/src/UI/index.ts` AND `frontend/shared/src/index.ts` (the root index has an explicit named list). Missing the root index causes build failures in consuming packages.
 
-**IMPORTANT — custom Tailwind scale**: This project overrides almost every default Tailwind scale. Before using any utility class, read `config/tailwind/tailwind.config.js` to check the actual values. Key overrides:
-- `fontSize`: `text-sm` = 1rem (16px), `text-md` = 1.555rem (~25px), `text-lg` = 2.111rem (~34px) — these are NOT standard Tailwind sizes
-- `spacing`: 5=2px, 10=4px, 15=6px, 20=8px, 30=12px, 40=16px, 50=24px, 60=32px — unitless numbers, not rems
-- `screens`: sm=375px, md=768px, lg=992px, xl=1280px
+**IMPORTANT — custom Tailwind scale**: This project *replaces* (not extends) almost every default Tailwind scale, so stock utilities like `mb-6`, `gap-8` or `text-base` compile to **no CSS at all** and fail silently. Before using any utility class, read `config/tailwind/theme.css` to check the actual values. Each replaced scale is cleared with `--<namespace>-*: initial` before redefinition, so anything absent from that file does not exist. Key overrides:
+- `--text-*` (fontSize): `text-sm` = 1rem (16px), `text-md` = 1.555rem (~25px), `text-lg` = 2.111rem (~34px) — these are NOT standard Tailwind sizes
+- `--spacing-*`: 5=2px, 10=4px, 15=6px, 20=8px, 30=12px, 40=16px, 50=24px, 60=32px — unitless numbers, not rems
+- `--breakpoint-*` (screens): sm=375px, md=768px, lg=992px, xl=1280px
 
 ## CI
 
-GitHub Actions (`.github/workflows/publish.yml`) builds `crosslex-react` and deploys it to GitHub Pages on push to `main`. The `VITE_BASE` env var is set to `/crosslex/` in CI so asset paths resolve correctly under the GitHub Pages subpath.
+GitHub Actions (`.github/workflows/publish.yml`) builds `crosslex-react` plus `storybook-react` (copied into `dist/storybook`) and deploys both to GitHub Pages on push to `main`. The `VITE_BASE` env var is set to `/crosslex/` in CI so asset paths resolve correctly under the GitHub Pages subpath.
 
 ## FSD Component Rules
 
