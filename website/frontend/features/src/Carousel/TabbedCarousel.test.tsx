@@ -72,13 +72,12 @@ describe('TabbedCarousel', () => {
     expect(container.querySelector('.scrollbar-hidden')).toBeTruthy();
   });
 
-  // NOTE: `flex-shrink-0` is asserted deliberately. Tailwind v4 lists it as
-  // removed in favour of `shrink-0`, so the v4 migration is expected to
-  // rewrite these. If this assertion fails, confirm it became `shrink-0`
-  // rather than being dropped.
+  // NOTE: `shrink-0` is asserted deliberately. Tailwind v4 removed
+  // `flex-shrink-0` in favour of `shrink-0`, so the v4 migration rewrote
+  // these. If this assertion fails, confirm the class was not dropped.
   it('stops tab buttons from shrinking', () => {
     renderCarousel();
 
-    expect(screen.getByText('Meaning').className).toContain('flex-shrink-0');
+    expect(screen.getByText('Meaning').className).toContain('shrink-0');
   });
 });
