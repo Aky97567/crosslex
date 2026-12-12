@@ -1,5 +1,19 @@
 # Crosslex: The Advanced Vocabulary Trainer
 
+[![Tests](https://github.com/Aky97567/crosslex/actions/workflows/test.yml/badge.svg)](https://github.com/Aky97567/crosslex/actions/workflows/test.yml)
+[![Deploy](https://github.com/Aky97567/crosslex/actions/workflows/publish.yml/badge.svg)](https://github.com/Aky97567/crosslex/actions/workflows/publish.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FAky97567%2Fcrosslex%2Fbadges%2Fcoverage.json)](https://github.com/Aky97567/crosslex/actions/workflows/test.yml)
+[![Live](https://img.shields.io/badge/live-crosslex.app-0b7285)](https://crosslex.app)
+
+German vocabulary for adults actually living in Germany — the words a
+Bürgeramt appointment, a lease or a doctor's visit demands, not the ones a
+textbook starts with. Crosslex serves CEFR-levelled A1–B2 vocabulary through
+short sessions that choose each exercise from your own answer history, so
+words you keep missing come back sooner and words you've mastered stop
+taking up time.
+
+**Live at [crosslex.app](https://crosslex.app)** · currently in alpha.
+
 ## Table of Contents
 
 - [Project Overview](#project-overview)
@@ -18,14 +32,39 @@
 
 ## Project Overview
 
-Crosslex is an innovative language learning platform built with Vite + React, focusing on vocabulary expansion and improvement of language skills. It utilizes a monorepo structure managed with Yarn workspaces.
+Crosslex is a German vocabulary trainer aimed at adults who need the language
+for daily life in Germany rather than for an exam. A session mixes word
+introductions with four exercise types — multiple-choice meaning, fill-in-the-blank
+in context, word definition, and typing the word from memory — and the
+scheduler decides at each step whether to introduce a new word or review an
+existing one, weighted by how accurately and how recently you answered it.
 
-Our platform aims to provide an engaging and effective way for users to enhance their vocabulary. It offers personalized learning experiences, adaptive difficulty, and comprehensive progress tracking.
+Content is levelled A1–B2 and tagged by theme (bureaucracy, health, work,
+transport, finance) so a session can be narrowed to the vocabulary a
+particular situation needs.
+
+The code is a Yarn 4 workspace monorepo under `website/`, following
+Feature-Sliced Design: a Vite + React PWA for the app, a NestJS + GraphQL +
+Prisma API for accounts and progress, and Storybook for the component
+library.
+
+### Documentation
+
+Deeper write-ups live alongside the code:
+
+| Document | Covers |
+|---|---|
+| [`docs/session-loop.md`](docs/session-loop.md) | The scheduling algorithm, exercise types, and the localStorage contract behind a session |
+| [`docs/word-content.md`](docs/word-content.md) | How word data is authored, the A2/B1 guidelines, and trennbar/reflexive verb rules |
+| [`docs/alpha-announcement.md`](docs/alpha-announcement.md) | How a new build is cut and announced to alpha testers |
+| [`website/backend/api/crosslex/DECISIONS.md`](website/backend/api/crosslex/DECISIONS.md) | Architecture decision records for the API |
+| [`AGENTS.md`](AGENTS.md) | Repository conventions — layering rules, branch naming, the custom Tailwind scale |
 
 ## Project Structure
 
 The project is organized into several workspaces:
 
+- `backend/api/*`
 - `backend/runtime/*`
 - `common/crosslex/*`
 - `config/*`
