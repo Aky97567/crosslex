@@ -2,6 +2,15 @@
 name: Tests
 on:
   pull_request:
+  # getsentry/coverage-action compares a PR against an artifact uploaded by a
+  # previous run on the base branch. Without a run on main there is no
+  # baseline to download, so its PR comment can only report patch coverage
+  # and an absolute uncovered-line count — never the project delta, which is
+  # the number that says whether a PR helped. This trigger exists to produce
+  # that baseline on every merge; it also gives main a coverage history,
+  # which it had none of.
+  push:
+    branches: [main]
 
 concurrency:
   group: test-${{ github.ref }}
