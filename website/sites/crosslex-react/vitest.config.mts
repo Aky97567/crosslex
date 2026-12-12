@@ -1,7 +1,7 @@
 import { defineConfig, mergeConfig } from 'vitest/config';
 
 import { baseConfig } from '../../vitest.config.base.mjs';
-import viteConfig from './vite.config';
+import viteConfig from './vite.config.ts';
 
 // This package is the deployed SPA, so its tests run against the real app
 // config — plugins (react, PWA) and the @whitelotus/* resolve aliases —
