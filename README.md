@@ -103,16 +103,14 @@ All commands run from `website/`.
 
 - `yarn dev:crosslex-react`: Run the main app (Vite React SPA) in development mode
 - `yarn dev:crosslex-next`: Run the Next.js app (legacy) in development mode
-- `yarn dev:storybook-next`: Start the Next.js Storybook (port 6006)
 - `yarn dev:storybook-react`: Start the React/Vite Storybook (port 6007)
-- `yarn build:storybook-next`: Build the Next.js Storybook (deployed to GitHub Pages)
-- `yarn build:storybook-react`: Build the React/Vite Storybook
+- `yarn build:storybook-react`: Build the React/Vite Storybook (deployed to GitHub Pages under `/storybook`)
 
 ## Component Storybook
 
 You can view the current state of the components in our Storybook, which is statically deployed on GitHub Pages:
 
-[Crosslex Storybook](https://aky97567.github.io/crosslex/)
+[Crosslex Storybook](https://aky97567.github.io/crosslex/storybook/)
 
 This Storybook provides a live demonstration of our components, making it easier for developers to understand and work with the UI elements of the project.
 
