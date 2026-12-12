@@ -19,6 +19,9 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
+    outputs:
+      # Consumed by the coverage-badge job below.
+      coverage: ${{ steps.coverage.outputs.line-coverage }}
     # Default GITHUB_TOKEN permissions are read-only on many repos —
     # pull-requests: write is what lets the coverage step below post its
     # PR comment with that same automatic token (no separate secret).
@@ -176,3 +179,49 @@ jobs:
                 body,
               });
             }
+
+  coverage-badge:
+    # Publishes the shields.io endpoint JSON that the README badge reads.
+    #
+    # Only on push to main: a badge on the repo's front page should state the
+    # default branch's coverage, not whatever PR happened to run last.
+    #
+    # Written to an orphan `badges` branch rather than to main, for two
+    # reasons. A bot commit on main for every merge is noise in the history,
+    # and pushing to main from here would retrigger this very workflow.
+    # Force-pushing a single-commit branch keeps it from accumulating
+    # history, since only the latest value is ever read.
+    if: github.event_name == 'push'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      # Scoped to this job. The test job stays contents: read.
+      contents: write
+    steps:
+      - name: Publish coverage badge data 🏷️
+        env:
+          COVERAGE: ${{ needs.test.outputs.coverage }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          pct="${COVERAGE:-0}"
+          color=$(awk -v p="$pct" 'BEGIN {
+            if (p >= 80) print "brightgreen";
+            else if (p >= 60) print "green";
+            else if (p >= 40) print "yellow";
+            else if (p >= 20) print "orange";
+            else print "red";
+          }')
+          work=$(mktemp -d)
+          printf '{"schemaVersion":1,"label":"coverage","message":"%.2f%%","color":"%s"}\n' \
+            "$pct" "$color" > "$work/coverage.json"
+          cd "$work"
+          git init -q -b badges
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add coverage.json
+          git commit -q -m "chore: coverage badge data for ${GITHUB_SHA::7}"
+          git push -q --force \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            badges:badges
+          echo "published ${pct}% (${color})"
