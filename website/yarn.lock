@@ -8861,6 +8861,26 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@testing-library/react@npm:^16":
+  version: 16.3.3
+  resolution: "@testing-library/react@npm:16.3.3"
+  dependencies:
+    "@babel/runtime": "npm:^7.12.5"
+  peerDependencies:
+    "@testing-library/dom": ^10.0.0
+    "@types/react": ^18.0.0 || ^19.0.0
+    "@types/react-dom": ^18.0.0 || ^19.0.0
+    react: ^18.0.0 || ^19.0.0
+    react-dom: ^18.0.0 || ^19.0.0
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    "@types/react-dom":
+      optional: true
+  checksum: 10c0/87d65cca71a39c93fffa23746a751a7037a4b4e939ea6b234af5188e4bdec96a7568b05000db109b5b76c686899e93a329a594d7e690674e30b35594c87c9e1d
+  languageName: node
+  linkType: hard
+
 "@testing-library/user-event@npm:^14.4.0":
   version: 14.5.2
   resolution: "@testing-library/user-event@npm:14.5.2"
@@ -10658,6 +10678,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@whitelotus/front-entities@workspace:frontend/entities"
   dependencies:
+    "@testing-library/react": "npm:^16"
     "@vitest/coverage-v8": "npm:^5.0.3"
     jsdom: "npm:^27.0.0"
     vite: "npm:^8.0.0"
@@ -10669,6 +10690,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@whitelotus/front-features@workspace:frontend/features"
   dependencies:
+    "@testing-library/react": "npm:^16"
     "@vitest/coverage-v8": "npm:^5.0.3"
     jsdom: "npm:^27.0.0"
     vite: "npm:^8.0.0"
@@ -10715,6 +10737,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@whitelotus/front-shared@workspace:frontend/shared"
   dependencies:
+    "@testing-library/react": "npm:^16"
     "@types/eslint": "npm:8.56.12"
     "@types/node": "npm:20.11.28"
     "@types/react": "npm:18.3.5"
@@ -10744,6 +10767,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@whitelotus/front-widgets@workspace:frontend/widgets"
   dependencies:
+    "@testing-library/react": "npm:^16"
     "@vitest/coverage-v8": "npm:^5.0.3"
     "@whitelotus/common-crosslex-view": "npm:*"
     "@whitelotus/front-features": "npm:*"
