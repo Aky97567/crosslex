@@ -25,6 +25,28 @@ import {
   writeActiveLevel,
   readSessionFilter,
   writeSessionFilter,
+  migrateStorage,
+  readLearningRate,
+  writeLearningRate,
+  appendExerciseEvent,
+  readExerciseLog,
+  readSessionTimeout,
+  writeSessionTimeout,
+  readKnownWords,
+  addKnownWord,
+  removeKnownWord,
+  readLevelSelected,
+  writeLevelSelected,
+  readWordsSeen,
+  readFlipAnimation,
+  writeFlipAnimation,
+  readMobileFullView,
+  writeMobileFullView,
+  readKnownWordConfirmed,
+  writeKnownWordConfirmed,
+  readHardcoreMode,
+  writeHardcoreMode,
+  readStorageUsage,
   ExerciseEvent,
   WordsSeenStore,
 } from './sessionStorage';
@@ -290,5 +312,428 @@ describe('writeActiveLevel', () => {
     expect(readSessionFilter()).toBeNull();
     writeActiveLevel('b1');
     expect(readSessionFilter()).toBeNull();
+  });
+});
+
+// ─── migrateStorage ──────────────────────────────────────────────────────────
+
+// The riskiest function in this file: it runs once against whatever a real
+// user already has in localStorage, and a mistake here silently loses their
+// progress. The legacy (pre-level) keys were unsuffixed; everything is now
+// namespaced per CEFR level.
+describe('migrateStorage', () => {
+  const event: ExerciseEvent = {
+    ts: 1,
+    sessionId: 1,
+    wordKey: 'wohnung',
+    type: 'intro',
+  };
+
+  test('copies legacy unsuffixed data into the b1 namespace', () => {
+    const store: WordsSeenStore = {
+      wohnung: { count: 2, accuracy: 0.5, lastSeen: 10 },
+    };
+    localStorage.setItem('crosslex:words_seen', JSON.stringify(store));
+    localStorage.setItem('crosslex:exercise_log', JSON.stringify([event]));
+    localStorage.setItem('crosslex:known_words', JSON.stringify(['zug']));
+
+    migrateStorage();
+
+    expect(localStorage.getItem('crosslex:words_seen:b1')).toBe(
+      JSON.stringify(store),
+    );
+    expect(localStorage.getItem('crosslex:exercise_log:b1')).toBe(
+      JSON.stringify([event]),
+    );
+    expect(localStorage.getItem('crosslex:known_words:b1')).toBe(
+      JSON.stringify(['zug']),
+    );
+  });
+
+  test('leaves the legacy keys in place rather than deleting them', () => {
+    localStorage.setItem('crosslex:known_words', JSON.stringify(['zug']));
+    migrateStorage();
+    expect(localStorage.getItem('crosslex:known_words')).toBe(
+      JSON.stringify(['zug']),
+    );
+  });
+
+  test('never overwrites namespaced data that already exists', () => {
+    localStorage.setItem('crosslex:known_words', JSON.stringify(['legacy']));
+    localStorage.setItem('crosslex:known_words:b1', JSON.stringify(['current']));
+
+    migrateStorage();
+
+    expect(localStorage.getItem('crosslex:known_words:b1')).toBe(
+      JSON.stringify(['current']),
+    );
+  });
+
+  test('skips the level wizard for a user who already had B1 data', () => {
+    localStorage.setItem('crosslex:words_seen', JSON.stringify({}));
+    migrateStorage();
+    expect(readActiveLevel()).toBe('b1');
+    expect(readLevelSelected()).toBe(true);
+  });
+
+  test('a fresh install gets the default level but still sees the wizard', () => {
+    migrateStorage();
+    expect(readActiveLevel()).toBe('b1');
+    expect(readLevelSelected()).toBe(false);
+  });
+
+  test('does not reset a level the user has already chosen', () => {
+    writeActiveLevel('a2');
+    localStorage.setItem('crosslex:words_seen', JSON.stringify({}));
+
+    migrateStorage();
+
+    expect(readActiveLevel()).toBe('a2');
+  });
+
+  test('an empty-string legacy value is not treated as data to migrate', () => {
+    localStorage.setItem('crosslex:known_words', '');
+    migrateStorage();
+    expect(localStorage.getItem('crosslex:known_words:b1')).toBeNull();
+    expect(readLevelSelected()).toBe(false);
+  });
+});
+
+// ─── Exercise log ────────────────────────────────────────────────────────────
+
+// docs/session-loop.md: crosslex:exercise_log is append-only and is the
+// source of truth for every metric. These tests assert *append* semantics
+// deliberately — a test that wrote a whole array and compared equality would
+// pass while encoding the opposite contract.
+describe('exercise log', () => {
+  const event = (ts: number, wordKey: string): ExerciseEvent => ({
+    ts,
+    sessionId: 1,
+    wordKey,
+    type: 'exercise',
+    exerciseType: 'meaningGuess',
+    correct: true,
+  });
+
+  test('reads as empty when nothing has been logged', () => {
+    expect(readExerciseLog()).toEqual([]);
+  });
+
+  test('appending preserves every earlier event and adds the new one last', () => {
+    appendExerciseEvent(event(1, 'wohnung'));
+    appendExerciseEvent(event(2, 'zug'));
+    appendExerciseEvent(event(3, 'arbeit'));
+
+    expect(readExerciseLog().map((e) => e.wordKey)).toEqual([
+      'wohnung',
+      'zug',
+      'arbeit',
+    ]);
+  });
+
+  test('never rewrites an existing entry, even for the same word', () => {
+    appendExerciseEvent(event(1, 'wohnung'));
+    appendExerciseEvent({ ...event(2, 'wohnung'), correct: false });
+
+    const log = readExerciseLog();
+    expect(log).toHaveLength(2);
+    expect(log[0].correct).toBe(true);
+    expect(log[1].correct).toBe(false);
+  });
+
+  test('is scoped per level: events logged at one level are invisible at another', () => {
+    writeActiveLevel('b1');
+    appendExerciseEvent(event(1, 'wohnung'));
+
+    writeActiveLevel('a2');
+    expect(readExerciseLog()).toEqual([]);
+
+    writeActiveLevel('b1');
+    expect(readExerciseLog()).toHaveLength(1);
+  });
+
+  test('a corrupt log reads as empty rather than throwing', () => {
+    localStorage.setItem('crosslex:exercise_log:b1', 'not json');
+    expect(readExerciseLog()).toEqual([]);
+  });
+});
+
+// ─── Learning rate ───────────────────────────────────────────────────────────
+
+describe('learning rate', () => {
+  test('defaults to balanced when nothing is stored', () => {
+    expect(readLearningRate()).toBe('balanced');
+  });
+
+  test.each(['review', 'easy', 'balanced', 'intensive'] as const)(
+    'round-trips %s',
+    (rate) => {
+      writeLearningRate(rate);
+      expect(readLearningRate()).toBe(rate);
+    },
+  );
+
+  test('falls back to balanced for an unrecognised stored value', () => {
+    localStorage.setItem('crosslex:learning_rate', 'turbo');
+    expect(readLearningRate()).toBe('balanced');
+  });
+
+  test('survives a level change, being a cross-level preference', () => {
+    writeLearningRate('intensive');
+    writeActiveLevel('a2');
+    expect(readLearningRate()).toBe('intensive');
+  });
+});
+
+// ─── Session timeout ─────────────────────────────────────────────────────────
+
+describe('session timeout', () => {
+  test('defaults to 5 minutes when nothing is stored', () => {
+    expect(readSessionTimeout()).toBe(5);
+  });
+
+  test('round-trips a written value', () => {
+    writeSessionTimeout(12);
+    expect(readSessionTimeout()).toBe(12);
+  });
+
+  test.each([
+    ['zero', '0'],
+    ['negative', '-3'],
+    ['non-numeric', 'soon'],
+    ['empty', ''],
+  ])('falls back to 5 for a %s stored value', (_label, stored) => {
+    localStorage.setItem('crosslex:session_timeout', stored);
+    expect(readSessionTimeout()).toBe(5);
+  });
+});
+
+// ─── Known words ─────────────────────────────────────────────────────────────
+
+describe('known words', () => {
+  test('reads as empty when none are marked', () => {
+    expect(readKnownWords()).toEqual([]);
+  });
+
+  test('adds a word', () => {
+    addKnownWord('wohnung');
+    expect(readKnownWords()).toEqual(['wohnung']);
+  });
+
+  test('adding the same word twice does not duplicate it', () => {
+    addKnownWord('wohnung');
+    addKnownWord('wohnung');
+    expect(readKnownWords()).toEqual(['wohnung']);
+  });
+
+  test('removes a word, leaving the others', () => {
+    addKnownWord('wohnung');
+    addKnownWord('zug');
+    removeKnownWord('wohnung');
+    expect(readKnownWords()).toEqual(['zug']);
+  });
+
+  test('removing a word that was never known is a no-op', () => {
+    addKnownWord('zug');
+    removeKnownWord('wohnung');
+    expect(readKnownWords()).toEqual(['zug']);
+  });
+
+  test('is scoped per level', () => {
+    writeActiveLevel('b1');
+    addKnownWord('wohnung');
+
+    writeActiveLevel('a2');
+    expect(readKnownWords()).toEqual([]);
+
+    writeActiveLevel('b1');
+    expect(readKnownWords()).toEqual(['wohnung']);
+  });
+
+  test('a corrupt list reads as empty rather than throwing', () => {
+    localStorage.setItem('crosslex:known_words:b1', '{oops');
+    expect(readKnownWords()).toEqual([]);
+  });
+});
+
+// ─── Level selection ─────────────────────────────────────────────────────────
+
+describe('level', () => {
+  test('defaults to b1 when no level has been stored', () => {
+    expect(readActiveLevel()).toBe('b1');
+  });
+
+  test('falls back to b1 for a level outside the valid set', () => {
+    localStorage.setItem('crosslex:level', 'c2');
+    expect(readActiveLevel()).toBe('b1');
+  });
+
+  test.each(['a1', 'a2', 'b1', 'b2'] as const)('round-trips %s', (level) => {
+    writeActiveLevel(level);
+    expect(readActiveLevel()).toBe(level);
+  });
+
+  test('levelSelected is false until explicitly written', () => {
+    expect(readLevelSelected()).toBe(false);
+    writeLevelSelected();
+    expect(readLevelSelected()).toBe(true);
+  });
+
+  test('words_seen is scoped per level', () => {
+    writeActiveLevel('a2');
+    writeWordsSeen({ haus: { count: 1, accuracy: 1, lastSeen: 0 } });
+
+    expect(localStorage.getItem('crosslex:words_seen:a2')).not.toBeNull();
+    expect(localStorage.getItem('crosslex:words_seen:b1')).toBeNull();
+
+    writeActiveLevel('b1');
+    expect(readWordsSeen()).toEqual({});
+  });
+
+  test('a corrupt words_seen store reads as empty rather than throwing', () => {
+    localStorage.setItem('crosslex:words_seen:b1', 'nope');
+    expect(readWordsSeen()).toEqual({});
+  });
+});
+
+// ─── Boolean preferences ─────────────────────────────────────────────────────
+
+// All four are global on purpose (docs/session-loop.md): cross-level user
+// preferences, not per-level progress. Each stores the literal string 'true'
+// and treats anything else as false, so an absent key and an explicit
+// 'false' are indistinguishable by design.
+describe('boolean preferences', () => {
+  const prefs = [
+    ['flip animation', readFlipAnimation, writeFlipAnimation, 'crosslex:flip_animation'],
+    ['mobile full view', readMobileFullView, writeMobileFullView, 'crosslex:mobile_full_view'],
+    ['hardcore mode', readHardcoreMode, writeHardcoreMode, 'crosslex:hardcore_mode'],
+  ] as const;
+
+  test.each(prefs)('%s defaults to false when unset', (_label, read) => {
+    expect(read()).toBe(false);
+  });
+
+  test.each(prefs)('%s round-trips true and false', (_label, read, write) => {
+    write(true);
+    expect(read()).toBe(true);
+    write(false);
+    expect(read()).toBe(false);
+  });
+
+  test.each(prefs)('%s treats an unexpected stored value as false', (_label, read, _write, key) => {
+    localStorage.setItem(key, 'yes');
+    expect(read()).toBe(false);
+  });
+
+  test.each(prefs)('%s survives a level change', (_label, read, write) => {
+    write(true);
+    writeActiveLevel('a2');
+    expect(read()).toBe(true);
+  });
+
+  // Write-once: there is no "un-confirm", so it has no boolean argument.
+  test('knownWordConfirmed is false until confirmed, then stays true', () => {
+    expect(readKnownWordConfirmed()).toBe(false);
+    writeKnownWordConfirmed();
+    expect(readKnownWordConfirmed()).toBe(true);
+    writeActiveLevel('a2');
+    expect(readKnownWordConfirmed()).toBe(true);
+  });
+});
+
+// ─── Storage usage ───────────────────────────────────────────────────────────
+
+describe('readStorageUsage', () => {
+  test('reports the leveled keys for the active level, not another level', () => {
+    writeActiveLevel('a2');
+    const keys = readStorageUsage().map((row) => row.key);
+
+    expect(keys).toContain('crosslex:words_seen:a2');
+    expect(keys).toContain('crosslex:exercise_log:a2');
+    expect(keys).toContain('crosslex:known_words:a2');
+    expect(keys).not.toContain('crosslex:words_seen:b1');
+  });
+
+  test('reports zero bytes for keys that hold nothing', () => {
+    const row = readStorageUsage().find((r) => r.key === 'crosslex:learning_rate');
+    expect(row?.bytes).toBe(0);
+  });
+
+  test('reports the byte size of what is actually stored', () => {
+    writeLearningRate('intensive');
+    const row = readStorageUsage().find((r) => r.key === 'crosslex:learning_rate');
+    expect(row?.bytes).toBe('intensive'.length);
+  });
+});
+
+// ─── Unavailable localStorage ────────────────────────────────────────────────
+
+// Every accessor in this file wraps localStorage in try/catch, which only
+// matters in the environments that motivated it: Safari private mode, a
+// storage quota that is already full, or a browser with site data blocked.
+// There, access throws rather than returning null. The contract is that the
+// app degrades to defaults instead of crashing.
+describe('when localStorage is unavailable', () => {
+  const makeStorageThrow = () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new DOMException('denied', 'SecurityError');
+    });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('quota', 'QuotaExceededError');
+    });
+    vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => {
+      throw new DOMException('denied', 'SecurityError');
+    });
+  };
+
+  test('every reader falls back to its documented default', () => {
+    makeStorageThrow();
+
+    expect(readActiveLevel()).toBe('b1');
+    expect(readLevelSelected()).toBe(false);
+    expect(readLearningRate()).toBe('balanced');
+    expect(readSessionTimeout()).toBe(5);
+    expect(readSessionFilter()).toBeNull();
+    expect(readWordsSeen()).toEqual({});
+    expect(readExerciseLog()).toEqual([]);
+    expect(readKnownWords()).toEqual([]);
+    expect(readStreak()).toBeNull();
+    expect(readFlipAnimation()).toBe(false);
+    expect(readMobileFullView()).toBe(false);
+    expect(readKnownWordConfirmed()).toBe(false);
+    expect(readHardcoreMode()).toBe(false);
+    expect(readAutoAdvanceCorrectSeconds()).toBe(4);
+    expect(readAutoAdvanceWrongSeconds()).toBe(8);
+  });
+
+  test('every writer swallows the failure instead of propagating it', () => {
+    makeStorageThrow();
+
+    expect(() => {
+      writeActiveLevel('a2');
+      writeLevelSelected();
+      writeLearningRate('easy');
+      writeSessionTimeout(9);
+      writeSessionFilter('health');
+      writeSessionFilter(null);
+      writeWordsSeen({});
+      appendExerciseEvent({ ts: 1, sessionId: 1, wordKey: 'x', type: 'intro' });
+      addKnownWord('x');
+      removeKnownWord('x');
+      writeFlipAnimation(true);
+      writeMobileFullView(true);
+      writeKnownWordConfirmed();
+      writeHardcoreMode(true);
+      writeAutoAdvanceCorrectSeconds(3);
+      writeAutoAdvanceWrongSeconds(3);
+      migrateStorage();
+    }).not.toThrow();
+  });
+
+  test('recordSessionForStreak still returns usable data when it cannot persist', () => {
+    makeStorageThrow();
+    const { data, isNewDay } = recordSessionForStreak();
+    expect(data.count).toBe(1);
+    expect(isNewDay).toBe(true);
   });
 });
