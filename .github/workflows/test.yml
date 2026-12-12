@@ -68,6 +68,7 @@ jobs:
         run: cd website && yarn test --coverage
 
       - name: Report coverage 📊
+        id: coverage
         # Self-hosted (getsentry/coverage-action): no external account,
         # dashboard, or token to set up — GITHUB_TOKEN is already provided
         # automatically by Actions, and results are stored as a GitHub
@@ -95,3 +96,77 @@ jobs:
           enable-tests: false
           post-pr-comment: true
           fail-ci-if-error: false
+
+      - name: Comment the coverage delta in plain text 💬
+        # The step above states only ABSOLUTE project coverage in prose:
+        # "Project coverage is 45.56%". Its actual delta lives inside a
+        # collapsed <details> table, so whether a PR helped or hurt is two
+        # clicks away and invisible in notifications. Its only prose signal
+        # is the leading emoji. This step turns that action's own outputs
+        # (coverage-change, line-coverage) into one always-visible sentence.
+        #
+        # Upserts a single comment keyed by an HTML marker, so re-runs edit
+        # in place instead of stacking duplicates.
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        env:
+          # Passed as env rather than interpolated into the script body:
+          # ${{ }} inside `script` would splice the value into source text.
+          COVERAGE: ${{ steps.coverage.outputs.line-coverage }}
+          DELTA: ${{ steps.coverage.outputs.coverage-change }}
+          BRANCH_DELTA: ${{ steps.coverage.outputs.branch-coverage-change }}
+        with:
+          script: |
+            const MARKER = '<!-- coverage-delta -->';
+            const now = parseFloat(process.env.COVERAGE || '0');
+            const delta = parseFloat(process.env.DELTA || '0');
+            const branchDelta = parseFloat(process.env.BRANCH_DELTA || '0');
+            const before = now - delta;
+
+            const fmt = (n) => `${n > 0 ? '+' : ''}${n.toFixed(2)}%`;
+            const verdict =
+              delta > 0 ? `rose ${fmt(delta)}` :
+              delta < 0 ? `fell ${fmt(delta)}` :
+              'is unchanged';
+            const emoji = delta > 0 ? '📈' : delta < 0 ? '📉' : '➖';
+
+            const lines = [
+              MARKER,
+              `${emoji} **Project line coverage ${verdict}** — ` +
+                `${before.toFixed(2)}% → **${now.toFixed(2)}%** ` +
+                `vs \`${context.payload.pull_request.base.ref}\`.`,
+            ];
+            if (branchDelta !== 0) {
+              lines.push('', `Branch coverage ${fmt(branchDelta)}.`);
+            }
+            if (delta === 0) {
+              // The action reports 0 both for "no change" and for "no
+              // baseline artifact found", and its outputs cannot tell them
+              // apart — so say so rather than implying a measured zero.
+              lines.push('', '_Zero also appears when no base-branch baseline was available._');
+            }
+            const body = lines.join('\n');
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              per_page: 100,
+            });
+            const existing = comments.find((c) => (c.body || '').includes(MARKER));
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }
