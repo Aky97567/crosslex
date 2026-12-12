@@ -84,6 +84,15 @@
     Arial Rounded MT Bold, sans-serif;
   --font-source: "Source Sans Pro", ui-sans-serif, system-ui, sans-serif;
 
+  /* Clearing --font-* above also removes --font-sans, which v4's preflight
+   * reads through --default-font-family. Without this, the page font falls
+   * back to whichever literal is baked into the installed Tailwind's
+   * preflight — v3 used `ui-sans-serif, system-ui, sans-serif`, v4.3 uses
+   * `-apple-system, BlinkMacSystemFont, ...`. Pinning it keeps the v3 stack
+   * and stops the default font drifting with the framework version. */
+  --default-font-family: ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
   /* ── lineHeight (replaced) ──────────────────────────────────────── */
   --leading-*: initial;
   --leading-base: 32px;
@@ -397,4 +406,18 @@
     var(--color-brand-2) 50%,
     var(--color-brand-3) 100%
   );
+}
+
+/* ── preflight restorations ───────────────────────────────────────────
+ * v3's preflight carried `button, [role="button"] { cursor: pointer }`.
+ * v4 dropped it to match the browser default, so every button in the app
+ * silently fell back to `cursor: default` — 33 of them, only a handful
+ * carrying an explicit `cursor-pointer`. Restored here rather than by
+ * annotating each call site, so it stays a single global guarantee the way
+ * it was on v3. Disabled buttons keep the browser default. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 }

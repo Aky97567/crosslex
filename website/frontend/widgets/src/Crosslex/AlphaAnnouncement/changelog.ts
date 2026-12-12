@@ -18,8 +18,6 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
       changes: [
         'Fix: badge icons and the session progress bar are now properly round — the rounding was specified all along but never actually rendered',
         'Fix: streak and badge tips sit tighter now, with the line spacing they were always meant to have',
-        'Fix: the blank in "Fill in the Blank" keeps a minimum width, so short answers no longer collapse the gap to almost nothing',
-        'Fix: the separator lines in "Type the word" are now visible',
       ],
     },
   },
