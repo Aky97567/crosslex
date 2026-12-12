@@ -17,6 +17,7 @@
     "react-use": "^17.5.1"
   },
   "devDependencies": {
+    "@testing-library/react": "^16",
     "@types/eslint": "8.56.12",
     "@types/node": "20.11.28",
     "@types/react": "18.3.5",
