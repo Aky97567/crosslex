@@ -42,13 +42,13 @@ describe('Card', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
-  // NOTE: `focus:outline-none` is asserted deliberately. On Tailwind v3 it
-  // compiles to `outline: 2px solid transparent`, which stays visible in
-  // forced-colors/high-contrast mode. Tailwind v4 changes that same class to
-  // `outline-style: none`, which actually removes the ring — so the v4
-  // migration must rewrite this to `focus:outline-hidden` to preserve the
-  // behaviour. If this assertion fails, check it was changed to
-  // `outline-hidden` and not simply dropped.
+  // NOTE: `focus:outline-hidden` is asserted deliberately. On Tailwind v3
+  // `focus:outline-none` compiled to `outline: 2px solid transparent`, which
+  // stays visible in forced-colors/high-contrast mode. Tailwind v4 changed
+  // that same class to `outline-style: none`, which actually removes the ring,
+  // so the v4 migration rewrote this to `focus:outline-hidden` to preserve the
+  // behaviour. If this assertion fails, check the class was not simply
+  // dropped.
   it('keeps a focus-visible outline on the close button', () => {
     render(
       <Card heading={{ text: 'Meaning' }} needClose onClose={() => {}}>
@@ -57,7 +57,7 @@ describe('Card', () => {
     );
 
     expect(screen.getByRole('button').className).toContain(
-      'focus:outline-none',
+      'focus:outline-hidden',
     );
   });
 

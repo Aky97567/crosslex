@@ -32,9 +32,9 @@ const Carousel = ({ tabs, children }: CarouselProps) => {
         className="flex overflow-x-auto mb-5 scrollbar-hidden"
       >
         {tabs.map((tab, index) => (
-          <div key={index} className="flex-shrink-0 px-10">
+          <div key={index} className="shrink-0 px-10">
             <button
-              className={`tab-${index} flex-shrink-0 px-10 py-35 text-md font-semibold transition-all duration-300 hover:bg-brand rounded-sm ${
+              className={`tab-${index} shrink-0 px-10 py-35 text-md font-semibold transition-all duration-300 hover:bg-brand rounded-sm ${
                 currentTab === index
                   ? 'bg-brand border-b-2 border-r-2 border-text text-text'
                   : 'bg-brand-2 text-text-cta'
@@ -54,7 +54,7 @@ const Carousel = ({ tabs, children }: CarouselProps) => {
             currentTab === index ? (
               <div
                 key={index}
-                className={`flex-shrink-0 w-full transition-opacity duration-500 ${
+                className={`shrink-0 w-full transition-opacity duration-500 ${
                   currentTab === index ? 'opacity-100' : 'opacity-0 absolute'
                 }`}
               >

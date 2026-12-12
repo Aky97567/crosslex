@@ -1,0 +1,423 @@
+/*
+ * Shared Tailwind theme — the source of truth for every v4 site.
+ *
+ * Consuming sites import THIS file, which pulls in Tailwind itself. That is
+ * deliberate: the framework and the theme arrive through the same `@import`,
+ * so a site that forgets it gets no utilities at all rather than silently
+ * rendering undefined CSS variables. This is the v4 form of what commit
+ * 97fc94f achieved by moving the palette blocks into the shared plugin.
+ *
+ * `tailwind.config.js` in this package is FROZEN and kept only so the
+ * not-yet-migrated `sites/storybook-next` (webpack) keeps building. Do not
+ * edit it. It is deleted when storybook-next moves to v4.
+ *
+ * Note on variable naming: v4's colour theme namespace is itself `--color-*`,
+ * which collided with the v3 palette variables of the same name. The raw
+ * palette values are therefore `--palette-*` here, and the `--color-*` theme
+ * keys reference them. Nothing in `frontend/` read `--color-*` directly
+ * (only `sites/crosslex-next/styles/globals.css`, which compiles no Tailwind
+ * and is untouched), so this rename is internal.
+ *
+ * Every scale that v3 REPLACED rather than extended is cleared with
+ * `--<namespace>-*: initial` before being redefined. That is what keeps stock
+ * utilities (`mb-6`, `gap-8`, `text-base`, `shadow-xl`) non-existent here.
+ */
+
+@import "tailwindcss";
+
+@theme {
+  /* ── screens (replaced) ─────────────────────────────────────────── */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 375px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 992px;
+  --breakpoint-xl: 1280px;
+
+  /* ── colors (replaced) ──────────────────────────────────────────── */
+  --color-*: initial;
+
+  --color-primary: #1f2937;
+
+  --color-color1: #059669;
+  --color-color1-800: #065f46;
+  --color-color1-900: #064e3b;
+  --color-color2: #34d399;
+  --color-color2-400: #a7f3d0;
+  --color-color3: #dc2626;
+  --color-color4: #fca5a5;
+  --color-color5: #e5e7eb;
+  --color-color6: #94a3b8;
+  --color-color7: #475569;
+  --color-color8: #f1f5f9;
+
+  --color-white: #ffffff;
+  --color-dark: #00000080;
+  --color-error: #991b1b;
+  --color-errorLight: #fee2e2;
+  --color-current: currentcolor;
+  --color-transparent: rgba(0, 0, 0, 0);
+
+  --color-green-gradient-from: #059669;
+  --color-green-gradient-to: #065f46;
+  --color-orange-gradient-from: #dc2626;
+  --color-orange-gradient-to: #fb923c;
+  --color-mint-gradient-from: #34d399;
+  --color-mint-gradient-to: #2dd4bf;
+  --color-swirl-gradient-from: #dc2626;
+  --color-swirl-gradient-via: #fca5a5;
+  --color-swirl-gradient-to: #5eead4;
+
+  /* palette-driven — resolved from the --palette-* blocks below */
+  --color-brand: var(--palette-brand);
+  --color-brand-2: var(--palette-brand-2);
+  --color-brand-3: var(--palette-brand-3);
+  --color-text: var(--palette-text);
+  --color-text-cta: var(--palette-cta-text);
+  --color-text-alpha-50: rgba(var(--palette-text), 0.5);
+  --color-bg-l1: rgb(var(--palette-bg-l1));
+  --color-bg-l1-50: rgba(var(--palette-bg-l1), 0.5);
+  --color-bg-l2: var(--palette-bg-l2);
+
+  /* ── fontFamily (replaced) ──────────────────────────────────────── */
+  --font-*: initial;
+  --font-quicksand: Quicksand, Bryant, "Proxima Nova Soft",
+    Arial Rounded MT Bold, sans-serif;
+  --font-source: "Source Sans Pro", ui-sans-serif, system-ui, sans-serif;
+
+  /* Clearing --font-* above also removes --font-sans, which v4's preflight
+   * reads through --default-font-family. Without this, the page font falls
+   * back to whichever literal is baked into the installed Tailwind's
+   * preflight — v3 used `ui-sans-serif, system-ui, sans-serif`, v4.3 uses
+   * `-apple-system, BlinkMacSystemFont, ...`. Pinning it keeps the v3 stack
+   * and stops the default font drifting with the framework version. */
+  --default-font-family: ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  /* ── lineHeight (replaced) ──────────────────────────────────────── */
+  --leading-*: initial;
+  --leading-base: 32px;
+  --leading-focus: 0.666;
+  --leading-xxs: 1;
+  --leading-xs: 1.2;
+  --leading-sm: 1.25;
+  --leading-md: 1.3;
+  --leading-lg: 1.333;
+  --leading-xl: 1.4;
+  --leading-xxl: 1.466;
+
+  /* ── fontSize (replaced) ────────────────────────────────────────── */
+  --text-*: initial;
+  --text-basetext: 18px;
+  --text-focus: 0.666rem;
+  --text-xxs: 0.833rem;
+  --text-xs: 0.888rem;
+  --text-sm: 1rem;
+  --text-md: 1.555rem;
+  --text-lg: 2.111rem;
+  --text-xl: 2.666rem;
+  --text-3xl: 4rem;
+
+  /* ── spacing (replaced) ─────────────────────────────────────────── */
+  --spacing-*: initial;
+  --spacing-0: 0;
+  --spacing-5: 0.125rem;
+  --spacing-10: 0.25rem;
+  --spacing-15: 0.375rem;
+  --spacing-20: 0.5rem;
+  --spacing-30: 0.75rem;
+  --spacing-40: 1rem;
+  --spacing-50: 24px;
+  --spacing-60: 32px;
+  --spacing-70: 40px;
+  --spacing-80: 48px;
+  --spacing-90: 64px;
+  --spacing-100: 72px;
+  --spacing-110: 96px;
+  --spacing-120: 112px;
+  --spacing-130: 128px;
+  --spacing-140: 144px;
+  --spacing-150: 160px;
+
+  /* ── borderRadius (replaced) ────────────────────────────────────── */
+  --radius-*: initial;
+  --radius-none: 0;
+  --radius-xxs: 2px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+
+  /* ── boxShadow (replaced) ───────────────────────────────────────── */
+  --shadow-*: initial;
+  --shadow-sm: 0px 6px 20px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0px 10px 25px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0px 10px 30px rgba(0, 0, 0, 0.14);
+
+  /* ── maxWidth addition (v3 theme.extend.maxWidth) ───────────────── */
+  --container-400: 400px;
+
+  /* ── animations (v3 theme.extend.animation — extends, not replaces) ──
+   * Keyframes live inside @theme so v4 tree-shakes them exactly as v3 did:
+   * only the ones whose animation utility is actually used get emitted. */
+  --animate-bounce: bounce 0.6s ease-in-out;
+  --animate-flip: flip 0.5s ease-in-out;
+  --animate-flipAndExpand: flipAndExpand 1s ease-in-out forwards;
+  --animate-flipAndScaleUp: flipAndScaleUp 0.5s ease-in-out forwards;
+  --animate-scaleUp: scaleUp 0.4s ease-in-out;
+  --animate-vibrate: vibrate 0.4s ease-in-out;
+  --animate-flame-pulse: flame-pulse 1.1s ease-in-out infinite;
+  --animate-count-in: count-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  --animate-badge-reveal: badge-reveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)
+    forwards;
+
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-15px); }
+    60% { transform: translateY(-8px); }
+  }
+  @keyframes flip {
+    0% { transform: rotateY(0deg); }
+    100% { transform: rotateY(180deg); }
+  }
+  @keyframes flipAndExpand {
+    0% { transform: rotateY(0deg) scale(1); opacity: 1; }
+    100% { transform: rotateY(180deg) scale(1.5) translate(0, 0); opacity: 0; }
+  }
+  @keyframes flipAndScaleUp {
+    0% { transform: rotateY(0deg) scale(1); }
+    50% { transform: rotateY(90deg) scale(1.5); }
+    100% { transform: rotateY(180deg) scale(2); }
+  }
+  @keyframes scaleUp {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.7); }
+    100% { transform: scale(2.4); }
+  }
+  @keyframes vibrate {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    50% { transform: translateX(2px); }
+    75% { transform: translateX(-2px); }
+  }
+  @keyframes flame-pulse {
+    0%, 100% { transform: scale(1) skewX(0deg); opacity: 1; }
+    15% { transform: scale(1.04) skewX(-1deg); opacity: 0.95; }
+    30% { transform: scale(0.97) skewX(2deg); opacity: 0.98; }
+    50% { transform: scale(1.06) skewX(-2deg); opacity: 0.92; }
+    65% { transform: scale(0.98) skewX(1deg); opacity: 0.97; }
+    80% { transform: scale(1.03) skewX(-1deg); opacity: 0.93; }
+  }
+  @keyframes count-in {
+    0% { transform: scale(0.6); opacity: 0; }
+    70% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes badge-reveal {
+    0% { transform: scale(0.5) rotate(-10deg); opacity: 0; }
+    70% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+}
+
+/* ── palette blocks ───────────────────────────────────────────────────
+ * Plain CSS, in the same file as the framework import. Overriding a
+ * --palette-* value re-resolves every --color-* key that references it, so
+ * switching [data-palette] reskins the app with no rebuild.
+ * --palette-bg-l1 is channel-form (not hex) because --color-bg-l1-50 and
+ * --color-text-alpha-50 compose it through rgba(). */
+:root,
+[data-palette="sober"] {
+  --palette-brand: #007bff;
+  --palette-brand-2: #6699cc;
+  --palette-brand-3: #336699;
+  --palette-text: #000;
+  --palette-cta-text: #fff;
+  --palette-bg-l1: 255, 255, 255;
+  --palette-bg-l2: #fff;
+}
+
+[data-palette="dark"] {
+  --palette-brand: #b9c4ff;
+  --palette-brand-2: #6574cd;
+  --palette-brand-3: #2d3748;
+  --palette-text: #fff;
+  --palette-cta-text: #1f1b54;
+  --palette-bg-l1: 31, 27, 84;
+  --palette-bg-l2: #2b284e;
+}
+
+[data-palette="light"] {
+  --palette-brand: #f6ad55;
+  --palette-brand-2: #ffd7aa;
+  --palette-brand-3: #e69945;
+  --palette-text: #000;
+  --palette-cta-text: #fff;
+  --palette-bg-l1: 255, 255, 255;
+  --palette-bg-l2: #fff;
+}
+
+[data-palette="modern"] {
+  --palette-brand: #2196f3;
+  --palette-brand-2: #64b5f6;
+  --palette-brand-3: #0d47a1;
+}
+
+[data-palette="coolBlue"] {
+  --palette-brand: #0099cc;
+  --palette-brand-2: #66cccc;
+  --palette-brand-3: #99ffff;
+}
+
+[data-palette="oceanBlue"] {
+  --palette-brand: #006699;
+  --palette-brand-2: #3399cc;
+  --palette-brand-3: #66ccff;
+}
+
+[data-palette="skyBlue"] {
+  --palette-brand: #66b2ff;
+  --palette-brand-2: #99ccff;
+  --palette-brand-3: #ccffff;
+}
+
+[data-palette="pink"] {
+  --palette-brand: #e91e8c;
+  --palette-brand-2: #f8a8cc;
+  --palette-brand-3: #b5125e;
+}
+
+[data-palette="iris"] {
+  --palette-brand: #5c4fc3;
+  --palette-brand-2: #9b8ee8;
+  --palette-brand-3: #3d30a0;
+}
+
+[data-palette="classic"] {
+  --palette-brand: #000;
+  --palette-brand-2: #333;
+  --palette-brand-3: #555;
+  --palette-text: #000;
+  --palette-cta-text: #fff;
+  --palette-bg-l1: 255, 255, 255;
+  --palette-bg-l2: #fff;
+}
+
+[data-palette="overlord"] {
+  --palette-brand: #fff;
+  --palette-brand-2: #888;
+  --palette-brand-3: #444;
+  --palette-text: #fff;
+  --palette-cta-text: #000;
+  --palette-bg-l1: 0, 0, 0;
+  --palette-bg-l2: #111;
+}
+
+/* ── custom utilities ─────────────────────────────────────────────────
+ * v3 `addUtilities` from the shared plugin. */
+@utility backface-hidden {
+  backface-visibility: hidden;
+}
+
+@utility preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@utility rotate-into {
+  transform: rotateY(180deg);
+}
+
+/* frontend/features' TabbedCarousel uses this but isn't specific to any one
+ * site, so it has to be defined wherever that component renders. */
+@utility scrollbar-hidden {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ── utilities with no v4 theme namespace ─────────────────────────────
+ * v3 expressed these through theme keys (width, minHeight,
+ * gridTemplateColumns, rotate); v4 has no namespace for them, so they are
+ * explicit utilities. */
+@utility w-350 {
+  width: 350px;
+}
+
+@utility min-h-100 {
+  min-height: 5rem;
+}
+
+@utility grid-cols-1-2-1 {
+  grid-template-columns: 1fr 2fr 1fr;
+}
+
+@utility rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* ── gradients ────────────────────────────────────────────────────────
+ * v3 replaced `backgroundImage` wholesale. v4 ships `bg-linear-*` and keeps
+ * `bg-gradient-to-*` working, but has no equivalent of these radial names,
+ * so they stay explicit. `--tw-gradient-stops` is still how v4 threads
+ * from-/via-/to- colours through. */
+@utility bg-gradient-radial {
+  background-image: radial-gradient(ellipse at center, var(--tw-gradient-stops));
+}
+@utility bg-gradient-radial-at-t {
+  background-image: radial-gradient(ellipse at top, var(--tw-gradient-stops));
+}
+@utility bg-gradient-radial-at-b {
+  background-image: radial-gradient(ellipse at bottom, var(--tw-gradient-stops));
+}
+@utility bg-gradient-radial-at-l {
+  background-image: radial-gradient(ellipse at left, var(--tw-gradient-stops));
+}
+@utility bg-gradient-radial-at-r {
+  background-image: radial-gradient(ellipse at right, var(--tw-gradient-stops));
+}
+@utility bg-gradient-radial-at-tl {
+  background-image: radial-gradient(
+    ellipse at top left,
+    var(--tw-gradient-stops)
+  );
+}
+@utility bg-gradient-radial-at-tr {
+  background-image: radial-gradient(
+    ellipse at top right,
+    var(--tw-gradient-stops)
+  );
+}
+@utility bg-gradient-radial-at-bl {
+  background-image: radial-gradient(
+    ellipse at bottom left,
+    var(--tw-gradient-stops)
+  );
+}
+@utility bg-gradient-radial-at-br {
+  background-image: radial-gradient(
+    ellipse at bottom right,
+    var(--tw-gradient-stops)
+  );
+}
+
+@utility bg-gradient-brand {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-brand) 0%,
+    var(--color-brand-2) 50%,
+    var(--color-brand-3) 100%
+  );
+}
+
+/* ── preflight restorations ───────────────────────────────────────────
+ * v3's preflight carried `button, [role="button"] { cursor: pointer }`.
+ * v4 dropped it to match the browser default, so every button in the app
+ * silently fell back to `cursor: default` — 33 of them, only a handful
+ * carrying an explicit `cursor-pointer`. Restored here rather than by
+ * annotating each call site, so it stays a single global guarantee the way
+ * it was on v3. Disabled buttons keep the browser default. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
