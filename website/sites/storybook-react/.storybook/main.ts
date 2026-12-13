@@ -1,16 +1,28 @@
 import type { StorybookConfig } from '@storybook/react-vite';
 import tailwindcss from '@tailwindcss/vite';
-import { dirname, join, resolve } from 'path';
+import { createRequire } from 'node:module';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// Storybook 10 loads this config as pure ESM, where neither __dirname nor
+// require exists. Both are reconstructed from import.meta.url rather than
+// the paths being hardcoded, so the aliases below keep working from
+// wherever the config is loaded.
+const here = dirname(fileURLToPath(import.meta.url));
+const require = createRequire(import.meta.url);
 
 const config: StorybookConfig = {
   stories: ['../../../frontend/*/src/**/*.stories.@(js|jsx|ts|tsx|mdx)'],
-  staticDirs: [resolve(__dirname, '../../crosslex-react/public')],
+  staticDirs: [resolve(here, '../../crosslex-react/public')],
 
+  // Storybook 9 absorbed controls, actions, interactions, viewport,
+  // backgrounds, toolbars, measure, outline and highlight into core, so the
+  // old addon-essentials/-controls/-interactions packages are gone. Docs did
+  // NOT move into core: without addon-docs the autodocs tag is accepted but
+  // produces no docs entries, which silently costs one page per component.
   addons: [
     getAbsolutePath('@storybook/addon-links'),
-    getAbsolutePath('@storybook/addon-essentials'),
-    getAbsolutePath('@storybook/addon-controls'),
-    getAbsolutePath('@storybook/addon-interactions'),
+    getAbsolutePath('@storybook/addon-docs'),
   ],
 
   framework: {
@@ -22,9 +34,8 @@ const config: StorybookConfig = {
     disableTelemetry: true,
   },
 
-  docs: {
-    autodocs: true,
-  },
+  // docs.autodocs was removed in Storybook 8. The replacement is the
+  // 'autodocs' tag, applied globally in preview.tsx.
 
   async viteFinal(config) {
     const { mergeConfig } = await import('vite');
@@ -33,34 +44,34 @@ const config: StorybookConfig = {
       resolve: {
         alias: {
           '@whitelotus/common-crosslex-view': resolve(
-            __dirname,
+            here,
             '../../../common/crosslex/view/src',
           ),
           '@whitelotus/config-tailwindcss': resolve(
-            __dirname,
+            here,
             '../../../config/tailwind',
           ),
           '@whitelotus/front-entities': resolve(
-            __dirname,
+            here,
             '../../../frontend/entities/src',
           ),
           '@whitelotus/front-features': resolve(
-            __dirname,
+            here,
             '../../../frontend/features/src',
           ),
           '@whitelotus/front-pages-react': resolve(
-            __dirname,
+            here,
             '../../../frontend/pages-react/src',
           ),
           '@whitelotus/front-shared': resolve(
-            __dirname,
+            here,
             '../../../frontend/shared/src',
           ),
           '@whitelotus/front-widgets': resolve(
-            __dirname,
+            here,
             '../../../frontend/widgets/src',
           ),
-          '@whitelotus/mock-test': resolve(__dirname, '../../../mock/data/src'),
+          '@whitelotus/mock-test': resolve(here, '../../../mock/data/src'),
         },
       },
     });

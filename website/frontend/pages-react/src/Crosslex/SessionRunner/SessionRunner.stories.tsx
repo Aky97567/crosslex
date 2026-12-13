@@ -1,6 +1,5 @@
 import { Meta, StoryObj } from '@storybook/react';
-import { jest, expect } from '@storybook/jest';
-import { within, userEvent } from '@storybook/testing-library';
+import { expect, fn, userEvent, within } from 'storybook/test';
 import {
   CrosslexStorageProvider,
   createMemoryAdapter,
@@ -15,7 +14,7 @@ const emptyAdapter = createMemoryAdapter({
   activeLevel: 'b1',
 });
 
-const noMark = { hasBeenDismissed: true, dismiss: jest.fn() };
+const noMark = { hasBeenDismissed: true, dismiss: fn() };
 
 export default {
   title: 'Pages/SessionRunner',
@@ -30,7 +29,7 @@ type Story = StoryObj<{ onAdvance: (correct: boolean | null) => void }>;
 export const NextButtonAboveOpenSectionCard: Story = {
   name: 'Mobile — footer button reachable above open section card',
   args: {
-    onAdvance: jest.fn(),
+    onAdvance: fn(),
   },
   render: ({ onAdvance }) => (
     <CrosslexStorageProvider adapter={emptyAdapter}>
@@ -43,9 +42,9 @@ export const NextButtonAboveOpenSectionCard: Story = {
         isWordIntroCard={true}
         isExerciseCard={false}
         onAdvance={onAdvance}
-        onReviewWord={jest.fn()}
-        onEndSession={jest.fn()}
-        onAlreadyKnow={jest.fn()}
+        onReviewWord={fn()}
+        onEndSession={fn()}
+        onAlreadyKnow={fn()}
         wordIntroMark={noMark}
         exerciseMark={noMark}
         wrongMark={noMark}
