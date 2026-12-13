@@ -48,7 +48,8 @@ export const haeufig: LearnPageContent = {
         komparativPredicativ: 'Dieser Fehler ist {{häufiger}} als jener.',
         komparativAttributiv: 'Das ist der {{häufigere}} Fehler.',
         superlativPredicativ: 'Dieser Grund ist {{am häufigsten}}.',
-        superlativAttributiv: 'Das ist der {{häufigste}} Grund für Beschwerden.',
+        superlativAttributiv:
+          'Das ist der {{häufigste}} Grund für Beschwerden.',
       },
       {
         moduleType: 'etymology',
@@ -82,7 +83,7 @@ export const haeufig: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of a growing heap from something happening again and again — häufig.",
+              'Think of a growing heap from something happening again and again — häufig.',
           },
         ],
       },

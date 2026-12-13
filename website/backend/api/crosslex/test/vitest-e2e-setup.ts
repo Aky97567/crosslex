@@ -15,9 +15,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 config({ path: resolve(here, '../.env') });
 
 if (!process.env.TEST_DATABASE_URL) {
-  throw new Error(
-    'TEST_DATABASE_URL is not set — see website/.env.example',
-  );
+  throw new Error('TEST_DATABASE_URL is not set — see website/.env.example');
 }
 
 process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;

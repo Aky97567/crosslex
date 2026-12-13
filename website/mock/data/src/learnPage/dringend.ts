@@ -82,7 +82,7 @@ export const dringend: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of something pressing urgently for your attention — dringend.",
+              'Think of something pressing urgently for your attention — dringend.',
           },
         ],
       },

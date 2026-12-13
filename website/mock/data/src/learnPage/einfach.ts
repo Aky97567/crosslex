@@ -81,7 +81,7 @@ export const einfach: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of a single, uncomplicated layer — einfach.",
+            content: 'Think of a single, uncomplicated layer — einfach.',
           },
         ],
       },

@@ -48,7 +48,8 @@ export const sauber: LearnPageContent = {
         komparativPredicativ: 'Diese Küche ist {{sauberer}} als meine.',
         komparativAttributiv: 'Das ist die {{sauberere}} Küche.',
         superlativPredicativ: 'Dieses Hotelzimmer ist {{am saubersten}}.',
-        superlativAttributiv: 'Das ist das {{sauberste}} Hotelzimmer, in dem ich war.',
+        superlativAttributiv:
+          'Das ist das {{sauberste}} Hotelzimmer, in dem ich war.',
       },
       {
         moduleType: 'etymology',

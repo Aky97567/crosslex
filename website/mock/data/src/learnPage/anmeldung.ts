@@ -24,7 +24,8 @@ export const anmeldung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Anmeldung'?",
+          question:
+            "What is the best guess for the meaning of 'die Anmeldung'?",
           options: [
             { text: 'An online subscription service', isCorrect: false },
             { text: 'Registration, especially of address', isCorrect: true },

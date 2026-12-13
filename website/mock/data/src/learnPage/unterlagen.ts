@@ -24,7 +24,8 @@ export const unterlagen: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Unterlagen'?",
+          question:
+            "What is the best guess for the meaning of 'die Unterlagen'?",
           options: [
             { text: 'Underground tunnels', isCorrect: false },
             { text: 'Official documents and papers', isCorrect: true },

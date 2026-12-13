@@ -56,7 +56,7 @@ export const feiern: LearnPageContent = {
             article: null,
             translation: 'to celebrate (formal)',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],

@@ -18,8 +18,7 @@ export const zumachen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To shut something, such as a door, window, or shop.',
+        meaning: 'To shut something, such as a door, window, or shop.',
       },
       {
         moduleType: 'meaningGuessQuestion',

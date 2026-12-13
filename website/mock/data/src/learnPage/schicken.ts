@@ -56,7 +56,7 @@ export const schicken: LearnPageContent = {
             article: null,
             translation: 'to send (formal)',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],

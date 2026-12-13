@@ -28,7 +28,10 @@ export const bestellen: LearnPageContent = {
           options: [
             { text: 'to order food, goods, or services', isCorrect: true },
             { text: 'to pay for something at the checkout', isCorrect: false },
-            { text: 'to pick up a parcel from a post office', isCorrect: false },
+            {
+              text: 'to pick up a parcel from a post office',
+              isCorrect: false,
+            },
           ],
         },
       },

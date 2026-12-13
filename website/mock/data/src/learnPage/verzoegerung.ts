@@ -17,13 +17,15 @@ export const verzoegerung: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning: 'A period of time by which something is made later than planned.',
+        meaning:
+          'A period of time by which something is made later than planned.',
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Verzögerung'?",
+          question:
+            "What is the best guess for the meaning of 'die Verzögerung'?",
           options: [
             { text: 'a delay', isCorrect: true },
             { text: 'a cancellation', isCorrect: false },
@@ -72,7 +74,7 @@ export const verzoegerung: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of a process that keeps hesitating before moving forward — Verzögerung.",
+              'Think of a process that keeps hesitating before moving forward — Verzögerung.',
           },
         ],
       },

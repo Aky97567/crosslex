@@ -17,8 +17,7 @@ export const interessieren: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To have curiosity about or enthusiasm for something.',
+        meaning: 'To have curiosity about or enthusiasm for something.',
       },
       {
         moduleType: 'meaningGuessQuestion',

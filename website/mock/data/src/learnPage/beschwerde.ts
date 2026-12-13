@@ -17,13 +17,15 @@ export const beschwerde: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning: 'A formal statement that something is wrong or unsatisfactory.',
+        meaning:
+          'A formal statement that something is wrong or unsatisfactory.',
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Beschwerde'?",
+          question:
+            "What is the best guess for the meaning of 'die Beschwerde'?",
           options: [
             { text: 'a complaint', isCorrect: true },
             { text: 'a compliment', isCorrect: false },
@@ -73,7 +75,7 @@ export const beschwerde: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of filing a formal complaint at a service desk — Beschwerde.",
+              'Think of filing a formal complaint at a service desk — Beschwerde.',
           },
         ],
       },

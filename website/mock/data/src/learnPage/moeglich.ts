@@ -48,7 +48,8 @@ export const moeglich: LearnPageContent = {
         komparativPredicativ: 'Diese Lösung ist {{möglicher}} als die andere.',
         komparativAttributiv: 'Das ist die {{möglichere}} Lösung.',
         superlativPredicativ: 'Diese Lösung erscheint mir {{am möglichsten}}.',
-        superlativAttributiv: 'Das ist die {{möglichste}} Lösung, die wir haben.',
+        superlativAttributiv:
+          'Das ist die {{möglichste}} Lösung, die wir haben.',
       },
       {
         moduleType: 'etymology',

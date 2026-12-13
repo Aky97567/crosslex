@@ -65,7 +65,7 @@ export const erleben: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture a passport full of stamps — proof of everything you erlebt hast.",
+              'Picture a passport full of stamps — proof of everything you erlebt hast.',
           },
         ],
       },

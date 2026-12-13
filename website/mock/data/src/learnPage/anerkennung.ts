@@ -24,10 +24,17 @@ export const anerkennung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Anerkennung'?",
+          question:
+            "What is the best guess for the meaning of 'die Anerkennung'?",
           options: [
-            { text: 'Recognition or official acknowledgement', isCorrect: true },
-            { text: 'A fine for submitting incorrect documents', isCorrect: false },
+            {
+              text: 'Recognition or official acknowledgement',
+              isCorrect: true,
+            },
+            {
+              text: 'A fine for submitting incorrect documents',
+              isCorrect: false,
+            },
             { text: 'A rejection of an application', isCorrect: false },
           ],
         },

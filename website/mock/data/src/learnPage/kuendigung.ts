@@ -24,9 +24,13 @@ export const kuendigung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Kündigung'?",
+          question:
+            "What is the best guess for the meaning of 'die Kündigung'?",
           options: [
-            { text: 'A formal notice ending a contract or employment', isCorrect: true },
+            {
+              text: 'A formal notice ending a contract or employment',
+              isCorrect: true,
+            },
             { text: 'A renewal of an existing agreement', isCorrect: false },
             { text: 'A request for a pay raise', isCorrect: false },
           ],

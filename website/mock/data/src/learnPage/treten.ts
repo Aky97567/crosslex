@@ -56,7 +56,7 @@ export const treten: LearnPageContent = {
             article: null,
             translation: 'to kick (a ball, colloquial)',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             register: 'colloquial',
             cefrRelevant: true,
           },

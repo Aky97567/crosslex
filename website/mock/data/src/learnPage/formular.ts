@@ -26,7 +26,10 @@ export const formular: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'das Formular'?",
           options: [
-            { text: 'A mathematical formula on a blackboard', isCorrect: false },
+            {
+              text: 'A mathematical formula on a blackboard',
+              isCorrect: false,
+            },
             { text: 'A document with blanks to be filled in', isCorrect: true },
             { text: 'A formal greeting', isCorrect: false },
           ],

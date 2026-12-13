@@ -24,7 +24,8 @@ export const wahrnehmung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Wahrnehmung'?",
+          question:
+            "What is the best guess for the meaning of 'die Wahrnehmung'?",
           options: [
             { text: 'perception', isCorrect: true },
             { text: 'a decision', isCorrect: false },

@@ -16,18 +16,18 @@ export const MobileDisplaySection: React.FC = () => {
       <SectionHeading>Mobile display</SectionHeading>
       <Checkbox
         checked={mobileFullView}
-        onChange={(e) => writeMobileFullView(e.target.checked)}
+        onChange={e => writeMobileFullView(e.target.checked)}
         label="Show full word content"
       />
-      <p className="text-text text-sm opacity-60 mt-10 mb-20">
+      <p className="mt-10 mb-20 text-sm text-text opacity-60">
         See all sections instead of the summary card.
       </p>
       <Checkbox
         checked={flipAnimation}
-        onChange={(e) => writeFlipAnimation(e.target.checked)}
+        onChange={e => writeFlipAnimation(e.target.checked)}
         label="Flip card animation"
       />
-      <p className="text-text text-sm opacity-60 mt-10">
+      <p className="mt-10 text-sm text-text opacity-60">
         Off by default. Enable if you enjoy the card flip effect.
       </p>
     </div>

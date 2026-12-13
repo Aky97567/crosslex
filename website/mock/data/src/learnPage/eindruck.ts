@@ -17,7 +17,8 @@ export const eindruck: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning: 'An idea or feeling about someone or something formed quickly.',
+        meaning:
+          'An idea or feeling about someone or something formed quickly.',
       },
       {
         moduleType: 'meaningGuessQuestion',

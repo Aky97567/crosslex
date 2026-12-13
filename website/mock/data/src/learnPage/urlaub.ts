@@ -28,7 +28,10 @@ export const urlaub: LearnPageContent = {
           options: [
             { text: 'a holiday or vacation away from work', isCorrect: true },
             { text: 'a weekend at home with no plans', isCorrect: false },
-            { text: 'a public holiday when shops are closed', isCorrect: false },
+            {
+              text: 'a public holiday when shops are closed',
+              isCorrect: false,
+            },
           ],
         },
       },

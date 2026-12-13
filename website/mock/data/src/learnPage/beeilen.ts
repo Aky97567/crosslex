@@ -23,8 +23,7 @@ export const beeilen: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question:
-            "What is the best guess for the meaning of 'sich beeilen'?",
+          question: "What is the best guess for the meaning of 'sich beeilen'?",
           options: [
             { text: 'to hurry', isCorrect: true },
             { text: 'to relax', isCorrect: false },

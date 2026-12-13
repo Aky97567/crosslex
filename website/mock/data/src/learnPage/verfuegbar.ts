@@ -48,7 +48,8 @@ export const verfuegbar: LearnPageContent = {
         komparativPredicativ: 'Dieser Termin ist {{verfügbarer}} als jener.',
         komparativAttributiv: 'Das ist der {{verfügbarere}} Termin.',
         superlativPredicativ: 'Dieser Termin ist {{am verfügbarsten}}.',
-        superlativAttributiv: 'Das ist der {{verfügbarste}} Termin diese Woche.',
+        superlativAttributiv:
+          'Das ist der {{verfügbarste}} Termin diese Woche.',
       },
       {
         moduleType: 'etymology',

@@ -25,11 +25,21 @@ export const rentenversicherung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Rentenversicherung'?",
+          question:
+            "What is the best guess for the meaning of 'die Rentenversicherung'?",
           options: [
-            { text: 'Compulsory state insurance funding retirement pensions through shared employer and employee contributions', isCorrect: true },
-            { text: 'A private pension plan taken out independently from a bank or insurance company', isCorrect: false },
-            { text: 'A one-time government payment made to workers when they reach retirement age', isCorrect: false },
+            {
+              text: 'Compulsory state insurance funding retirement pensions through shared employer and employee contributions',
+              isCorrect: true,
+            },
+            {
+              text: 'A private pension plan taken out independently from a bank or insurance company',
+              isCorrect: false,
+            },
+            {
+              text: 'A one-time government payment made to workers when they reach retirement age',
+              isCorrect: false,
+            },
           ],
         },
       },

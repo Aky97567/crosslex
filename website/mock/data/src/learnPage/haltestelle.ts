@@ -25,7 +25,8 @@ export const haltestelle: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Haltestelle'?",
+          question:
+            "What is the best guess for the meaning of 'die Haltestelle'?",
           options: [
             { text: 'a bus or tram stop', isCorrect: true },
             { text: 'a train station', isCorrect: false },

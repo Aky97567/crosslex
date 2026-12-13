@@ -17,8 +17,7 @@ export const heiraten: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          "To become someone's husband or wife in an official ceremony.",
+        meaning: "To become someone's husband or wife in an official ceremony.",
       },
       {
         moduleType: 'meaningGuessQuestion',

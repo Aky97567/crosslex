@@ -17,8 +17,7 @@ export const weinen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To shed tears, especially because of sadness or pain.',
+        meaning: 'To shed tears, especially because of sadness or pain.',
       },
       {
         moduleType: 'meaningGuessQuestion',

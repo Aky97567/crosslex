@@ -17,8 +17,7 @@ export const foenen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To dry hair using a hairdryer.',
+        meaning: 'To dry hair using a hairdryer.',
       },
       {
         moduleType: 'meaningGuessQuestion',

@@ -56,7 +56,7 @@ export const kriegen: LearnPageContent = {
             article: null,
             translation: 'to get, receive',
             similarityScore: 4,
-            level: ["A1"],
+            level: ['A1'],
             cefrRelevant: true,
           },
         ],

@@ -26,8 +26,14 @@ export const steuer: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'die Steuer'?",
           options: [
-            { text: 'A government grant for low-income residents', isCorrect: false },
-            { text: 'A mandatory financial charge collected by the state', isCorrect: true },
+            {
+              text: 'A government grant for low-income residents',
+              isCorrect: false,
+            },
+            {
+              text: 'A mandatory financial charge collected by the state',
+              isCorrect: true,
+            },
             { text: 'A fine or penalty issued by a court', isCorrect: false },
           ],
         },

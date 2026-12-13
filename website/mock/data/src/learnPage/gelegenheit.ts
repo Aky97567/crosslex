@@ -17,13 +17,15 @@ export const gelegenheit: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning: 'A favorable time or set of circumstances for doing something.',
+        meaning:
+          'A favorable time or set of circumstances for doing something.',
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Gelegenheit'?",
+          question:
+            "What is the best guess for the meaning of 'die Gelegenheit'?",
           options: [
             { text: 'an opportunity', isCorrect: true },
             { text: 'a mistake', isCorrect: false },
@@ -73,7 +75,7 @@ export const gelegenheit: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of a door opening at just the right moment — Gelegenheit.",
+              'Think of a door opening at just the right moment — Gelegenheit.',
           },
         ],
       },

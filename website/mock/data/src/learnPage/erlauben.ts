@@ -17,8 +17,7 @@ export const erlauben: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To give someone permission to do something.',
+        meaning: 'To give someone permission to do something.',
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -56,7 +55,7 @@ export const erlauben: LearnPageContent = {
             article: null,
             translation: 'to let, allow',
             similarityScore: 3,
-            level: ["A2"],
+            level: ['A2'],
             cefrRelevant: true,
           },
         ],
@@ -72,8 +71,7 @@ export const erlauben: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture a parent nodding 'yes' — 'Ich erlaube es.'",
+            content: "Picture a parent nodding 'yes' — 'Ich erlaube es.'",
           },
         ],
       },

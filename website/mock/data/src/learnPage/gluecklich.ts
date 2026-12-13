@@ -47,7 +47,8 @@ export const gluecklich: LearnPageContent = {
         positivAttributiv: 'Das ist ein {{glücklicher}} Tag.',
         komparativPredicativ: 'Ich bin heute {{glücklicher}} als gestern.',
         komparativAttributiv: 'Heute ist der {{glücklichere}} Tag.',
-        superlativPredicativ: 'Ich bin {{am glücklichsten}}, wenn ich bei meiner Familie bin.',
+        superlativPredicativ:
+          'Ich bin {{am glücklichsten}}, wenn ich bei meiner Familie bin.',
         superlativAttributiv: 'Das war der {{glücklichste}} Tag meines Lebens.',
       },
       {
@@ -82,7 +83,7 @@ export const gluecklich: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of a four-leaf clover — a symbol of Glück, and thus of being glücklich.",
+              'Think of a four-leaf clover — a symbol of Glück, and thus of being glücklich.',
           },
         ],
       },

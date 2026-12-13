@@ -64,8 +64,7 @@ export const schmecken: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture taking a bite and smiling — 'Das schmeckt gut!'",
+            content: "Picture taking a bite and smiling — 'Das schmeckt gut!'",
           },
         ],
       },

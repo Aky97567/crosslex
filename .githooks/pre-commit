@@ -1,0 +1,9 @@
+#!/bin/sh
+# Formats staged files before they are committed, so CI's `yarn format:check`
+# never fails on a local commit. lint-staged runs Prettier on the staged
+# content only (not the whole tree) and re-stages the result, handling
+# partially-staged files correctly.
+#
+# The git root is this directory, but the Yarn workspace root is website/, so
+# the hook changes directory first. Skip with `git commit --no-verify`.
+cd website && npx lint-staged

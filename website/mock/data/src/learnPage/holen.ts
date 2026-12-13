@@ -17,8 +17,7 @@ export const holen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To go and get something or someone and bring it back.',
+        meaning: 'To go and get something or someone and bring it back.',
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -56,7 +55,7 @@ export const holen: LearnPageContent = {
             article: null,
             translation: 'to pick up, collect',
             similarityScore: 4,
-            level: ["A1"],
+            level: ['A1'],
             cefrRelevant: true,
           },
         ],

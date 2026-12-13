@@ -38,9 +38,13 @@ export const Flame5: Story = {
 export const AllVariants: Story = {
   name: 'All variants',
   render: () => (
-    <div className="flex gap-40 flex-wrap justify-center">
-      {SVG_FLAME_FILES.map((file) => (
-        <FlameAnimationSvg key={file} file={file} className="w-[160px] h-[160px]" />
+    <div className="flex flex-wrap justify-center gap-40">
+      {SVG_FLAME_FILES.map(file => (
+        <FlameAnimationSvg
+          key={file}
+          file={file}
+          className="h-[160px] w-[160px]"
+        />
       ))}
     </div>
   ),

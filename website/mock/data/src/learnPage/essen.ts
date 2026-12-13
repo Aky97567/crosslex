@@ -17,8 +17,7 @@ export const essen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To take food into the mouth, chew, and swallow it.',
+        meaning: 'To take food into the mouth, chew, and swallow it.',
       },
       {
         moduleType: 'meaningGuessQuestion',

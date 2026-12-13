@@ -82,7 +82,7 @@ export const grob: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of coarse sandpaper — grob.",
+            content: 'Think of coarse sandpaper — grob.',
           },
         ],
       },

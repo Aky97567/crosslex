@@ -25,11 +25,21 @@ export const einzugsermaechtigung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Einzugsermächtigung'?",
+          question:
+            "What is the best guess for the meaning of 'die Einzugsermächtigung'?",
           options: [
-            { text: 'Written authorisation allowing a company to withdraw money directly from your account', isCorrect: true },
-            { text: 'An instruction to your bank to transfer a fixed amount each month', isCorrect: false },
-            { text: 'A formal limit set on how much can be spent on a bank card per day', isCorrect: false },
+            {
+              text: 'Written authorisation allowing a company to withdraw money directly from your account',
+              isCorrect: true,
+            },
+            {
+              text: 'An instruction to your bank to transfer a fixed amount each month',
+              isCorrect: false,
+            },
+            {
+              text: 'A formal limit set on how much can be spent on a bank card per day',
+              isCorrect: false,
+            },
           ],
         },
       },

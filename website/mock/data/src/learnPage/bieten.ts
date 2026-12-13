@@ -56,7 +56,7 @@ export const bieten: LearnPageContent = {
             article: null,
             translation: 'to offer, provide',
             similarityScore: 4,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],

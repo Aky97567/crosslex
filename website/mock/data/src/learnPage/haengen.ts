@@ -56,7 +56,7 @@ export const haengen: LearnPageContent = {
             article: null,
             translation: 'to dangle',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],

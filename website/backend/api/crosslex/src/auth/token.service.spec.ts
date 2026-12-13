@@ -158,7 +158,11 @@ describe('TokenService', () => {
     });
 
     it('rotates a valid, unrevoked token: revokes it and issues a new pair in the same family', async () => {
-      const row = makeRow({ id: 'row-1', familyId: 'family-1', userId: 'user-1' });
+      const row = makeRow({
+        id: 'row-1',
+        familyId: 'family-1',
+        userId: 'user-1',
+      });
       prisma.refreshToken.findUnique.mockResolvedValue(row);
       prisma.refreshToken.updateMany.mockResolvedValue({ count: 1 });
 

@@ -17,8 +17,7 @@ export const entspannen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To become calm and free of tension or stress.',
+        meaning: 'To become calm and free of tension or stress.',
       },
       {
         moduleType: 'meaningGuessQuestion',

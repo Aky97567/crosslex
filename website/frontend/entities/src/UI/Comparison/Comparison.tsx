@@ -1,5 +1,8 @@
 import React from 'react';
-import { Heading, parseAnnotatedParagraph } from '@whitelotus/common-crosslex-view';
+import {
+  Heading,
+  parseAnnotatedParagraph,
+} from '@whitelotus/common-crosslex-view';
 import { BodyText, Card } from '@whitelotus/front-shared';
 
 type ComparisonProps = {
@@ -20,7 +23,7 @@ type ComparisonProps = {
 const renderSentence = (sentence: string): React.ReactNode =>
   parseAnnotatedParagraph(sentence).map((seg, i) =>
     seg.marked ? (
-      <span key={i} className="text-brand font-semibold">
+      <span key={i} className="font-semibold text-brand">
         {seg.text}
       </span>
     ) : (
@@ -62,7 +65,7 @@ export const Comparison: React.FC<ComparisonProps> = ({
     <div className="mb-6">
       {FORMS.map(({ label, key }) => (
         <div key={key} className="mb-15">
-          <span className="text-sm opacity-70 block">{label}</span>
+          <span className="block text-sm opacity-70">{label}</span>
           <BodyText>{renderSentence(sentences[key])}</BodyText>
         </div>
       ))}

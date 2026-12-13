@@ -17,14 +17,14 @@ export const rasieren: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To remove hair from the face or body using a razor.',
+        meaning: 'To remove hair from the face or body using a razor.',
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'sich rasieren'?",
+          question:
+            "What is the best guess for the meaning of 'sich rasieren'?",
           options: [
             { text: 'to shave', isCorrect: true },
             { text: 'to wash oneself', isCorrect: false },

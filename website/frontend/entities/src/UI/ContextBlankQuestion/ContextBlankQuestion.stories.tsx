@@ -10,7 +10,7 @@ type WrapperProps = {
 };
 
 const Wrapper: React.FC<WrapperProps> = ({ word }) => (
-  <div className="max-w-4xl mx-auto p-20">
+  <div className="mx-auto max-w-4xl p-20">
     <ContextBlankQuestion
       heading={{ level: 'h2', text: 'Fill in the blank' }}
       contextBlankQuestion={EXERCISES[word]}
@@ -30,7 +30,7 @@ export default {
   },
 } as Meta<typeof Wrapper>;
 
-const Template: StoryFn<typeof Wrapper> = (args) => <Wrapper {...args} />;
+const Template: StoryFn<typeof Wrapper> = args => <Wrapper {...args} />;
 
 export const Default: StoryObj<typeof Wrapper> = Template.bind({});
 Default.args = { word: 'steuer' };

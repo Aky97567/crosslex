@@ -47,7 +47,8 @@ export const laut: LearnPageContent = {
         positivAttributiv: 'Das ist {{laute}} Musik.',
         komparativPredicativ: 'Diese Musik ist {{lauter}} als die andere.',
         komparativAttributiv: 'Das ist {{lautere}} Musik.',
-        superlativPredicativ: 'Dieser Moment war beim Konzert {{am lautesten}}.',
+        superlativPredicativ:
+          'Dieser Moment war beim Konzert {{am lautesten}}.',
         superlativAttributiv: 'Das war der {{lauteste}} Moment des Konzerts.',
       },
       {
@@ -76,7 +77,8 @@ export const laut: LearnPageContent = {
         mnemonics: [
           {
             id: 1,
-            content: "'Laut' sounds close to 'loud' — same root, similar sound.",
+            content:
+              "'Laut' sounds close to 'loud' — same root, similar sound.",
           },
           {
             id: 2,

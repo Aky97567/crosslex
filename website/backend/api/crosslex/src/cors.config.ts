@@ -11,7 +11,7 @@ export function getCorsOptions(): CorsOptions {
     // are deliberately not decided yet (depends on real deployment).
     origin: (process.env.CORS_ALLOWED_ORIGINS ?? '')
       .split(',')
-      .map((origin) => origin.trim())
+      .map(origin => origin.trim())
       .filter(Boolean),
     // Required for the httpOnly refresh cookie to actually be sent/stored
     // cross-origin — without this, the browser won't include credentials

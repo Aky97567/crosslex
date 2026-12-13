@@ -25,10 +25,14 @@ export const ueberweisung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Überweisung'?",
+          question:
+            "What is the best guess for the meaning of 'die Überweisung'?",
           options: [
             { text: 'A bank transfer or a medical referral', isCorrect: true },
-            { text: 'A formal written complaint to a company', isCorrect: false },
+            {
+              text: 'A formal written complaint to a company',
+              isCorrect: false,
+            },
             { text: 'An invoice sent to a customer', isCorrect: false },
           ],
         },

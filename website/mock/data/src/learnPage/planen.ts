@@ -17,8 +17,7 @@ export const planen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To decide in advance what to do or how to do something.',
+        meaning: 'To decide in advance what to do or how to do something.',
       },
       {
         moduleType: 'meaningGuessQuestion',

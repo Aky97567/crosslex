@@ -6,7 +6,7 @@ import { Etymology } from './Etymology';
 const getEtymology = (key: keyof typeof sampleLearnPageContentList) =>
   (
     sampleLearnPageContentList[key].content.modules.find(
-      (m) => m.moduleType === 'etymology',
+      m => m.moduleType === 'etymology',
     ) as EtymologyModule
   ).etymology;
 

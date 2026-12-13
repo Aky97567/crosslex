@@ -71,7 +71,8 @@ export const behalten: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of holding tight and refusing to let go — behalten.",
+            content:
+              'Think of holding tight and refusing to let go — behalten.',
           },
         ],
       },

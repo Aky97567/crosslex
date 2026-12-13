@@ -17,8 +17,7 @@ export const gesund: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'In good physical or mental condition; free from illness.',
+        meaning: 'In good physical or mental condition; free from illness.',
       },
       {
         moduleType: 'meaningGuessQuestion',

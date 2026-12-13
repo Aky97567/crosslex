@@ -17,8 +17,7 @@ export const ueblich: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'Done, used, or happening normally; customary.',
+        meaning: 'Done, used, or happening normally; customary.',
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -82,7 +81,7 @@ export const ueblich: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of the usual routine everyone practices — üblich.",
+            content: 'Think of the usual routine everyone practices — üblich.',
           },
         ],
       },

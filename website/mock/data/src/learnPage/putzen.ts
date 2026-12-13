@@ -17,8 +17,7 @@ export const putzen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To clean something by wiping, scrubbing, or polishing it.',
+        meaning: 'To clean something by wiping, scrubbing, or polishing it.',
       },
       {
         moduleType: 'meaningGuessQuestion',

@@ -34,36 +34,36 @@ import type { StoragePort, StorageSnapshot } from './storagePort';
 export class LocalStorageAdapter implements StoragePort {
   read(): StorageSnapshot {
     return {
-      exerciseLog:       readExerciseLog(),
-      wordsSeen:         readWordsSeen(),
-      streak:            readStreak(),
-      activeLevel:       readActiveLevel(),
-      learningRate:      readLearningRate(),
-      sessionFilter:     readSessionFilter(),
-      knownWords:        readKnownWords(),
-      sessionTimeout:    readSessionTimeout(),
+      exerciseLog: readExerciseLog(),
+      wordsSeen: readWordsSeen(),
+      streak: readStreak(),
+      activeLevel: readActiveLevel(),
+      learningRate: readLearningRate(),
+      sessionFilter: readSessionFilter(),
+      knownWords: readKnownWords(),
+      sessionTimeout: readSessionTimeout(),
       autoAdvanceCorrectSeconds: readAutoAdvanceCorrectSeconds(),
-      autoAdvanceWrongSeconds:   readAutoAdvanceWrongSeconds(),
-      flipAnimation:     readFlipAnimation(),
-      hardcoreMode:      readHardcoreMode(),
-      mobileFullView:    readMobileFullView(),
+      autoAdvanceWrongSeconds: readAutoAdvanceWrongSeconds(),
+      flipAnimation: readFlipAnimation(),
+      hardcoreMode: readHardcoreMode(),
+      mobileFullView: readMobileFullView(),
       knownWordConfirmed: readKnownWordConfirmed(),
     };
   }
 
-  writeActiveLevel     = writeActiveLevel;
-  writeLearningRate    = writeLearningRate;
-  writeSessionFilter   = writeSessionFilter;
-  writeSessionTimeout  = writeSessionTimeout;
+  writeActiveLevel = writeActiveLevel;
+  writeLearningRate = writeLearningRate;
+  writeSessionFilter = writeSessionFilter;
+  writeSessionTimeout = writeSessionTimeout;
   writeAutoAdvanceCorrectSeconds = writeAutoAdvanceCorrectSeconds;
-  writeAutoAdvanceWrongSeconds   = writeAutoAdvanceWrongSeconds;
-  writeFlipAnimation   = writeFlipAnimation;
-  writeHardcoreMode    = writeHardcoreMode;
-  writeMobileFullView  = writeMobileFullView;
-  appendExerciseEvent  = appendExerciseEvent;
-  writeWordsSeen       = writeWordsSeen;
-  addKnownWord         = addKnownWord;
-  removeKnownWord      = removeKnownWord;
+  writeAutoAdvanceWrongSeconds = writeAutoAdvanceWrongSeconds;
+  writeFlipAnimation = writeFlipAnimation;
+  writeHardcoreMode = writeHardcoreMode;
+  writeMobileFullView = writeMobileFullView;
+  appendExerciseEvent = appendExerciseEvent;
+  writeWordsSeen = writeWordsSeen;
+  addKnownWord = addKnownWord;
+  removeKnownWord = removeKnownWord;
   writeKnownWordConfirmed = writeKnownWordConfirmed;
-  recordSessionForStreak  = recordSessionForStreak;
+  recordSessionForStreak = recordSessionForStreak;
 }

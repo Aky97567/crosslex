@@ -6,7 +6,7 @@ import { WordMeaning } from './WordMeaning';
 const getMeaning = (key: keyof typeof sampleLearnPageContentList) =>
   (
     sampleLearnPageContentList[key].content.modules.find(
-      (m) => m.moduleType === 'wordMeaning',
+      m => m.moduleType === 'wordMeaning',
     ) as WordMeaningModule
   ).meaning;
 

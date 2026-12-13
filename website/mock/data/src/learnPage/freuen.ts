@@ -24,8 +24,7 @@ export const freuen: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question:
-            "What is the best guess for the meaning of 'sich freuen'?",
+          question: "What is the best guess for the meaning of 'sich freuen'?",
           options: [
             { text: 'to be happy, look forward to', isCorrect: true },
             { text: 'to be angry', isCorrect: false },

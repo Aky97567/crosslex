@@ -11,7 +11,10 @@ type Props = {
   isReviewing: boolean;
   isWordIntroCard: boolean;
   isExerciseCard: boolean;
-  onAdvance: (correct: boolean | null, retryCard?: { wordKey: string; cardType: Exclude<CardType, 'wordIntro'> }) => void;
+  onAdvance: (
+    correct: boolean | null,
+    retryCard?: { wordKey: string; cardType: Exclude<CardType, 'wordIntro'> },
+  ) => void;
   onReviewWord: () => void;
   onEndSession: () => void;
   onAlreadyKnow: () => void;
@@ -64,26 +67,41 @@ const SessionFooter: React.FC<Props> = ({
   // answer, how to lock in an answer, etc.) — popping the auto-advance
   // dialog over it before they've read or dismissed it would defeat that
   // entirely. The countdown starts fresh once they dismiss it.
-  const isAnsweredExerciseCard = !isReviewing && cardType !== 'wordIntro' && answered !== null;
-  const autoAdvanceSeconds = answered === false ? autoAdvanceWrongSeconds : autoAdvanceCorrectSeconds;
-  const isAutoAdvancing = isAnsweredExerciseCard && autoAdvanceSeconds > 0 && !showAnyMark;
+  const isAnsweredExerciseCard =
+    !isReviewing && cardType !== 'wordIntro' && answered !== null;
+  const autoAdvanceSeconds =
+    answered === false ? autoAdvanceWrongSeconds : autoAdvanceCorrectSeconds;
+  const isAutoAdvancing =
+    isAnsweredExerciseCard && autoAdvanceSeconds > 0 && !showAnyMark;
 
   const footerAction: FooterAction | null = isReviewing
-    ? { label: 'Got it →', onClick: () => onAdvance(false, { wordKey, cardType: cardType as Exclude<CardType, 'wordIntro'> }) }
-    : cardType === 'wordIntro'
-    ? { label: 'Got it →', onClick: () => onAdvance(null) }
-    : answered !== null
     ? {
-        label: answered === false ? 'Review word →' : 'Next →',
-        onClick: () => (answered === false ? onReviewWord() : onAdvance(answered)),
+        label: 'Got it →',
+        onClick: () =>
+          onAdvance(false, {
+            wordKey,
+            cardType: cardType as Exclude<CardType, 'wordIntro'>,
+          }),
       }
-    : null;
+    : cardType === 'wordIntro'
+      ? { label: 'Got it →', onClick: () => onAdvance(null) }
+      : answered !== null
+        ? {
+            label: answered === false ? 'Review word →' : 'Next →',
+            onClick: () =>
+              answered === false ? onReviewWord() : onAdvance(answered),
+          }
+        : null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-bg-l1 border-t-2 border-brand py-15 pl-[max(16px,env(safe-area-inset-left))] pr-[max(16px,env(safe-area-inset-right))] pb-[max(6px,env(safe-area-inset-bottom))]">
+    <div className="fixed right-0 bottom-0 left-0 z-40 border-t-2 border-brand bg-bg-l1 py-15 pr-[max(16px,env(safe-area-inset-right))] pb-[max(6px,env(safe-area-inset-bottom))] pl-[max(16px,env(safe-area-inset-left))]">
       {isAutoAdvancing && footerAction && (
         <AutoAdvanceDialog
-          message={answered === false ? 'Let\'s review this word before moving on.' : 'Nice work! Moving on to the next word…'}
+          message={
+            answered === false
+              ? "Let's review this word before moving on."
+              : 'Nice work! Moving on to the next word…'
+          }
           buttonLabel={footerAction.label}
           onAdvance={footerAction.onClick}
           seconds={autoAdvanceSeconds}
@@ -91,7 +109,7 @@ const SessionFooter: React.FC<Props> = ({
         />
       )}
       {showAnyMark && (
-        <div className="max-w-4xl mx-auto mb-15 flex flex-col gap-10">
+        <div className="mx-auto mb-15 flex max-w-4xl flex-col gap-10">
           {!wordIntroMark.hasBeenDismissed && isWordIntroCard && (
             <CoachMark
               text="Take your time reading. Tap Got it → when you're ready."
@@ -112,11 +130,11 @@ const SessionFooter: React.FC<Props> = ({
           )}
         </div>
       )}
-      <div className="max-w-4xl mx-auto grid grid-cols-3 items-center gap-10">
+      <div className="mx-auto grid max-w-4xl grid-cols-3 items-center gap-10">
         <div>
           {cardType === 'wordIntro' && !isReviewing && (
             <button
-              className="border-2 border-brand rounded-md text-text px-15 py-10 transition-colors duration-300 hover:bg-brand-2 text-sm"
+              className="rounded-md border-2 border-brand px-15 py-10 text-sm text-text transition-colors duration-300 hover:bg-brand-2"
               onClick={onAlreadyKnow}
             >
               Already know it
@@ -133,7 +151,7 @@ const SessionFooter: React.FC<Props> = ({
         </div>
         <div className="flex justify-end">
           <button
-            className="text-text text-sm opacity-40 hover:opacity-80 transition-opacity duration-200"
+            className="text-sm text-text opacity-40 transition-opacity duration-200 hover:opacity-80"
             onClick={onEndSession}
           >
             End session

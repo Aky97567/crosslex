@@ -65,7 +65,7 @@ export const faulenzen: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture lying in a hammock all afternoon — the perfect image of faulenzen.",
+              'Picture lying in a hammock all afternoon — the perfect image of faulenzen.',
           },
         ],
       },

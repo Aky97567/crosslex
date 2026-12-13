@@ -48,7 +48,8 @@ export const selten: LearnPageContent = {
         komparativPredicativ: 'Dieser Fehler ist {{seltener}} als jener.',
         komparativAttributiv: 'Das ist der {{seltenere}} Fehler.',
         superlativPredicativ: 'Diese Briefmarke ist {{am seltensten}}.',
-        superlativAttributiv: 'Das ist die {{seltenste}} Briefmarke der Sammlung.',
+        superlativAttributiv:
+          'Das ist die {{seltenste}} Briefmarke der Sammlung.',
       },
       {
         moduleType: 'etymology',

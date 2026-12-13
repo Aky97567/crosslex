@@ -17,8 +17,7 @@ export const trinken: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To take liquid into the mouth and swallow it.',
+        meaning: 'To take liquid into the mouth and swallow it.',
       },
       {
         moduleType: 'meaningGuessQuestion',

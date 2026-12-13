@@ -25,7 +25,8 @@ export const oeffnungszeiten: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Öffnungszeiten'?",
+          question:
+            "What is the best guess for the meaning of 'die Öffnungszeiten'?",
           options: [
             { text: 'a booking system', isCorrect: false },
             { text: 'opening hours', isCorrect: true },
@@ -77,7 +78,7 @@ export const oeffnungszeiten: LearnPageContent = {
           {
             id: 1,
             content:
-              "Break it down: Öffnungs (opening) + Zeiten (times, plural of Zeit). Opening-times. German compounds are their own explanation.",
+              'Break it down: Öffnungs (opening) + Zeiten (times, plural of Zeit). Opening-times. German compounds are their own explanation.',
           },
           {
             id: 2,

@@ -64,8 +64,7 @@ export const legen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture placing a book flat on a table — that's legen.",
+            content: "Picture placing a book flat on a table — that's legen.",
           },
         ],
       },

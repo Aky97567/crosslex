@@ -17,8 +17,7 @@ export const fahren: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To travel or operate a vehicle, such as a car, bus, or bike.',
+        meaning: 'To travel or operate a vehicle, such as a car, bus, or bike.',
       },
       {
         moduleType: 'meaningGuessQuestion',

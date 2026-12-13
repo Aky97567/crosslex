@@ -56,7 +56,7 @@ export const probieren: LearnPageContent = {
             article: null,
             translation: 'to try, attempt',
             similarityScore: 4,
-            level: ["A2"],
+            level: ['A2'],
             cefrRelevant: true,
           },
         ],

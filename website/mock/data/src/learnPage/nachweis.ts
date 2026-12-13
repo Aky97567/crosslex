@@ -71,7 +71,8 @@ export const nachweis: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of the paperwork that backs up your claim — Nachweis.",
+            content:
+              'Think of the paperwork that backs up your claim — Nachweis.',
           },
         ],
       },

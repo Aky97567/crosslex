@@ -1,11 +1,4 @@
-import {
-  describe,
-  it,
-  expect,
-  beforeAll,
-  beforeEach,
-  afterAll,
-} from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import cookieParser from 'cookie-parser';
@@ -75,11 +68,8 @@ describe('Auth (e2e)', () => {
 
   function extractRefreshTokenCookie(res: request.Response): string {
     const setCookie = res.headers['set-cookie'] as unknown as
-      | string[]
-      | undefined;
-    const cookieHeader = setCookie?.find((c) =>
-      c.startsWith('refreshToken='),
-    );
+      string[] | undefined;
+    const cookieHeader = setCookie?.find(c => c.startsWith('refreshToken='));
     if (!cookieHeader) {
       throw new Error(
         `Expected a refreshToken Set-Cookie header, got: ${JSON.stringify(setCookie)}`,
@@ -114,9 +104,9 @@ describe('Auth (e2e)', () => {
       const accessToken = res.body.data.signup.accessToken;
       expect(accessToken.split('.')).toHaveLength(3); // header.payload.signature
 
-      const cookieHeader = (res.headers['set-cookie'] as unknown as string[]).find(
-        (c) => c.startsWith('refreshToken='),
-      );
+      const cookieHeader = (
+        res.headers['set-cookie'] as unknown as string[]
+      ).find(c => c.startsWith('refreshToken='));
       expect(cookieHeader).toContain('HttpOnly');
       expect(cookieHeader).toContain('SameSite=Lax');
       expect(cookieHeader).toContain('Max-Age=');
@@ -147,7 +137,10 @@ describe('Auth (e2e)', () => {
 
     it('rejects a duplicate (post-normalization) email with a clean GraphQL error', async () => {
       await signup('dup@user.com', 'correct horse battery staple');
-      const res = await signup('DUP@user.com  '.trim(), 'another password entirely');
+      const res = await signup(
+        'DUP@user.com  '.trim(),
+        'another password entirely',
+      );
 
       expect(res.body.data?.signup ?? null).toBeNull();
       expect(res.body.errors[0].message).toBe(
@@ -184,7 +177,10 @@ describe('Auth (e2e)', () => {
       await signup('login@user.com', 'correct horse battery staple');
 
       const res = await gql(LOGIN, {
-        input: { email: 'login@user.com', password: 'correct horse battery staple' },
+        input: {
+          email: 'login@user.com',
+          password: 'correct horse battery staple',
+        },
       });
 
       expect(res.body.errors).toBeUndefined();
@@ -214,19 +210,27 @@ describe('Auth (e2e)', () => {
     });
 
     it('rotates: a valid refresh token yields a new pair and a new cookie', async () => {
-      const signupRes = await signup('rotate@user.com', 'correct horse battery staple');
+      const signupRes = await signup(
+        'rotate@user.com',
+        'correct horse battery staple',
+      );
       const firstCookie = extractRefreshTokenCookie(signupRes);
 
       const refreshRes = await gqlWithCookie(REFRESH, firstCookie);
 
       expect(refreshRes.body.errors).toBeUndefined();
-      expect(refreshRes.body.data.refresh.accessToken.split('.')).toHaveLength(3);
+      expect(refreshRes.body.data.refresh.accessToken.split('.')).toHaveLength(
+        3,
+      );
       const secondCookie = extractRefreshTokenCookie(refreshRes);
       expect(secondCookie).not.toBe(firstCookie);
     });
 
     it('treats reuse of an already-rotated token as theft: revokes the whole family', async () => {
-      const signupRes = await signup('reuse@user.com', 'correct horse battery staple');
+      const signupRes = await signup(
+        'reuse@user.com',
+        'correct horse battery staple',
+      );
       const firstCookie = extractRefreshTokenCookie(signupRes);
 
       const refreshRes = await gqlWithCookie(REFRESH, firstCookie);
@@ -254,7 +258,10 @@ describe('Auth (e2e)', () => {
 
   describe('logout', () => {
     it('revokes the refresh token family server-side, not just the client cookie', async () => {
-      const signupRes = await signup('logout@user.com', 'correct horse battery staple');
+      const signupRes = await signup(
+        'logout@user.com',
+        'correct horse battery staple',
+      );
       const cookie = extractRefreshTokenCookie(signupRes);
 
       const logoutRes = await gqlWithCookie(LOGOUT, cookie);

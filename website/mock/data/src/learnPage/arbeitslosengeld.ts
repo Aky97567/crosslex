@@ -25,11 +25,21 @@ export const arbeitslosengeld: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'das Arbeitslosengeld'?",
+          question:
+            "What is the best guess for the meaning of 'das Arbeitslosengeld'?",
           options: [
-            { text: 'State benefit paid to workers who have lost their job and contributed to unemployment insurance', isCorrect: true },
-            { text: 'A monthly welfare payment available to anyone without an income', isCorrect: false },
-            { text: 'A lump sum paid by an employer when making a worker redundant', isCorrect: false },
+            {
+              text: 'State benefit paid to workers who have lost their job and contributed to unemployment insurance',
+              isCorrect: true,
+            },
+            {
+              text: 'A monthly welfare payment available to anyone without an income',
+              isCorrect: false,
+            },
+            {
+              text: 'A lump sum paid by an employer when making a worker redundant',
+              isCorrect: false,
+            },
           ],
         },
       },

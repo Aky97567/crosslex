@@ -17,8 +17,7 @@ export const steigen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To move upward, or to increase in amount, level, or number.',
+        meaning: 'To move upward, or to increase in amount, level, or number.',
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -64,8 +63,7 @@ export const steigen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture a graph line steigen (rising) upward on a chart.",
+            content: 'Picture a graph line steigen (rising) upward on a chart.',
           },
         ],
       },

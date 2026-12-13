@@ -19,17 +19,27 @@ export const unterschrift: LearnPageContent = {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
         meaning:
-          'A person\'s handwritten name written at the bottom of a document to show agreement, authorisation, or identity. In Germany, many official forms and contracts still require a handwritten Unterschrift — digital signatures are not universally accepted for legal documents.',
+          "A person's handwritten name written at the bottom of a document to show agreement, authorisation, or identity. In Germany, many official forms and contracts still require a handwritten Unterschrift — digital signatures are not universally accepted for legal documents.",
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Unterschrift'?",
+          question:
+            "What is the best guess for the meaning of 'die Unterschrift'?",
           options: [
-            { text: 'A handwritten signature placed at the bottom of a document', isCorrect: true },
-            { text: 'An official stamp issued by a government authority', isCorrect: false },
-            { text: 'A printed note added below the main text of a form', isCorrect: false },
+            {
+              text: 'A handwritten signature placed at the bottom of a document',
+              isCorrect: true,
+            },
+            {
+              text: 'An official stamp issued by a government authority',
+              isCorrect: false,
+            },
+            {
+              text: 'A printed note added below the main text of a form',
+              isCorrect: false,
+            },
           ],
         },
       },

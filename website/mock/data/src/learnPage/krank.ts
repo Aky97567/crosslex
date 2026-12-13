@@ -48,7 +48,8 @@ export const krank: LearnPageContent = {
         komparativPredicativ: 'Er ist {{kränker}} als letzte Woche.',
         komparativAttributiv: 'Das ist der {{kränkere}} Patient.',
         superlativPredicativ: 'Heute fühlt sich der Patient {{am kränksten}}.',
-        superlativAttributiv: 'Das ist der {{kränkste}} Patient auf der Station.',
+        superlativAttributiv:
+          'Das ist der {{kränkste}} Patient auf der Station.',
       },
       {
         moduleType: 'etymology',
@@ -81,7 +82,7 @@ export const krank: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of staying home from work — krank means sick.",
+            content: 'Think of staying home from work — krank means sick.',
           },
         ],
       },

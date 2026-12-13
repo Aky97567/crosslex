@@ -5,7 +5,7 @@ import { WordContext } from './WordContext';
 
 const getCtx = (key: keyof typeof sampleLearnPageContentList) => {
   const modules = sampleLearnPageContentList[key].content.modules;
-  return modules.find((m) => m.moduleType === 'wordContext') as WordContextModule;
+  return modules.find(m => m.moduleType === 'wordContext') as WordContextModule;
 };
 
 const schreibenCtx = getCtx('schreiben');

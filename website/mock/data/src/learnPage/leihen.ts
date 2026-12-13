@@ -56,7 +56,7 @@ export const leihen: LearnPageContent = {
             article: null,
             translation: 'to borrow, check out',
             similarityScore: 4,
-            level: ["A2"],
+            level: ['A2'],
             cefrRelevant: true,
           },
         ],

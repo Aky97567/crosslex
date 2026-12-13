@@ -18,8 +18,7 @@ export const ausmachen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To stop a device or light from working by switching it off.',
+        meaning: 'To stop a device or light from working by switching it off.',
       },
       {
         moduleType: 'meaningGuessQuestion',

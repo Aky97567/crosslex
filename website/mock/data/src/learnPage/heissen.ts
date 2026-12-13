@@ -17,8 +17,7 @@ export const heissen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To have a particular name.',
+        meaning: 'To have a particular name.',
       },
       {
         moduleType: 'meaningGuessQuestion',

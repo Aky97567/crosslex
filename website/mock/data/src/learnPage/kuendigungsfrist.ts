@@ -25,11 +25,21 @@ export const kuendigungsfrist: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Kündigungsfrist'?",
+          question:
+            "What is the best guess for the meaning of 'die Kündigungsfrist'?",
           options: [
-            { text: 'The required period of advance notice before ending a contract', isCorrect: true },
-            { text: 'The deadline for submitting a formal appeal against a dismissal', isCorrect: false },
-            { text: 'The maximum time an employer has to respond to a resignation letter', isCorrect: false },
+            {
+              text: 'The required period of advance notice before ending a contract',
+              isCorrect: true,
+            },
+            {
+              text: 'The deadline for submitting a formal appeal against a dismissal',
+              isCorrect: false,
+            },
+            {
+              text: 'The maximum time an employer has to respond to a resignation letter',
+              isCorrect: false,
+            },
           ],
         },
       },

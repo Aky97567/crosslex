@@ -18,8 +18,7 @@ export const vorschlagen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To put forward an idea or plan for others to consider.',
+        meaning: 'To put forward an idea or plan for others to consider.',
       },
       {
         moduleType: 'meaningGuessQuestion',

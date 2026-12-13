@@ -81,7 +81,8 @@ export const ehrlich: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of someone with real honor and integrity — ehrlich.",
+            content:
+              'Think of someone with real honor and integrity — ehrlich.',
           },
         ],
       },

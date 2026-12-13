@@ -17,8 +17,7 @@ export const billig: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'Costing very little money; low in price.',
+        meaning: 'Costing very little money; low in price.',
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -82,7 +81,8 @@ export const billig: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of a 'billig' price tag — small numbers, small cost.",
+            content:
+              "Think of a 'billig' price tag — small numbers, small cost.",
           },
         ],
       },

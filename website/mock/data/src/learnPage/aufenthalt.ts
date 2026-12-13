@@ -24,9 +24,13 @@ export const aufenthalt: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'der Aufenthalt'?",
+          question:
+            "What is the best guess for the meaning of 'der Aufenthalt'?",
           options: [
-            { text: 'A work permit issued by the employment agency', isCorrect: false },
+            {
+              text: 'A work permit issued by the employment agency',
+              isCorrect: false,
+            },
             { text: 'A stay or period of residence', isCorrect: true },
             { text: 'A type of public transport pass', isCorrect: false },
           ],

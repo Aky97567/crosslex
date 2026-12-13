@@ -23,7 +23,8 @@ export const bewertung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Bewertung'?",
+          question:
+            "What is the best guess for the meaning of 'die Bewertung'?",
           options: [
             { text: 'an evaluation, rating', isCorrect: true },
             { text: 'a purchase', isCorrect: false },
@@ -73,7 +74,7 @@ export const bewertung: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of star ratings assigning value to a product — Bewertung.",
+              'Think of star ratings assigning value to a product — Bewertung.',
           },
         ],
       },

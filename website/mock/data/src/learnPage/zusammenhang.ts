@@ -23,7 +23,8 @@ export const zusammenhang: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'der Zusammenhang'?",
+          question:
+            "What is the best guess for the meaning of 'der Zusammenhang'?",
           options: [
             { text: 'context, connection', isCorrect: true },
             { text: 'a coincidence', isCorrect: false },
@@ -72,7 +73,7 @@ export const zusammenhang: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of puzzle pieces hanging together to form the full picture — Zusammenhang.",
+              'Think of puzzle pieces hanging together to form the full picture — Zusammenhang.',
           },
         ],
       },

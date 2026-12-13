@@ -17,8 +17,7 @@ export const fragen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To put a question to someone in order to get information.',
+        meaning: 'To put a question to someone in order to get information.',
       },
       {
         moduleType: 'meaningGuessQuestion',

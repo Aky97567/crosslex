@@ -17,8 +17,7 @@ export const leben: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          "To be alive, or to have one's home in a particular place.",
+        meaning: "To be alive, or to have one's home in a particular place.",
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -64,8 +63,7 @@ export const leben: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture your daily life unfolding — that's leben.",
+            content: "Picture your daily life unfolding — that's leben.",
           },
         ],
       },

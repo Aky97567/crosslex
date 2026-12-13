@@ -45,9 +45,11 @@ export const hoeflich: LearnPageContent = {
         heading: { text: 'Comparison' },
         positivPredicativ: 'Der neue Kellner ist {{höflich}}.',
         positivAttributiv: 'Das ist ein {{höflicher}} Kellner.',
-        komparativPredicativ: 'Der neue Kellner ist {{höflicher}} als der alte.',
+        komparativPredicativ:
+          'Der neue Kellner ist {{höflicher}} als der alte.',
         komparativAttributiv: 'Das ist der {{höflichere}} Kellner.',
-        superlativPredicativ: 'Der Mitarbeiter war {{am höflichsten}} zu den Gästen.',
+        superlativPredicativ:
+          'Der Mitarbeiter war {{am höflichsten}} zu den Gästen.',
         superlativAttributiv: 'Das ist der {{höflichste}} Mitarbeiter im Team.',
       },
       {
@@ -82,7 +84,7 @@ export const hoeflich: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of royal court etiquette — höflich.",
+            content: 'Think of royal court etiquette — höflich.',
           },
         ],
       },

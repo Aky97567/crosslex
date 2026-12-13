@@ -26,7 +26,10 @@ export const tablette: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'die Tablette'?",
           options: [
-            { text: 'a tablet or pill you swallow as medicine', isCorrect: true },
+            {
+              text: 'a tablet or pill you swallow as medicine',
+              isCorrect: true,
+            },
             { text: 'an injection given by a doctor', isCorrect: false },
             { text: 'a bandage used to cover a wound', isCorrect: false },
           ],

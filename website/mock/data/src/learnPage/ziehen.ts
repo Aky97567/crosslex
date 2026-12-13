@@ -64,8 +64,7 @@ export const ziehen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture a tug-of-war rope being pulled — 'Wir ziehen!'",
+            content: "Picture a tug-of-war rope being pulled — 'Wir ziehen!'",
           },
         ],
       },

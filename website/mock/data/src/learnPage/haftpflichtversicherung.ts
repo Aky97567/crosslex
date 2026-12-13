@@ -25,11 +25,21 @@ export const haftpflichtversicherung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Haftpflichtversicherung'?",
+          question:
+            "What is the best guess for the meaning of 'die Haftpflichtversicherung'?",
           options: [
-            { text: 'Insurance covering your financial liability if you accidentally cause damage or injury to others', isCorrect: true },
-            { text: 'Insurance that pays for repairs to your own belongings when they are damaged or stolen', isCorrect: false },
-            { text: 'A mandatory health insurance required for all residents living in Germany', isCorrect: false },
+            {
+              text: 'Insurance covering your financial liability if you accidentally cause damage or injury to others',
+              isCorrect: true,
+            },
+            {
+              text: 'Insurance that pays for repairs to your own belongings when they are damaged or stolen',
+              isCorrect: false,
+            },
+            {
+              text: 'A mandatory health insurance required for all residents living in Germany',
+              isCorrect: false,
+            },
           ],
         },
       },

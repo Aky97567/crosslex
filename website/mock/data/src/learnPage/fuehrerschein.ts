@@ -25,7 +25,8 @@ export const fuehrerschein: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'der Führerschein'?",
+          question:
+            "What is the best guess for the meaning of 'der Führerschein'?",
           options: [
             { text: 'a train pass', isCorrect: false },
             { text: 'a driving licence', isCorrect: true },
@@ -77,7 +78,7 @@ export const fuehrerschein: LearnPageContent = {
           {
             id: 1,
             content:
-              "Break it down: Führer (driver/leader) + Schein (certificate) = the certificate that says you can lead a car.",
+              'Break it down: Führer (driver/leader) + Schein (certificate) = the certificate that says you can lead a car.',
           },
           {
             id: 2,

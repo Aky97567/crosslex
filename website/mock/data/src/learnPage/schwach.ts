@@ -81,7 +81,7 @@ export const schwach: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of a weak signal that sways in and out — schwach.",
+            content: 'Think of a weak signal that sways in and out — schwach.',
           },
         ],
       },

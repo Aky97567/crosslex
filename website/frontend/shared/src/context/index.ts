@@ -1,2 +1,2 @@
-export { clientContext } from './clientContext'
-export { ClientContextProvider } from './ClientContextProvider'
+export { clientContext } from './clientContext';
+export { ClientContextProvider } from './ClientContextProvider';

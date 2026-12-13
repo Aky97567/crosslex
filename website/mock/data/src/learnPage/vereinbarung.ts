@@ -23,7 +23,8 @@ export const vereinbarung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Vereinbarung'?",
+          question:
+            "What is the best guess for the meaning of 'die Vereinbarung'?",
           options: [
             { text: 'an agreement', isCorrect: true },
             { text: 'a disagreement', isCorrect: false },
@@ -71,7 +72,7 @@ export const vereinbarung: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of a handshake sealing a deal — Vereinbarung.",
+            content: 'Think of a handshake sealing a deal — Vereinbarung.',
           },
         ],
       },

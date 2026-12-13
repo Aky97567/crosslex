@@ -56,7 +56,7 @@ export const entscheiden: LearnPageContent = {
             article: null,
             translation: 'to determine, decide',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],
@@ -73,7 +73,7 @@ export const entscheiden: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture standing at a fork in the road, forced to entscheiden which way to go.",
+              'Picture standing at a fork in the road, forced to entscheiden which way to go.',
           },
         ],
       },

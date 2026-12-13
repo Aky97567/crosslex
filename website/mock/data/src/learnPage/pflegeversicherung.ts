@@ -25,11 +25,21 @@ export const pflegeversicherung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Pflegeversicherung'?",
+          question:
+            "What is the best guess for the meaning of 'die Pflegeversicherung'?",
           options: [
-            { text: 'Mandatory insurance covering professional care costs when you can no longer live independently', isCorrect: true },
-            { text: 'An optional insurance covering the full cost of nursing home accommodation', isCorrect: false },
-            { text: 'A state benefit paid to family members who provide home care', isCorrect: false },
+            {
+              text: 'Mandatory insurance covering professional care costs when you can no longer live independently',
+              isCorrect: true,
+            },
+            {
+              text: 'An optional insurance covering the full cost of nursing home accommodation',
+              isCorrect: false,
+            },
+            {
+              text: 'A state benefit paid to family members who provide home care',
+              isCorrect: false,
+            },
           ],
         },
       },

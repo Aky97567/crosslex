@@ -25,11 +25,21 @@ export const elterngeld: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'das Elterngeld'?",
+          question:
+            "What is the best guess for the meaning of 'das Elterngeld'?",
           options: [
-            { text: 'A state payment replacing lost income for parents on parental leave', isCorrect: true },
-            { text: 'A monthly child benefit paid to all families regardless of employment', isCorrect: false },
-            { text: 'A tax deduction available to parents for childcare costs', isCorrect: false },
+            {
+              text: 'A state payment replacing lost income for parents on parental leave',
+              isCorrect: true,
+            },
+            {
+              text: 'A monthly child benefit paid to all families regardless of employment',
+              isCorrect: false,
+            },
+            {
+              text: 'A tax deduction available to parents for childcare costs',
+              isCorrect: false,
+            },
           ],
         },
       },

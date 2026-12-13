@@ -9,7 +9,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-12-11-tailwind-v4': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -24,7 +24,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-12-11-tooling-upgrade': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -39,16 +39,16 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-10-01-auto-advance': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
       heading: "You're back — something's new",
-      body: 'Exercises now auto-advance if you don\'t click Next.',
+      body: "Exercises now auto-advance if you don't click Next.",
       changes: [
-        'New: after answering, a dialog now appears and moves you on by itself after a few seconds if you don\'t tap the button first — a colored ring traces the dialog\'s border to show the time left (green for correct, red for wrong)',
+        "New: after answering, a dialog now appears and moves you on by itself after a few seconds if you don't tap the button first — a colored ring traces the dialog's border to show the time left (green for correct, red for wrong)",
         'New: on a wrong answer, the same dialog takes you into Review word → automatically, so reviewing stays part of the flow',
-        'New: the dialog never interrupts a coach mark tip — it waits until you\'ve dismissed it',
+        "New: the dialog never interrupts a coach mark tip — it waits until you've dismissed it",
         'New: both countdowns (default 4s for correct, 8s for wrong) are configurable in Settings — set either to 0 to turn it off',
       ],
     },
@@ -56,7 +56,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-09-30-reflexive-context-blank-hard-mode': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -71,7 +71,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-09-30-type-the-word-reflexive': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -85,7 +85,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-09-23-a1-verb-batch': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -99,7 +99,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-09-23-b1-verb-batch': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -113,7 +113,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-09-22-a2-verb-batch': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -127,7 +127,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-09-22-a1-level-and-cefr-relabel': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -142,7 +142,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-09-22-reflexiv-distractor-fix': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -157,7 +157,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-09-20-filter-clusters': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -172,7 +172,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-09-20-comparison-full-degrees': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -187,7 +187,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-09-20-comparison-module': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -201,7 +201,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-09-20-b2-level': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -216,7 +216,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-09-19-b1-expansion': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -231,7 +231,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-09-19-a2-adjectives': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -246,7 +246,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-09-18-a2-verb-expansion': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -262,7 +262,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-09-18-verbs-only': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -276,7 +276,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-06-21-blank-screen-fix': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -291,7 +291,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-05-07-type-the-word': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -307,7 +307,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-05-07-level-selection': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -324,7 +324,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-05-05-words': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer for B1+ learners — built for adults navigating real life in Germany. Choose a session length, pick your learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer for B1+ learners — built for adults navigating real life in Germany. Choose a session length, pick your learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -339,7 +339,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-05-05-self-heal': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer for B1+ learners — built for adults navigating real life in Germany. Choose a session length, pick your learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer for B1+ learners — built for adults navigating real life in Germany. Choose a session length, pick your learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -354,7 +354,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-05-05-known-words': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer for B1+ learners — built for adults navigating real life in Germany. Choose a session length, pick your learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer for B1+ learners — built for adults navigating real life in Germany. Choose a session length, pick your learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -369,7 +369,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-05-05-settings': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer for B1+ learners — built for adults navigating real life in Germany. Choose a session length, pick your learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer for B1+ learners — built for adults navigating real life in Germany. Choose a session length, pick your learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -386,7 +386,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-05-05-word-metrics': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer for B1+ learners — built for adults navigating real life in Germany. Choose a session length, pick your learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer for B1+ learners — built for adults navigating real life in Germany. Choose a session length, pick your learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -403,7 +403,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-05-05-session-polish': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer for B1+ learners — built for adults navigating real life in Germany. Choose a session length, pick your learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer for B1+ learners — built for adults navigating real life in Germany. Choose a session length, pick your learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -420,7 +420,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-05-04-session': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer for B1+ learners — built for adults navigating real life in Germany. Choose a session length, pick your learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer for B1+ learners — built for adults navigating real life in Germany. Choose a session length, pick your learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {
@@ -437,7 +437,7 @@ export const CHANGELOG: Record<string, ChangelogEntry> = {
   'alpha-2026-05-04': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
-      body: "Crosslex is a German vocabulary trainer for B1+ learners — built for adults navigating real life in Germany. This alpha has a small set of words for you to explore. Flip through them, read the context, and try the quiz. Your feedback shapes what we build next.",
+      body: 'Crosslex is a German vocabulary trainer for B1+ learners — built for adults navigating real life in Germany. This alpha has a small set of words for you to explore. Flip through them, read the context, and try the quiz. Your feedback shapes what we build next.',
       cta: "Let's go →",
     },
     returningUser: {

@@ -16,15 +16,17 @@ const SessionProgressBar: React.FC<Props> = ({ elapsed, durationMs }) => {
   const progressPct = Math.min(100, (elapsed / durationMs) * 100);
 
   return (
-    <div className="flex items-center gap-15 mb-20">
-      <span className="text-text text-sm tabular-nums w-60">{formatTime(elapsed)}</span>
-      <div className="flex-1 h-6 bg-bg-l2 rounded-full overflow-hidden border border-brand">
+    <div className="mb-20 flex items-center gap-15">
+      <span className="w-60 text-sm text-text tabular-nums">
+        {formatTime(elapsed)}
+      </span>
+      <div className="h-6 flex-1 overflow-hidden rounded-full border border-brand bg-bg-l2">
         <div
           className="h-full bg-brand transition-all duration-1000"
           style={{ width: `${progressPct}%` }}
         />
       </div>
-      <span className="text-text text-sm tabular-nums w-60 text-right">
+      <span className="w-60 text-right text-sm text-text tabular-nums">
         {formatTime(durationMs)}
       </span>
     </div>

@@ -72,7 +72,7 @@ export const versprechen: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of speaking words you must keep — versprechen.",
+            content: 'Think of speaking words you must keep — versprechen.',
           },
         ],
       },

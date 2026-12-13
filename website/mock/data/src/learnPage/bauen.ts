@@ -56,7 +56,7 @@ export const bauen: LearnPageContent = {
             article: null,
             translation: 'to erect, construct (formal)',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],

@@ -24,10 +24,14 @@ export const zustaendigkeit: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Zuständigkeit'?",
+          question:
+            "What is the best guess for the meaning of 'die Zuständigkeit'?",
           options: [
             { text: 'A geographic location', isCorrect: false },
-            { text: 'Official responsibility or jurisdiction for a matter', isCorrect: true },
+            {
+              text: 'Official responsibility or jurisdiction for a matter',
+              isCorrect: true,
+            },
             { text: 'A type of professional qualification', isCorrect: false },
           ],
         },

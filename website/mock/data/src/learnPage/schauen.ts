@@ -56,7 +56,7 @@ export const schauen: LearnPageContent = {
             article: null,
             translation: 'to see, look',
             similarityScore: 3,
-            level: ["A1"],
+            level: ['A1'],
             cefrRelevant: true,
           },
         ],

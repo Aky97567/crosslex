@@ -17,8 +17,7 @@ export const kosten: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To have a particular price.',
+        meaning: 'To have a particular price.',
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -64,8 +63,7 @@ export const kosten: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture checking a price tag — 'Was kostet das?'",
+            content: "Picture checking a price tag — 'Was kostet das?'",
           },
         ],
       },

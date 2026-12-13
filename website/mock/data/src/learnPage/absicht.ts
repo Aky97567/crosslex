@@ -71,7 +71,7 @@ export const absicht: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of setting your sights on a goal — Absicht.",
+            content: 'Think of setting your sights on a goal — Absicht.',
           },
         ],
       },

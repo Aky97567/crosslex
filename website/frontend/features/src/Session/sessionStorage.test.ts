@@ -1,11 +1,4 @@
-import {
-  describe,
-  test,
-  expect,
-  beforeEach,
-  afterEach,
-  vi,
-} from 'vitest';
+import { describe, test, expect, beforeEach, afterEach, vi } from 'vitest';
 import {
   recordSessionForStreak,
   readStreak,
@@ -60,7 +53,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-const setNow = (isoDate: string) => vi.setSystemTime(new Date(`${isoDate}T12:00:00`));
+const setNow = (isoDate: string) =>
+  vi.setSystemTime(new Date(`${isoDate}T12:00:00`));
 
 describe('streak', () => {
   test('readStreak returns null when nothing has been recorded yet', () => {
@@ -71,7 +65,11 @@ describe('streak', () => {
     setNow('2026-01-01');
     const { data, isNewDay } = recordSessionForStreak();
     expect(isNewDay).toBe(true);
-    expect(data).toMatchObject({ count: 1, bestCount: 1, lastSessionDate: '2026-01-01' });
+    expect(data).toMatchObject({
+      count: 1,
+      bestCount: 1,
+      lastSessionDate: '2026-01-01',
+    });
   });
 
   test('a second session on the same day does not change the streak', () => {
@@ -112,8 +110,15 @@ describe('streak', () => {
   });
 
   test('readStreak backfills a missing bestCount from legacy data', () => {
-    localStorage.setItem('crosslex:streak', JSON.stringify({ count: 3, lastSessionDate: '2026-01-01' }));
-    expect(readStreak()).toEqual({ count: 3, bestCount: 0, lastSessionDate: '2026-01-01' });
+    localStorage.setItem(
+      'crosslex:streak',
+      JSON.stringify({ count: 3, lastSessionDate: '2026-01-01' }),
+    );
+    expect(readStreak()).toEqual({
+      count: 3,
+      bestCount: 0,
+      lastSessionDate: '2026-01-01',
+    });
   });
 
   test('does not use a >24h-but-same-calendar-day gap as "yesterday"', () => {
@@ -129,9 +134,23 @@ describe('streak', () => {
 });
 
 describe('computeWordMetrics', () => {
-  const intro = (wordKey: string, ts = 0): ExerciseEvent => ({ ts, sessionId: 1, wordKey, type: 'intro' });
-  const exercise = (wordKey: string, correct: boolean, ts = 0): ExerciseEvent => ({
-    ts, sessionId: 1, wordKey, type: 'exercise', exerciseType: 'meaningGuess', correct,
+  const intro = (wordKey: string, ts = 0): ExerciseEvent => ({
+    ts,
+    sessionId: 1,
+    wordKey,
+    type: 'intro',
+  });
+  const exercise = (
+    wordKey: string,
+    correct: boolean,
+    ts = 0,
+  ): ExerciseEvent => ({
+    ts,
+    sessionId: 1,
+    wordKey,
+    type: 'exercise',
+    exerciseType: 'meaningGuess',
+    correct,
   });
 
   test('a word with no intro event is excluded entirely, even with exercise events', () => {
@@ -150,7 +169,13 @@ describe('computeWordMetrics', () => {
   });
 
   test('4+ correct answers with the last two both correct makes a word wired', () => {
-    const log = [intro('a'), exercise('a', true), exercise('a', true), exercise('a', true), exercise('a', true)];
+    const log = [
+      intro('a'),
+      exercise('a', true),
+      exercise('a', true),
+      exercise('a', true),
+      exercise('a', true),
+    ];
     expect(computeWordMetrics(log)).toEqual({ a: 'wired' });
   });
 
@@ -168,7 +193,11 @@ describe('computeWordMetrics', () => {
 
   test('tracks multiple words independently', () => {
     const log = [
-      intro('a'), exercise('a', true), exercise('a', true), exercise('a', true), exercise('a', true),
+      intro('a'),
+      exercise('a', true),
+      exercise('a', true),
+      exercise('a', true),
+      exercise('a', true),
       intro('b'),
     ];
     expect(computeWordMetrics(log)).toEqual({ a: 'wired', b: 'seedPlanted' });
@@ -183,11 +212,19 @@ describe('getMetricsSummary', () => {
       { ts: 0, sessionId: 1, wordKey: 'b', type: 'exercise', correct: true },
       { ts: 0, sessionId: 1, wordKey: 'b', type: 'exercise', correct: true },
     ];
-    expect(getMetricsSummary(log)).toEqual({ seedPlanted: 1, familiar: 1, wired: 0 });
+    expect(getMetricsSummary(log)).toEqual({
+      seedPlanted: 1,
+      familiar: 1,
+      wired: 0,
+    });
   });
 
   test('returns all zeros for an empty log', () => {
-    expect(getMetricsSummary([])).toEqual({ seedPlanted: 0, familiar: 0, wired: 0 });
+    expect(getMetricsSummary([])).toEqual({
+      seedPlanted: 0,
+      familiar: 0,
+      wired: 0,
+    });
   });
 });
 
@@ -199,9 +236,9 @@ describe('updateWordStats', () => {
 
   test('computes a running accuracy average across repeated updates', () => {
     let store: WordsSeenStore = {};
-    store = updateWordStats(store, 'a', true);  // 1/1
+    store = updateWordStats(store, 'a', true); // 1/1
     store = updateWordStats(store, 'a', false); // 1/2
-    store = updateWordStats(store, 'a', true);  // 2/3
+    store = updateWordStats(store, 'a', true); // 2/3
     expect(store.a.count).toBe(3);
     expect(store.a.accuracy).toBeCloseTo(2 / 3);
   });
@@ -221,7 +258,9 @@ describe('seedWordStats', () => {
   });
 
   test('is a no-op (same reference) when the word already has stats', () => {
-    const store: WordsSeenStore = { a: { count: 5, accuracy: 0.5, lastSeen: 123 } };
+    const store: WordsSeenStore = {
+      a: { count: 5, accuracy: 0.5, lastSeen: 123 },
+    };
     const result = seedWordStats(store, 'a');
     expect(result).toBe(store);
   });
@@ -229,13 +268,18 @@ describe('seedWordStats', () => {
 
 describe('healWordsSeen', () => {
   test('drops entries for words no longer in the active pool', () => {
-    localStorage.setItem('crosslex:words_seen:b1', JSON.stringify({
-      a: { count: 1, accuracy: 1, lastSeen: 0 },
-      stale: { count: 1, accuracy: 1, lastSeen: 0 },
-    }));
+    localStorage.setItem(
+      'crosslex:words_seen:b1',
+      JSON.stringify({
+        a: { count: 1, accuracy: 1, lastSeen: 0 },
+        stale: { count: 1, accuracy: 1, lastSeen: 0 },
+      }),
+    );
     const healed = healWordsSeen(['a']);
     expect(healed).toEqual({ a: { count: 1, accuracy: 1, lastSeen: 0 } });
-    expect(JSON.parse(localStorage.getItem('crosslex:words_seen:b1')!)).toEqual(healed);
+    expect(JSON.parse(localStorage.getItem('crosslex:words_seen:b1')!)).toEqual(
+      healed,
+    );
   });
 
   test('is a no-op (same reference, no write) when every entry is still in the pool', () => {
@@ -275,7 +319,10 @@ describe('auto-advance settings', () => {
   });
 
   test('falls back to the default when the stored value is corrupt', () => {
-    localStorage.setItem('crosslex:auto_advance_correct_seconds', 'not-a-number');
+    localStorage.setItem(
+      'crosslex:auto_advance_correct_seconds',
+      'not-a-number',
+    );
     expect(readAutoAdvanceCorrectSeconds()).toBe(4);
   });
 });
@@ -360,7 +407,10 @@ describe('migrateStorage', () => {
 
   test('never overwrites namespaced data that already exists', () => {
     localStorage.setItem('crosslex:known_words', JSON.stringify(['legacy']));
-    localStorage.setItem('crosslex:known_words:b1', JSON.stringify(['current']));
+    localStorage.setItem(
+      'crosslex:known_words:b1',
+      JSON.stringify(['current']),
+    );
 
     migrateStorage();
 
@@ -424,7 +474,7 @@ describe('exercise log', () => {
     appendExerciseEvent(event(2, 'zug'));
     appendExerciseEvent(event(3, 'arbeit'));
 
-    expect(readExerciseLog().map((e) => e.wordKey)).toEqual([
+    expect(readExerciseLog().map(e => e.wordKey)).toEqual([
       'wohnung',
       'zug',
       'arbeit',
@@ -467,7 +517,7 @@ describe('learning rate', () => {
 
   test.each(['review', 'easy', 'balanced', 'intensive'] as const)(
     'round-trips %s',
-    (rate) => {
+    rate => {
       writeLearningRate(rate);
       expect(readLearningRate()).toBe(rate);
     },
@@ -568,7 +618,7 @@ describe('level', () => {
     expect(readActiveLevel()).toBe('b1');
   });
 
-  test.each(['a1', 'a2', 'b1', 'b2'] as const)('round-trips %s', (level) => {
+  test.each(['a1', 'a2', 'b1', 'b2'] as const)('round-trips %s', level => {
     writeActiveLevel(level);
     expect(readActiveLevel()).toBe(level);
   });
@@ -604,9 +654,24 @@ describe('level', () => {
 // 'false' are indistinguishable by design.
 describe('boolean preferences', () => {
   const prefs = [
-    ['flip animation', readFlipAnimation, writeFlipAnimation, 'crosslex:flip_animation'],
-    ['mobile full view', readMobileFullView, writeMobileFullView, 'crosslex:mobile_full_view'],
-    ['hardcore mode', readHardcoreMode, writeHardcoreMode, 'crosslex:hardcore_mode'],
+    [
+      'flip animation',
+      readFlipAnimation,
+      writeFlipAnimation,
+      'crosslex:flip_animation',
+    ],
+    [
+      'mobile full view',
+      readMobileFullView,
+      writeMobileFullView,
+      'crosslex:mobile_full_view',
+    ],
+    [
+      'hardcore mode',
+      readHardcoreMode,
+      writeHardcoreMode,
+      'crosslex:hardcore_mode',
+    ],
   ] as const;
 
   test.each(prefs)('%s defaults to false when unset', (_label, read) => {
@@ -620,10 +685,13 @@ describe('boolean preferences', () => {
     expect(read()).toBe(false);
   });
 
-  test.each(prefs)('%s treats an unexpected stored value as false', (_label, read, _write, key) => {
-    localStorage.setItem(key, 'yes');
-    expect(read()).toBe(false);
-  });
+  test.each(prefs)(
+    '%s treats an unexpected stored value as false',
+    (_label, read, _write, key) => {
+      localStorage.setItem(key, 'yes');
+      expect(read()).toBe(false);
+    },
+  );
 
   test.each(prefs)('%s survives a level change', (_label, read, write) => {
     write(true);
@@ -646,7 +714,7 @@ describe('boolean preferences', () => {
 describe('readStorageUsage', () => {
   test('reports the leveled keys for the active level, not another level', () => {
     writeActiveLevel('a2');
-    const keys = readStorageUsage().map((row) => row.key);
+    const keys = readStorageUsage().map(row => row.key);
 
     expect(keys).toContain('crosslex:words_seen:a2');
     expect(keys).toContain('crosslex:exercise_log:a2');
@@ -655,13 +723,17 @@ describe('readStorageUsage', () => {
   });
 
   test('reports zero bytes for keys that hold nothing', () => {
-    const row = readStorageUsage().find((r) => r.key === 'crosslex:learning_rate');
+    const row = readStorageUsage().find(
+      r => r.key === 'crosslex:learning_rate',
+    );
     expect(row?.bytes).toBe(0);
   });
 
   test('reports the byte size of what is actually stored', () => {
     writeLearningRate('intensive');
-    const row = readStorageUsage().find((r) => r.key === 'crosslex:learning_rate');
+    const row = readStorageUsage().find(
+      r => r.key === 'crosslex:learning_rate',
+    );
     expect(row?.bytes).toBe('intensive'.length);
   });
 });

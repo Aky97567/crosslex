@@ -25,11 +25,21 @@ export const ratenzahlung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Ratenzahlung'?",
+          question:
+            "What is the best guess for the meaning of 'die Ratenzahlung'?",
           options: [
-            { text: 'A payment method dividing a total amount into smaller regular payments over time', isCorrect: true },
-            { text: 'A penalty charged when a payment is made after the agreed deadline', isCorrect: false },
-            { text: 'A discount offered by a seller for paying the full amount upfront in cash', isCorrect: false },
+            {
+              text: 'A payment method dividing a total amount into smaller regular payments over time',
+              isCorrect: true,
+            },
+            {
+              text: 'A penalty charged when a payment is made after the agreed deadline',
+              isCorrect: false,
+            },
+            {
+              text: 'A discount offered by a seller for paying the full amount upfront in cash',
+              isCorrect: false,
+            },
           ],
         },
       },

@@ -18,17 +18,27 @@ export const buergschaft: LearnPageContent = {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
         meaning:
-          'A written commitment by a third party (Bürge) to take on another person\'s financial obligation if they fail to pay. Commonly required in Germany when renting an apartment — landlords may ask for a Bürgschaft from a parent or relative if the applicant\'s income is insufficient. Also used in lending and business contracts.',
+          "A written commitment by a third party (Bürge) to take on another person's financial obligation if they fail to pay. Commonly required in Germany when renting an apartment — landlords may ask for a Bürgschaft from a parent or relative if the applicant's income is insufficient. Also used in lending and business contracts.",
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Bürgschaft'?",
+          question:
+            "What is the best guess for the meaning of 'die Bürgschaft'?",
           options: [
-            { text: "A written guarantee by a third party to cover someone else's debts if they cannot pay", isCorrect: true },
-            { text: 'A formal permission from a landlord allowing a tenant to sublet a room', isCorrect: false },
-            { text: 'An insurance policy covering accidental damage to a rented property', isCorrect: false },
+            {
+              text: "A written guarantee by a third party to cover someone else's debts if they cannot pay",
+              isCorrect: true,
+            },
+            {
+              text: 'A formal permission from a landlord allowing a tenant to sublet a room',
+              isCorrect: false,
+            },
+            {
+              text: 'An insurance policy covering accidental damage to a rented property',
+              isCorrect: false,
+            },
           ],
         },
       },

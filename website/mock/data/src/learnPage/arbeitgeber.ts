@@ -25,11 +25,18 @@ export const arbeitgeber: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'der Arbeitgeber'?",
+          question:
+            "What is the best guess for the meaning of 'der Arbeitgeber'?",
           options: [
             { text: 'An employment agency that finds jobs', isCorrect: false },
-            { text: 'The employer — the party that gives work', isCorrect: true },
-            { text: 'A job seeker registered at the job centre', isCorrect: false },
+            {
+              text: 'The employer — the party that gives work',
+              isCorrect: true,
+            },
+            {
+              text: 'A job seeker registered at the job centre',
+              isCorrect: false,
+            },
           ],
         },
       },

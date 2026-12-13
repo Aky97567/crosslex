@@ -5,7 +5,7 @@ import { WordIntro } from './WordIntro';
 
 const getIntro = (key: keyof typeof sampleLearnPageContentList) =>
   sampleLearnPageContentList[key].content.modules.find(
-    (m) => m.moduleType === 'wordIntro',
+    m => m.moduleType === 'wordIntro',
   ) as WordIntroModule;
 
 const wohnung = getIntro('wohnung');

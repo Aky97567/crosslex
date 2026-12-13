@@ -56,7 +56,7 @@ export const fallen: LearnPageContent = {
             article: null,
             translation: 'to fall, plunge (suddenly)',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],

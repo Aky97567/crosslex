@@ -17,8 +17,7 @@ export const klein: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'Of a size that is less than normal or usual; not big.',
+        meaning: 'Of a size that is less than normal or usual; not big.',
       },
       {
         moduleType: 'meaningGuessQuestion',

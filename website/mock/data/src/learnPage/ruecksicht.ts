@@ -17,13 +17,14 @@ export const ruecksicht: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning: "Careful thought about the feelings or needs of others.",
+        meaning: 'Careful thought about the feelings or needs of others.',
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Rücksicht'?",
+          question:
+            "What is the best guess for the meaning of 'die Rücksicht'?",
           options: [
             { text: 'consideration, regard', isCorrect: true },
             { text: 'a complaint', isCorrect: false },
@@ -71,7 +72,8 @@ export const ruecksicht: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of checking your mirrors before acting — Rücksicht.",
+            content:
+              'Think of checking your mirrors before acting — Rücksicht.',
           },
         ],
       },

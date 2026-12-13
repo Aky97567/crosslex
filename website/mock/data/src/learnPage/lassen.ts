@@ -59,8 +59,7 @@ export const lassen: LearnPageContent = {
         mnemonics: [
           {
             id: 1,
-            content:
-              "'Lassen' sounds like 'lasso' — you let a lasso go loose.",
+            content: "'Lassen' sounds like 'lasso' — you let a lasso go loose.",
           },
           {
             id: 2,

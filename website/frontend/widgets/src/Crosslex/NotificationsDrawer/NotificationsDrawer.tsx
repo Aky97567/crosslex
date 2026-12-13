@@ -24,44 +24,50 @@ const NotificationsDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
   return (
     <>
       {isOpen && (
-        <div className="fixed inset-0 z-30 bg-dark opacity-50" onClick={onClose} />
+        <div
+          className="fixed inset-0 z-30 bg-dark opacity-50"
+          onClick={onClose}
+        />
       )}
       <div
-        className={`fixed top-0 right-0 h-full z-40 w-full bg-bg-l1 border-l-2 border-brand shadow-lg flex flex-col transition-transform duration-300 ${
+        className={`fixed top-0 right-0 z-40 flex h-full w-full flex-col border-l-2 border-brand bg-bg-l1 shadow-lg transition-transform duration-300 ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
         style={{ maxWidth: '380px' }}
       >
-        <div className="flex items-center justify-between px-20 h-50 border-b-2 border-brand bg-bg-l2 shrink-0">
-          <span className="text-text font-semibold">Release notes</span>
+        <div className="flex h-50 shrink-0 items-center justify-between border-b-2 border-brand bg-bg-l2 px-20">
+          <span className="font-semibold text-text">Release notes</span>
           <button
             onClick={onClose}
-            className="text-text hover:text-brand transition-colors duration-200 text-sm leading-none"
+            className="text-sm leading-none text-text transition-colors duration-200 hover:text-brand"
             aria-label="Close notifications"
           >
             ✕
           </button>
         </div>
 
-        <div className="overflow-y-auto flex-1 px-20 py-20 space-y-30">
+        <div className="flex-1 space-y-30 overflow-y-auto px-20 py-20">
           {entries.map(([buildId, entry]) => {
             const { body, changes } = entry.returningUser;
             const isLatest = buildId === CURRENT_BUILD_ID;
 
             return (
               <div key={buildId}>
-                <div className="flex items-center gap-10 mb-8">
-                  <span className="text-text text-sm opacity-50">
+                <div className="mb-8 flex items-center gap-10">
+                  <span className="text-sm text-text opacity-50">
                     {parseDateFromBuildId(buildId)}
                   </span>
                   {isLatest && <Badge variant="dark">Latest</Badge>}
                 </div>
-                <p className="text-text font-semibold mb-10">{body}</p>
+                <p className="mb-10 font-semibold text-text">{body}</p>
                 {changes.length > 0 && (
                   <ul className="space-y-5">
                     {changes.map((change, i) => (
-                      <li key={i} className="text-text text-sm opacity-70 flex gap-8">
-                        <span className="text-brand shrink-0">–</span>
+                      <li
+                        key={i}
+                        className="gap-8 flex text-sm text-text opacity-70"
+                      >
+                        <span className="shrink-0 text-brand">–</span>
                         <span>{change}</span>
                       </li>
                     ))}

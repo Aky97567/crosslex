@@ -23,7 +23,8 @@ export const verspaeten: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'sich verspäten'?",
+          question:
+            "What is the best guess for the meaning of 'sich verspäten'?",
           options: [
             { text: 'to be late', isCorrect: true },
             { text: 'to be early', isCorrect: false },
@@ -43,8 +44,7 @@ export const verspaeten: LearnPageContent = {
       {
         moduleType: 'etymology',
         heading: { text: 'Etymology' },
-        etymology:
-          "From 'ver-' + 'spät' (late) — literally 'to become late'.",
+        etymology: "From 'ver-' + 'spät' (late) — literally 'to become late'.",
       },
       {
         moduleType: 'similarWords',
@@ -65,7 +65,7 @@ export const verspaeten: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of the clock ticking past the time you meant to arrive — sich verspäten.",
+              'Think of the clock ticking past the time you meant to arrive — sich verspäten.',
           },
         ],
       },

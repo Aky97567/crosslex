@@ -908,21 +908,21 @@ const getWordLevel = (key: SampleContentKey): string[] => {
   return wordIntro?.level ?? [];
 };
 
-export const A1Words = (Object.keys(sampleLearnPageContentList) as SampleContentKeys).filter(
-  (key) => getWordLevel(key).some((l) => l === 'A1'),
-);
+export const A1Words = (
+  Object.keys(sampleLearnPageContentList) as SampleContentKeys
+).filter(key => getWordLevel(key).some(l => l === 'A1'));
 
-export const A2Words = (Object.keys(sampleLearnPageContentList) as SampleContentKeys).filter(
-  (key) => getWordLevel(key).some((l) => l === 'A2'),
-);
+export const A2Words = (
+  Object.keys(sampleLearnPageContentList) as SampleContentKeys
+).filter(key => getWordLevel(key).some(l => l === 'A2'));
 
-export const B1Words = (Object.keys(sampleLearnPageContentList) as SampleContentKeys).filter(
-  (key) => getWordLevel(key).some((l) => l === 'B1'),
-);
+export const B1Words = (
+  Object.keys(sampleLearnPageContentList) as SampleContentKeys
+).filter(key => getWordLevel(key).some(l => l === 'B1'));
 
-export const B2Words = (Object.keys(sampleLearnPageContentList) as SampleContentKeys).filter(
-  (key) => getWordLevel(key).some((l) => l === 'B2'),
-);
+export const B2Words = (
+  Object.keys(sampleLearnPageContentList) as SampleContentKeys
+).filter(key => getWordLevel(key).some(l => l === 'B2'));
 
 export const Words = B1Words;
 
@@ -935,17 +935,23 @@ export const getWordThemes = (key: SampleContentKey): WordTheme[] => {
   return wordIntro?.themes ?? [];
 };
 
-export const getWordPartOfSpeech = (key: SampleContentKey): string | undefined => {
+export const getWordPartOfSpeech = (
+  key: SampleContentKey,
+): string | undefined => {
   const wordIntro = sampleLearnPageContentList[key].content.modules.find(
     (m): m is WordIntroModule => m.moduleType === 'wordIntro',
   );
   return wordIntro?.partOfSpeech;
 };
 
-export const getThemesForPool = (pool: SampleContentKeys, minCount = 1): WordTheme[] => {
+export const getThemesForPool = (
+  pool: SampleContentKeys,
+  minCount = 1,
+): WordTheme[] => {
   const counts = new Map<WordTheme, number>();
   for (const key of pool) {
-    for (const theme of getWordThemes(key)) counts.set(theme, (counts.get(theme) ?? 0) + 1);
+    for (const theme of getWordThemes(key))
+      counts.set(theme, (counts.get(theme) ?? 0) + 1);
   }
   return Array.from(counts.entries())
     .filter(([, n]) => n >= minCount)

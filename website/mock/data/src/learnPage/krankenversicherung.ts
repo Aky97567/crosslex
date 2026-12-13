@@ -25,9 +25,13 @@ export const krankenversicherung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Krankenversicherung'?",
+          question:
+            "What is the best guess for the meaning of 'die Krankenversicherung'?",
           options: [
-            { text: 'A certificate of good health from a doctor', isCorrect: false },
+            {
+              text: 'A certificate of good health from a doctor',
+              isCorrect: false,
+            },
             { text: 'Health insurance coverage', isCorrect: true },
             { text: 'A type of sick leave entitlement', isCorrect: false },
           ],
@@ -74,7 +78,7 @@ export const krankenversicherung: LearnPageContent = {
           {
             id: 2,
             content:
-              "The word is long but logical — German often builds compound nouns like Lego bricks. Sick + Insurance = Krankenversicherung.",
+              'The word is long but logical — German often builds compound nouns like Lego bricks. Sick + Insurance = Krankenversicherung.',
           },
         ],
       },

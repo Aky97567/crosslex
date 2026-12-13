@@ -25,11 +25,18 @@ export const arbeitserlaubnis: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Arbeitserlaubnis'?",
+          question:
+            "What is the best guess for the meaning of 'die Arbeitserlaubnis'?",
           options: [
-            { text: 'A certificate confirming professional qualifications', isCorrect: false },
+            {
+              text: 'A certificate confirming professional qualifications',
+              isCorrect: false,
+            },
             { text: 'Official permission to work in Germany', isCorrect: true },
-            { text: 'A document listing your previous employers', isCorrect: false },
+            {
+              text: 'A document listing your previous employers',
+              isCorrect: false,
+            },
           ],
         },
       },

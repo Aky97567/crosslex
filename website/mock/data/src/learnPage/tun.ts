@@ -17,8 +17,7 @@ export const tun: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To perform an action or activity.',
+        meaning: 'To perform an action or activity.',
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -56,7 +55,7 @@ export const tun: LearnPageContent = {
             article: null,
             translation: 'to do, make',
             similarityScore: 3,
-            level: ["A1"],
+            level: ['A1'],
             cefrRelevant: true,
           },
         ],

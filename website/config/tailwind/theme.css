@@ -23,7 +23,7 @@
  * utilities (`mb-6`, `gap-8`, `text-base`, `shadow-xl`) non-existent here.
  */
 
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
   /* ── screens (replaced) ─────────────────────────────────────────── */
@@ -80,9 +80,9 @@
 
   /* ── fontFamily (replaced) ──────────────────────────────────────── */
   --font-*: initial;
-  --font-quicksand: Quicksand, Bryant, "Proxima Nova Soft",
-    Arial Rounded MT Bold, sans-serif;
-  --font-source: "Source Sans Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-quicksand:
+    Quicksand, Bryant, 'Proxima Nova Soft', Arial Rounded MT Bold, sans-serif;
+  --font-source: 'Source Sans Pro', ui-sans-serif, system-ui, sans-serif;
 
   /* Clearing --font-* above also removes --font-sans, which v4's preflight
    * reads through --default-font-family. Without this, the page font falls
@@ -90,8 +90,9 @@
    * preflight — v3 used `ui-sans-serif, system-ui, sans-serif`, v4.3 uses
    * `-apple-system, BlinkMacSystemFont, ...`. Pinning it keeps the v3 stack
    * and stops the default font drifting with the framework version. */
-  --default-font-family: ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --default-font-family:
+    ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
 
   /* ── lineHeight (replaced) ──────────────────────────────────────── */
   --leading-*: initial;
@@ -171,51 +172,129 @@
     forwards;
 
   @keyframes bounce {
-    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-15px); }
-    60% { transform: translateY(-8px); }
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-15px);
+    }
+    60% {
+      transform: translateY(-8px);
+    }
   }
   @keyframes flip {
-    0% { transform: rotateY(0deg); }
-    100% { transform: rotateY(180deg); }
+    0% {
+      transform: rotateY(0deg);
+    }
+    100% {
+      transform: rotateY(180deg);
+    }
   }
   @keyframes flipAndExpand {
-    0% { transform: rotateY(0deg) scale(1); opacity: 1; }
-    100% { transform: rotateY(180deg) scale(1.5) translate(0, 0); opacity: 0; }
+    0% {
+      transform: rotateY(0deg) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: rotateY(180deg) scale(1.5) translate(0, 0);
+      opacity: 0;
+    }
   }
   @keyframes flipAndScaleUp {
-    0% { transform: rotateY(0deg) scale(1); }
-    50% { transform: rotateY(90deg) scale(1.5); }
-    100% { transform: rotateY(180deg) scale(2); }
+    0% {
+      transform: rotateY(0deg) scale(1);
+    }
+    50% {
+      transform: rotateY(90deg) scale(1.5);
+    }
+    100% {
+      transform: rotateY(180deg) scale(2);
+    }
   }
   @keyframes scaleUp {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.7); }
-    100% { transform: scale(2.4); }
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.7);
+    }
+    100% {
+      transform: scale(2.4);
+    }
   }
   @keyframes vibrate {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-2px); }
-    50% { transform: translateX(2px); }
-    75% { transform: translateX(-2px); }
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-2px);
+    }
+    50% {
+      transform: translateX(2px);
+    }
+    75% {
+      transform: translateX(-2px);
+    }
   }
   @keyframes flame-pulse {
-    0%, 100% { transform: scale(1) skewX(0deg); opacity: 1; }
-    15% { transform: scale(1.04) skewX(-1deg); opacity: 0.95; }
-    30% { transform: scale(0.97) skewX(2deg); opacity: 0.98; }
-    50% { transform: scale(1.06) skewX(-2deg); opacity: 0.92; }
-    65% { transform: scale(0.98) skewX(1deg); opacity: 0.97; }
-    80% { transform: scale(1.03) skewX(-1deg); opacity: 0.93; }
+    0%,
+    100% {
+      transform: scale(1) skewX(0deg);
+      opacity: 1;
+    }
+    15% {
+      transform: scale(1.04) skewX(-1deg);
+      opacity: 0.95;
+    }
+    30% {
+      transform: scale(0.97) skewX(2deg);
+      opacity: 0.98;
+    }
+    50% {
+      transform: scale(1.06) skewX(-2deg);
+      opacity: 0.92;
+    }
+    65% {
+      transform: scale(0.98) skewX(1deg);
+      opacity: 0.97;
+    }
+    80% {
+      transform: scale(1.03) skewX(-1deg);
+      opacity: 0.93;
+    }
   }
   @keyframes count-in {
-    0% { transform: scale(0.6); opacity: 0; }
-    70% { transform: scale(1.1); opacity: 1; }
-    100% { transform: scale(1); opacity: 1; }
+    0% {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    70% {
+      transform: scale(1.1);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
   }
   @keyframes badge-reveal {
-    0% { transform: scale(0.5) rotate(-10deg); opacity: 0; }
-    70% { transform: scale(1.1) rotate(2deg); opacity: 1; }
-    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    0% {
+      transform: scale(0.5) rotate(-10deg);
+      opacity: 0;
+    }
+    70% {
+      transform: scale(1.1) rotate(2deg);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
   }
 }
 
@@ -226,7 +305,7 @@
  * --palette-bg-l1 is channel-form (not hex) because --color-bg-l1-50 and
  * --color-text-alpha-50 compose it through rgba(). */
 :root,
-[data-palette="sober"] {
+[data-palette='sober'] {
   --palette-brand: #007bff;
   --palette-brand-2: #6699cc;
   --palette-brand-3: #336699;
@@ -236,7 +315,7 @@
   --palette-bg-l2: #fff;
 }
 
-[data-palette="dark"] {
+[data-palette='dark'] {
   --palette-brand: #b9c4ff;
   --palette-brand-2: #6574cd;
   --palette-brand-3: #2d3748;
@@ -246,7 +325,7 @@
   --palette-bg-l2: #2b284e;
 }
 
-[data-palette="light"] {
+[data-palette='light'] {
   --palette-brand: #f6ad55;
   --palette-brand-2: #ffd7aa;
   --palette-brand-3: #e69945;
@@ -256,43 +335,43 @@
   --palette-bg-l2: #fff;
 }
 
-[data-palette="modern"] {
+[data-palette='modern'] {
   --palette-brand: #2196f3;
   --palette-brand-2: #64b5f6;
   --palette-brand-3: #0d47a1;
 }
 
-[data-palette="coolBlue"] {
+[data-palette='coolBlue'] {
   --palette-brand: #0099cc;
   --palette-brand-2: #66cccc;
   --palette-brand-3: #99ffff;
 }
 
-[data-palette="oceanBlue"] {
+[data-palette='oceanBlue'] {
   --palette-brand: #006699;
   --palette-brand-2: #3399cc;
   --palette-brand-3: #66ccff;
 }
 
-[data-palette="skyBlue"] {
+[data-palette='skyBlue'] {
   --palette-brand: #66b2ff;
   --palette-brand-2: #99ccff;
   --palette-brand-3: #ccffff;
 }
 
-[data-palette="pink"] {
+[data-palette='pink'] {
   --palette-brand: #e91e8c;
   --palette-brand-2: #f8a8cc;
   --palette-brand-3: #b5125e;
 }
 
-[data-palette="iris"] {
+[data-palette='iris'] {
   --palette-brand: #5c4fc3;
   --palette-brand-2: #9b8ee8;
   --palette-brand-3: #3d30a0;
 }
 
-[data-palette="classic"] {
+[data-palette='classic'] {
   --palette-brand: #000;
   --palette-brand-2: #333;
   --palette-brand-3: #555;
@@ -302,7 +381,7 @@
   --palette-bg-l2: #fff;
 }
 
-[data-palette="overlord"] {
+[data-palette='overlord'] {
   --palette-brand: #fff;
   --palette-brand-2: #888;
   --palette-brand-3: #444;
@@ -360,13 +439,19 @@
  * so they stay explicit. `--tw-gradient-stops` is still how v4 threads
  * from-/via-/to- colours through. */
 @utility bg-gradient-radial {
-  background-image: radial-gradient(ellipse at center, var(--tw-gradient-stops));
+  background-image: radial-gradient(
+    ellipse at center,
+    var(--tw-gradient-stops)
+  );
 }
 @utility bg-gradient-radial-at-t {
   background-image: radial-gradient(ellipse at top, var(--tw-gradient-stops));
 }
 @utility bg-gradient-radial-at-b {
-  background-image: radial-gradient(ellipse at bottom, var(--tw-gradient-stops));
+  background-image: radial-gradient(
+    ellipse at bottom,
+    var(--tw-gradient-stops)
+  );
 }
 @utility bg-gradient-radial-at-l {
   background-image: radial-gradient(ellipse at left, var(--tw-gradient-stops));
@@ -417,7 +502,7 @@
  * it was on v3. Disabled buttons keep the browser default. */
 @layer base {
   button:not(:disabled),
-  [role="button"]:not(:disabled) {
+  [role='button']:not(:disabled) {
     cursor: pointer;
   }
 }

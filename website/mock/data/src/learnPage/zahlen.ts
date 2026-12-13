@@ -56,7 +56,7 @@ export const zahlen: LearnPageContent = {
             article: null,
             translation: 'to pay (for something)',
             similarityScore: 4,
-            level: ["A1"],
+            level: ['A1'],
             cefrRelevant: true,
           },
         ],
@@ -72,8 +72,7 @@ export const zahlen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture handing cash to a cashier — 'Ich zahle jetzt.'",
+            content: "Picture handing cash to a cashier — 'Ich zahle jetzt.'",
           },
         ],
       },

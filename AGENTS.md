@@ -20,10 +20,14 @@ yarn build:crosslex-react   # Build React SPA (deployed to GitHub Pages)
 yarn build:storybook-react  # Build React/Vite Storybook
 
 # Testing (run inside a frontend package directory)
-yarn test                # Jest
+yarn test                # Vitest
 yarn test:watch          # Watch mode
 yarn test:ci             # CI mode with coverage
 yarn test:update         # Update snapshots
+
+# Formatting (from website/, covers the whole workspace)
+yarn format              # Prettier --write
+yarn format:check        # Prettier --check — CI runs this and fails on drift
 
 # Linting (inside a frontend package)
 yarn lint:js             # ESLint
@@ -31,6 +35,20 @@ yarn lint:css            # Stylelint
 ```
 
 To run a single test file: `yarn test <path-to-file>` from within the relevant package.
+
+**Formatting is enforced.** `.github/workflows/test.yml` runs `yarn
+format:check` and fails the job on any drift, and a `pre-commit` hook
+(`.githooks/pre-commit` → `lint-staged` → Prettier) formats staged files
+automatically, so a normal commit cannot introduce drift. `core.hooksPath` is
+wired by the root `prepare` script, so a fresh clone picks it up on
+`yarn install`. Bypass with `git commit --no-verify` only when you mean it.
+
+Prettier also sorts Tailwind classes (`prettier-plugin-tailwindcss`, reading
+`config/tailwind/theme.css`), so expect class order to change on save. Classes
+it does not recognise sort to the front — a useful tell for the dead classes
+this project's replaced scales create. Note Prettier does **not** read
+`.gitignore`; `website/.prettierignore` is what excludes build output and
+generated code.
 
 ## Git Conventions
 

@@ -64,8 +64,7 @@ export const halten: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture gripping a railing tightly — that's halten.",
+            content: "Picture gripping a railing tightly — that's halten.",
           },
         ],
       },

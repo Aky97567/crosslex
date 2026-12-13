@@ -19,17 +19,27 @@ export const arbeitnehmer: LearnPageContent = {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
         meaning:
-          "A person who works for an employer in exchange for wages or salary — the direct counterpart to Arbeitgeber (employer). German employment law grants Arbeitnehmer significant protections: dismissal protection (Kündigungsschutz), paid leave entitlement, and mandatory social insurance. The term covers both full-time and part-time workers.",
+          'A person who works for an employer in exchange for wages or salary — the direct counterpart to Arbeitgeber (employer). German employment law grants Arbeitnehmer significant protections: dismissal protection (Kündigungsschutz), paid leave entitlement, and mandatory social insurance. The term covers both full-time and part-time workers.',
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'der Arbeitnehmer'?",
+          question:
+            "What is the best guess for the meaning of 'der Arbeitnehmer'?",
           options: [
-            { text: 'A person who works for an employer in exchange for wages or salary', isCorrect: true },
-            { text: 'A person who runs their own business and hires other workers', isCorrect: false },
-            { text: 'A government official who inspects workplaces for safety compliance', isCorrect: false },
+            {
+              text: 'A person who works for an employer in exchange for wages or salary',
+              isCorrect: true,
+            },
+            {
+              text: 'A person who runs their own business and hires other workers',
+              isCorrect: false,
+            },
+            {
+              text: 'A government official who inspects workplaces for safety compliance',
+              isCorrect: false,
+            },
           ],
         },
       },
@@ -90,7 +100,7 @@ export const arbeitnehmer: LearnPageContent = {
           {
             id: 2,
             content:
-              "Remember the pair: Arbeit-NEHMER (takes work) ↔ Arbeit-GEBER (gives work). Two sides of every employment contract.",
+              'Remember the pair: Arbeit-NEHMER (takes work) ↔ Arbeit-GEBER (gives work). Two sides of every employment contract.',
           },
         ],
       },

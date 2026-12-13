@@ -17,8 +17,7 @@ export const leicht: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'Not heavy in weight, or not difficult to do.',
+        meaning: 'Not heavy in weight, or not difficult to do.',
       },
       {
         moduleType: 'meaningGuessQuestion',

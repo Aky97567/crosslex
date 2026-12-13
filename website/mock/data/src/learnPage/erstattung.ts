@@ -24,11 +24,21 @@ export const erstattung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Erstattung'?",
+          question:
+            "What is the best guess for the meaning of 'die Erstattung'?",
           options: [
-            { text: 'The repayment of costs or expenses you have already paid', isCorrect: true },
-            { text: 'A penalty fee charged for a late payment', isCorrect: false },
-            { text: 'An advance payment made before a service is provided', isCorrect: false },
+            {
+              text: 'The repayment of costs or expenses you have already paid',
+              isCorrect: true,
+            },
+            {
+              text: 'A penalty fee charged for a late payment',
+              isCorrect: false,
+            },
+            {
+              text: 'An advance payment made before a service is provided',
+              isCorrect: false,
+            },
           ],
         },
       },

@@ -17,8 +17,7 @@ export const neu: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'Recently made, introduced, or discovered; not old.',
+        meaning: 'Recently made, introduced, or discovered; not old.',
       },
       {
         moduleType: 'meaningGuessQuestion',

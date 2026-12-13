@@ -17,8 +17,7 @@ export const laufen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To move quickly on foot, or more generally, to walk.',
+        meaning: 'To move quickly on foot, or more generally, to walk.',
       },
       {
         moduleType: 'meaningGuessQuestion',

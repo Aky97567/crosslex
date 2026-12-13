@@ -23,7 +23,8 @@ export const verantwortlich: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'verantwortlich'?",
+          question:
+            "What is the best guess for the meaning of 'verantwortlich'?",
           options: [
             { text: 'responsible', isCorrect: true },
             { text: 'careless', isCorrect: false },
@@ -46,9 +47,12 @@ export const verantwortlich: LearnPageContent = {
         positivPredicativ: 'Die Mitarbeiterin ist {{verantwortlich}}.',
         positivAttributiv: 'Das ist eine {{verantwortliche}} Mitarbeiterin.',
         komparativPredicativ: 'Sie ist {{verantwortlicher}} als ihr Vorgänger.',
-        komparativAttributiv: 'Das ist die {{verantwortlichere}} Mitarbeiterin.',
-        superlativPredicativ: 'Der Mitarbeiter handelt {{am verantwortlichsten}} von allen.',
-        superlativAttributiv: 'Das ist der {{verantwortlichste}} Mitarbeiter der Abteilung.',
+        komparativAttributiv:
+          'Das ist die {{verantwortlichere}} Mitarbeiterin.',
+        superlativPredicativ:
+          'Der Mitarbeiter handelt {{am verantwortlichsten}} von allen.',
+        superlativAttributiv:
+          'Das ist der {{verantwortlichste}} Mitarbeiter der Abteilung.',
       },
       {
         moduleType: 'etymology',

@@ -18,8 +18,7 @@ export const ausdrucken: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To produce a paper copy of a document using a printer.',
+        meaning: 'To produce a paper copy of a document using a printer.',
       },
       {
         moduleType: 'meaningGuessQuestion',

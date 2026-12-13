@@ -25,11 +25,21 @@ export const nebenkostenabrechnung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Nebenkostenabrechnung'?",
+          question:
+            "What is the best guess for the meaning of 'die Nebenkostenabrechnung'?",
           options: [
-            { text: 'The annual statement reconciling actual utility and shared service costs for a rented property', isCorrect: true },
-            { text: 'A monthly utility bill sent directly to the tenant by the energy provider', isCorrect: false },
-            { text: 'A list of repairs the tenant must pay for when moving out of a property', isCorrect: false },
+            {
+              text: 'The annual statement reconciling actual utility and shared service costs for a rented property',
+              isCorrect: true,
+            },
+            {
+              text: 'A monthly utility bill sent directly to the tenant by the energy provider',
+              isCorrect: false,
+            },
+            {
+              text: 'A list of repairs the tenant must pay for when moving out of a property',
+              isCorrect: false,
+            },
           ],
         },
       },

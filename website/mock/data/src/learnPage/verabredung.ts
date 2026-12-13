@@ -24,7 +24,8 @@ export const verabredung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Verabredung'?",
+          question:
+            "What is the best guess for the meaning of 'die Verabredung'?",
           options: [
             { text: 'a formal medical appointment', isCorrect: false },
             { text: 'an arrangement to meet someone', isCorrect: true },

@@ -17,8 +17,7 @@ export const sterben: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          "To stop living; to reach the end of one's life.",
+        meaning: "To stop living; to reach the end of one's life.",
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -56,7 +55,7 @@ export const sterben: LearnPageContent = {
             article: null,
             translation: 'to pass away (formal)',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],
@@ -73,7 +72,7 @@ export const sterben: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture wilting flowers to remember: without water, sie sterben.",
+              'Picture wilting flowers to remember: without water, sie sterben.',
           },
         ],
       },

@@ -25,11 +25,15 @@ export const mietvertrag: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'der Mietvertrag'?",
+          question:
+            "What is the best guess for the meaning of 'der Mietvertrag'?",
           options: [
             { text: 'A rental contract or lease agreement', isCorrect: true },
             { text: 'A purchase agreement for property', isCorrect: false },
-            { text: 'A utility contract for gas or electricity', isCorrect: false },
+            {
+              text: 'A utility contract for gas or electricity',
+              isCorrect: false,
+            },
           ],
         },
       },
@@ -82,7 +86,7 @@ export const mietvertrag: LearnPageContent = {
           {
             id: 2,
             content:
-              "The word is two parts: rent (Miete) + contract (Vertrag). If you know both halves, you know the whole.",
+              'The word is two parts: rent (Miete) + contract (Vertrag). If you know both halves, you know the whole.',
           },
         ],
       },

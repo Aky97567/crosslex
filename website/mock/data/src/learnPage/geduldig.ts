@@ -47,7 +47,8 @@ export const geduldig: LearnPageContent = {
         positivAttributiv: 'Das ist eine {{geduldige}} Lehrerin.',
         komparativPredicativ: 'Sie ist {{geduldiger}} als ich.',
         komparativAttributiv: 'Das ist die {{geduldigere}} Lehrerin.',
-        superlativPredicativ: 'Die Lehrerin war von allen Eltern {{am geduldigsten}}.',
+        superlativPredicativ:
+          'Die Lehrerin war von allen Eltern {{am geduldigsten}}.',
         superlativAttributiv: 'Das ist die {{geduldigste}} Lehrerin.',
       },
       {
@@ -81,8 +82,7 @@ export const geduldig: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Think of calmly waiting without complaint — geduldig.",
+            content: 'Think of calmly waiting without complaint — geduldig.',
           },
         ],
       },

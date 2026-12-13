@@ -39,7 +39,11 @@ const BORDER_COLORS: Record<AutoAdvanceDialogProps['variant'], string> = {
 // space. `pathLength="100"` (SVG2) normalizes the path to exactly 100
 // units regardless of actual pixel perimeter, so the dash math stays
 // simple percentages rather than a hand-computed perimeter formula.
-const buildClockwisePath = (width: number, height: number, radius: number): string => {
+const buildClockwisePath = (
+  width: number,
+  height: number,
+  radius: number,
+): string => {
   const o = STROKE_WIDTH / 2; // inset so the stroke isn't clipped at the edge
   const w = width - STROKE_WIDTH;
   const h = height - STROKE_WIDTH;
@@ -68,7 +72,9 @@ const AutoAdvanceDialog: React.FC<AutoAdvanceDialogProps> = ({
   const borderColor = BORDER_COLORS[variant];
   const boxRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
-  const [size, setSize] = useState<{ width: number; height: number } | null>(null);
+  const [size, setSize] = useState<{ width: number; height: number } | null>(
+    null,
+  );
 
   const onAdvanceRef = useRef(onAdvance);
   onAdvanceRef.current = onAdvance;
@@ -78,7 +84,8 @@ const AutoAdvanceDialog: React.FC<AutoAdvanceDialogProps> = ({
   useEffect(() => {
     const el = boxRef.current;
     if (!el) return;
-    const measure = () => setSize({ width: el.offsetWidth, height: el.offsetHeight });
+    const measure = () =>
+      setSize({ width: el.offsetWidth, height: el.offsetHeight });
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(el);
@@ -117,7 +124,7 @@ const AutoAdvanceDialog: React.FC<AutoAdvanceDialogProps> = ({
       <div className="absolute inset-0 bg-dark opacity-50" />
       <div
         ref={boxRef}
-        className="relative bg-bg-l2 border-2 border-brand rounded-lg p-30 max-w-4xl w-full shadow-lg text-center"
+        className="relative w-full max-w-4xl rounded-lg border-2 border-brand bg-bg-l2 p-30 text-center shadow-lg"
       >
         {size && (
           // top/left = -DIALOG_BORDER_WIDTH, not `inset-0`: an
@@ -133,7 +140,7 @@ const AutoAdvanceDialog: React.FC<AutoAdvanceDialogProps> = ({
           <svg
             width={size.width}
             height={size.height}
-            className="absolute pointer-events-none"
+            className="pointer-events-none absolute"
             style={{ top: -DIALOG_BORDER_WIDTH, left: -DIALOG_BORDER_WIDTH }}
             aria-hidden="true"
           >
@@ -150,10 +157,10 @@ const AutoAdvanceDialog: React.FC<AutoAdvanceDialogProps> = ({
             />
           </svg>
         )}
-        <p className="text-text text-sm mb-20">{message}</p>
+        <p className="mb-20 text-sm text-text">{message}</p>
         <button
           onClick={onAdvance}
-          className="bg-brand border-2 border-brand rounded-md px-40 py-10 text-text-cta text-sm transition-colors duration-300"
+          className="rounded-md border-2 border-brand bg-brand px-40 py-10 text-sm text-text-cta transition-colors duration-300"
         >
           {buttonLabel}
         </button>

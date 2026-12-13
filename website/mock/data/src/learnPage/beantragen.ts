@@ -27,7 +27,10 @@ export const beantragen: LearnPageContent = {
           question: "What is the best guess for the meaning of 'beantragen'?",
           options: [
             { text: 'To refuse a request', isCorrect: false },
-            { text: 'To submit a formal application for something', isCorrect: true },
+            {
+              text: 'To submit a formal application for something',
+              isCorrect: true,
+            },
             { text: 'To pay a fee', isCorrect: false },
           ],
         },

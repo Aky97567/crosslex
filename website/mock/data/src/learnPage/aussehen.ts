@@ -18,8 +18,7 @@ export const aussehen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To have a particular appearance; to look a certain way.',
+        meaning: 'To have a particular appearance; to look a certain way.',
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -66,7 +65,7 @@ export const aussehen: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture checking yourself in the mirror to see how you aussehen.",
+              'Picture checking yourself in the mirror to see how you aussehen.',
           },
         ],
       },

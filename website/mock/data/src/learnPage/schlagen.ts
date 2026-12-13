@@ -56,7 +56,7 @@ export const schlagen: LearnPageContent = {
             article: null,
             translation: 'to hit, whack (colloquial)',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             register: 'colloquial',
             cefrRelevant: true,
           },

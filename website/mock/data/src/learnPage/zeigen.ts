@@ -17,8 +17,7 @@ export const zeigen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To let someone see something, or to point something out.',
+        meaning: 'To let someone see something, or to point something out.',
       },
       {
         moduleType: 'meaningGuessQuestion',

@@ -9,11 +9,11 @@ const formatBytes = (bytes: number): string => {
 };
 
 const SHORT_KEY: Record<string, string> = {
-  'crosslex:words_seen':      'Words seen',
-  'crosslex:exercise_log':    'Exercise log',
-  'crosslex:learning_rate':   'Learning rate',
+  'crosslex:words_seen': 'Words seen',
+  'crosslex:exercise_log': 'Exercise log',
+  'crosslex:learning_rate': 'Learning rate',
   'crosslex:session_timeout': 'Session timeout',
-  'crosslex:seen_build':      'Seen build',
+  'crosslex:seen_build': 'Seen build',
 };
 
 export const StorageSection: React.FC = () => {
@@ -26,16 +26,18 @@ export const StorageSection: React.FC = () => {
       <ul className="space-y-8">
         {usage.map(({ key, bytes }) => (
           <li key={key} className="flex justify-between text-sm">
-            <span className="text-text opacity-70">{SHORT_KEY[key] ?? key}</span>
+            <span className="text-text opacity-70">
+              {SHORT_KEY[key] ?? key}
+            </span>
             <span className="text-text tabular-nums">{formatBytes(bytes)}</span>
           </li>
         ))}
       </ul>
-      <div className="flex justify-between text-sm font-semibold mt-10 border-t border-brand pt-10 opacity-70">
+      <div className="mt-10 flex justify-between border-t border-brand pt-10 text-sm font-semibold opacity-70">
         <span className="text-text">Total</span>
         <span className="text-text tabular-nums">{formatBytes(total)}</span>
       </div>
-      <p className="text-text text-sm opacity-60 mt-10">
+      <p className="mt-10 text-sm text-text opacity-60">
         All data is stored locally in your browser and never sent to a server.
       </p>
     </div>

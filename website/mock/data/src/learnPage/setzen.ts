@@ -23,8 +23,7 @@ export const setzen: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question:
-            "What is the best guess for the meaning of 'sich setzen'?",
+          question: "What is the best guess for the meaning of 'sich setzen'?",
           options: [
             { text: 'to sit down', isCorrect: true },
             { text: 'to stand up', isCorrect: false },

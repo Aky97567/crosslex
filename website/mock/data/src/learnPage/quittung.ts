@@ -26,9 +26,18 @@ export const quittung: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'die Quittung'?",
           options: [
-            { text: 'A written confirmation that a payment has been received', isCorrect: true },
-            { text: 'A formal invoice requesting payment for goods or services', isCorrect: false },
-            { text: 'A bank statement showing your monthly account activity', isCorrect: false },
+            {
+              text: 'A written confirmation that a payment has been received',
+              isCorrect: true,
+            },
+            {
+              text: 'A formal invoice requesting payment for goods or services',
+              isCorrect: false,
+            },
+            {
+              text: 'A bank statement showing your monthly account activity',
+              isCorrect: false,
+            },
           ],
         },
       },

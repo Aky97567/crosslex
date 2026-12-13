@@ -25,11 +25,21 @@ export const kontoauszug: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'der Kontoauszug'?",
+          question:
+            "What is the best guess for the meaning of 'der Kontoauszug'?",
           options: [
-            { text: 'A detailed record of all transactions and balances on your bank account', isCorrect: true },
-            { text: 'A formal instruction sent to your bank to transfer funds to another account', isCorrect: false },
-            { text: 'A document confirming that your bank account has been successfully opened', isCorrect: false },
+            {
+              text: 'A detailed record of all transactions and balances on your bank account',
+              isCorrect: true,
+            },
+            {
+              text: 'A formal instruction sent to your bank to transfer funds to another account',
+              isCorrect: false,
+            },
+            {
+              text: 'A document confirming that your bank account has been successfully opened',
+              isCorrect: false,
+            },
           ],
         },
       },

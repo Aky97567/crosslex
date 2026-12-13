@@ -18,8 +18,7 @@ export const einkaufen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To go and buy things, especially food and everyday items.',
+        meaning: 'To go and buy things, especially food and everyday items.',
       },
       {
         moduleType: 'meaningGuessQuestion',

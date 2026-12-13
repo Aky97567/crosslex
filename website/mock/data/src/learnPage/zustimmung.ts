@@ -23,7 +23,8 @@ export const zustimmung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Zustimmung'?",
+          question:
+            "What is the best guess for the meaning of 'die Zustimmung'?",
           options: [
             { text: 'consent, approval', isCorrect: true },
             { text: 'a refusal', isCorrect: false },
@@ -72,7 +73,7 @@ export const zustimmung: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of raising your hand in agreement — Zustimmung.",
+            content: 'Think of raising your hand in agreement — Zustimmung.',
           },
         ],
       },

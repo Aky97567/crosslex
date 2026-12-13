@@ -23,7 +23,8 @@ export const berechtigung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Berechtigung'?",
+          question:
+            "What is the best guess for the meaning of 'die Berechtigung'?",
           options: [
             { text: 'authorization, entitlement', isCorrect: true },
             { text: 'a punishment', isCorrect: false },
@@ -72,7 +73,7 @@ export const berechtigung: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of a badge granting you the right of entry — Berechtigung.",
+              'Think of a badge granting you the right of entry — Berechtigung.',
           },
         ],
       },

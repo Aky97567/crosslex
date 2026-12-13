@@ -23,7 +23,8 @@ export const entwicklung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Entwicklung'?",
+          question:
+            "What is the best guess for the meaning of 'die Entwicklung'?",
           options: [
             { text: 'development', isCorrect: true },
             { text: 'a mistake', isCorrect: false },
@@ -71,8 +72,7 @@ export const entwicklung: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Think of a plant slowly unfurling — Entwicklung.",
+            content: 'Think of a plant slowly unfurling — Entwicklung.',
           },
         ],
       },

@@ -26,9 +26,18 @@ export const rente: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'die Rente'?",
           options: [
-            { text: 'A regular monthly payment received after retirement', isCorrect: true },
-            { text: 'A one-time payment made when leaving a job', isCorrect: false },
-            { text: 'A government subsidy for low-income workers', isCorrect: false },
+            {
+              text: 'A regular monthly payment received after retirement',
+              isCorrect: true,
+            },
+            {
+              text: 'A one-time payment made when leaving a job',
+              isCorrect: false,
+            },
+            {
+              text: 'A government subsidy for low-income workers',
+              isCorrect: false,
+            },
           ],
         },
       },

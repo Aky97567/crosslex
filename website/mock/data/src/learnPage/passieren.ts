@@ -56,7 +56,7 @@ export const passieren: LearnPageContent = {
             article: null,
             translation: 'to happen, occur (formal)',
             similarityScore: 4,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],

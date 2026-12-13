@@ -1,9 +1,16 @@
 export { TabbedCarousel } from './Carousel';
 export { ExpandableSectionCard } from './ExpandableSectionCard';
 
-export { renderContentModule, sortModulesByDisplayOrder } from './ContentModules';
+export {
+  renderContentModule,
+  sortModulesByDisplayOrder,
+} from './ContentModules';
 
-export { PaletteSwitcher, PALETTES, getInitialPalette } from './PaletteSwitcher';
+export {
+  PaletteSwitcher,
+  PALETTES,
+  getInitialPalette,
+} from './PaletteSwitcher';
 export type { Palette } from './PaletteSwitcher';
 
 export type {
@@ -80,5 +87,15 @@ export {
   useSessionState,
 } from './Session';
 
-export type { StoragePort, StorageSnapshot, CrosslexStorageContextValue } from './storage';
-export { LocalStorageAdapter, MemoryStorageAdapter, createMemoryAdapter, CrosslexStorageProvider, useCrosslexStorage } from './storage';
+export type {
+  StoragePort,
+  StorageSnapshot,
+  CrosslexStorageContextValue,
+} from './storage';
+export {
+  LocalStorageAdapter,
+  MemoryStorageAdapter,
+  createMemoryAdapter,
+  CrosslexStorageProvider,
+  useCrosslexStorage,
+} from './storage';

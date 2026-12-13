@@ -47,7 +47,8 @@ export const gefaehrlich: LearnPageContent = {
         positivAttributiv: 'Das ist eine {{gefährliche}} Straße.',
         komparativPredicativ: 'Diese Straße ist {{gefährlicher}} als jene.',
         komparativAttributiv: 'Das ist die {{gefährlichere}} Straße.',
-        superlativPredicativ: 'Diese Straße ist bei Glatteis {{am gefährlichsten}}.',
+        superlativPredicativ:
+          'Diese Straße ist bei Glatteis {{am gefährlichsten}}.',
         superlativAttributiv: 'Das ist die {{gefährlichste}} Straße der Stadt.',
       },
       {

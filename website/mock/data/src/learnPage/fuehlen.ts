@@ -17,15 +17,13 @@ export const fuehlen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To experience a particular physical or emotional state.',
+        meaning: 'To experience a particular physical or emotional state.',
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question:
-            "What is the best guess for the meaning of 'sich fühlen'?",
+          question: "What is the best guess for the meaning of 'sich fühlen'?",
           options: [
             { text: 'to feel (a state)', isCorrect: true },
             { text: 'to think', isCorrect: false },

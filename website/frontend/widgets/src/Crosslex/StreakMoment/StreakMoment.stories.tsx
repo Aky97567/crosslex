@@ -40,11 +40,19 @@ export const DayOne: StoryObj<typeof StreakMoment> = {
 };
 
 export const WithBadge: StoryObj<typeof StreakMoment> = {
-  args: { flameVariant: FLAME_FILES[1], streakCount: 7, newBadge: BADGES.find(b => b.days === 7) },
+  args: {
+    flameVariant: FLAME_FILES[1],
+    streakCount: 7,
+    newBadge: BADGES.find(b => b.days === 7),
+  },
   name: 'With badge unlock (7-day Flame)',
 };
 
 export const WithRareBadge: StoryObj<typeof StreakMoment> = {
-  args: { flameVariant: FLAME_FILES[4], streakCount: 100, newBadge: BADGES.find(b => b.days === 100) },
+  args: {
+    flameVariant: FLAME_FILES[4],
+    streakCount: 100,
+    newBadge: BADGES.find(b => b.days === 100),
+  },
   name: 'With rare badge (100-day Century)',
 };

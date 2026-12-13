@@ -26,9 +26,18 @@ export const zeugnis: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'das Zeugnis'?",
           options: [
-            { text: 'A formal certificate or reference letter evaluating performance', isCorrect: true },
-            { text: 'A written complaint filed against an employee', isCorrect: false },
-            { text: 'A document confirming an address registration', isCorrect: false },
+            {
+              text: 'A formal certificate or reference letter evaluating performance',
+              isCorrect: true,
+            },
+            {
+              text: 'A written complaint filed against an employee',
+              isCorrect: false,
+            },
+            {
+              text: 'A document confirming an address registration',
+              isCorrect: false,
+            },
           ],
         },
       },

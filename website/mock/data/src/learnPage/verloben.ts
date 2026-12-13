@@ -24,7 +24,8 @@ export const verloben: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'sich verloben'?",
+          question:
+            "What is the best guess for the meaning of 'sich verloben'?",
           options: [
             { text: 'to get engaged', isCorrect: true },
             { text: 'to get divorced', isCorrect: false },
@@ -65,7 +66,7 @@ export const verloben: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture a ring box opening — the classic verloben moment.",
+              'Picture a ring box opening — the classic verloben moment.',
           },
         ],
       },

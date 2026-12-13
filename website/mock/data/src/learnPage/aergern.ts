@@ -17,8 +17,7 @@ export const aergern: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To feel annoyed, angry, or irritated about something.',
+        meaning: 'To feel annoyed, angry, or irritated about something.',
       },
       {
         moduleType: 'meaningGuessQuestion',

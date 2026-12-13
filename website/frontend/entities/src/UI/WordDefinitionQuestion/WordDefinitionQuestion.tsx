@@ -37,11 +37,11 @@ const WordDefinitionQuestion: React.FC<Props> = ({
     })),
   );
 
-  const isAnswered = optionStates.some((s) => s.isClicked);
+  const isAnswered = optionStates.some(s => s.isClicked);
 
   const handleOptionClick = (index: number) => {
     if (isAnswered) return;
-    setOptionStates((prev) =>
+    setOptionStates(prev =>
       prev.map((state, i) =>
         i === index
           ? {
@@ -64,8 +64,8 @@ const WordDefinitionQuestion: React.FC<Props> = ({
       onClose={onClose}
       showContent={showContent}
     >
-      <div className="flex justify-center mb-30">
-        <BodyText as="span" className="text-brand font-bold text-lg md:text-xl">
+      <div className="mb-30 flex justify-center">
+        <BodyText as="span" className="text-lg font-bold text-brand md:text-xl">
           {displayWord}
         </BodyText>
       </div>
@@ -73,18 +73,18 @@ const WordDefinitionQuestion: React.FC<Props> = ({
         {wordDefinitionQuestion.options.map((option, index) => (
           <div
             key={index}
-            className={`border-2 rounded-lg px-40 py-10 mb-10 transition-colors duration-300 border-color7 ${
+            className={`mb-10 rounded-lg border-2 border-color7 px-40 py-10 transition-colors duration-300 ${
               isAnswered ? 'cursor-default' : 'cursor-pointer'
             } ${
               optionStates[index].isClicked
                 ? optionStates[index].isCorrect
-                  ? 'border-color1 bg-color2 text-white animate-bounce'
-                  : 'border-color3 bg-color4 text-white animate-vibrate'
+                  ? 'animate-bounce border-color1 bg-color2 text-white'
+                  : 'animate-vibrate border-color3 bg-color4 text-white'
                 : isAnswered
                   ? option.isCorrect
                     ? 'border-color1 bg-color2 text-white'
                     : 'opacity-40'
-                  : 'bg-gradient-brand hover:bg-none hover:bg-brand-2'
+                  : 'bg-gradient-brand hover:bg-brand-2 hover:bg-none'
             }`}
             onClick={() => handleOptionClick(index)}
           >

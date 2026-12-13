@@ -1,5 +1,14 @@
 import { MutableRefObject, useCallback, useRef, useState } from 'react';
-import { sampleLearnPageContentList, A1Words, A2Words, B1Words, B2Words, SampleContentKey, getWordThemes, getWordPartOfSpeech } from '@whitelotus/mock-test';
+import {
+  sampleLearnPageContentList,
+  A1Words,
+  A2Words,
+  B1Words,
+  B2Words,
+  SampleContentKey,
+  getWordThemes,
+  getWordPartOfSpeech,
+} from '@whitelotus/mock-test';
 import {
   writeWordsSeen,
   updateWordStats,
@@ -62,15 +71,17 @@ const getLevelPool = () => LEVEL_WORD_POOLS[readActiveLevel()];
 // independently-combinable filters.
 const getWordPool = (filter?: SessionFilter) => {
   const pool = getLevelPool();
-  if (filter === 'verbs_only') return pool.filter((w) => getWordPartOfSpeech(w) === 'verb');
-  if (filter === 'adjectives_only') return pool.filter((w) => getWordPartOfSpeech(w) === 'adjective');
-  if (filter) return pool.filter((w) => getWordThemes(w).includes(filter));
+  if (filter === 'verbs_only')
+    return pool.filter(w => getWordPartOfSpeech(w) === 'verb');
+  if (filter === 'adjectives_only')
+    return pool.filter(w => getWordPartOfSpeech(w) === 'adjective');
+  if (filter) return pool.filter(w => getWordThemes(w).includes(filter));
   return pool;
 };
 
 const getActiveWords = (filter?: SessionFilter) => {
   const known = new Set(readKnownWords());
-  return getWordPool(filter).filter((w) => !known.has(w));
+  return getWordPool(filter).filter(w => !known.has(w));
 };
 
 const buildInitialCard = (
@@ -78,23 +89,43 @@ const buildInitialCard = (
   learningRate: ReturnType<typeof readLearningRate>,
   sessionDurationMs: number,
   filter?: SessionFilter,
-): { wordKey: string; cardType: CardType; exerciseData: ExerciseData | null } => {
+): {
+  wordKey: string;
+  cardType: CardType;
+  exerciseData: ExerciseData | null;
+} => {
   const activeWords = getActiveWords(filter);
   const { wordKey, cardType } = pickNextCard(
     activeWords,
     wordStats,
-    { lastIntroducedWordKey: null, exercisesSinceLastIntro: 0, sessionDurationMs },
+    {
+      lastIntroducedWordKey: null,
+      exercisesSinceLastIntro: 0,
+      sessionDurationMs,
+    },
     learningRate,
     sampleLearnPageContentList,
   );
   const exerciseData =
     cardType !== 'wordIntro'
-      ? generateExerciseDataSafe(wordKey, cardType, activeWords, sampleLearnPageContentList, wordStats)
+      ? generateExerciseDataSafe(
+          wordKey,
+          cardType,
+          activeWords,
+          sampleLearnPageContentList,
+          wordStats,
+        )
       : null;
   return { wordKey, cardType, exerciseData };
 };
 
-export const useSessionState = ({ sessionId, durationMs, sessionFilter, onComplete, startedAt }: Params) => {
+export const useSessionState = ({
+  sessionId,
+  durationMs,
+  sessionFilter,
+  onComplete,
+  startedAt,
+}: Params) => {
   const learningRate = useRef(readLearningRate());
   const filterRef = useRef(sessionFilter);
 
@@ -103,10 +134,17 @@ export const useSessionState = ({ sessionId, durationMs, sessionFilter, onComple
   );
   const [answered, setAnswered] = useState<boolean | null>(null);
   const [reviewWordKey, setReviewWordKey] = useState<string | null>(null);
-  const [pendingKnownWordKey, setPendingKnownWordKey] = useState<string | null>(null);
+  const [pendingKnownWordKey, setPendingKnownWordKey] = useState<string | null>(
+    null,
+  );
 
   const initialCard = useRef(
-    buildInitialCard(wordStats, learningRate.current, durationMs, filterRef.current),
+    buildInitialCard(
+      wordStats,
+      learningRate.current,
+      durationMs,
+      filterRef.current,
+    ),
   );
 
   const [runner, setRunner] = useState<RunnerState>(() => {
@@ -114,7 +152,8 @@ export const useSessionState = ({ sessionId, durationMs, sessionFilter, onComple
     return {
       cardKey: 0,
       ...card,
-      lastIntroducedWordKey: card.cardType === 'wordIntro' ? card.wordKey : null,
+      lastIntroducedWordKey:
+        card.cardType === 'wordIntro' ? card.wordKey : null,
       exercisesSinceLastIntro: card.cardType === 'wordIntro' ? 0 : 1,
       cardsDone: 0,
       correctCount: 0,
@@ -132,7 +171,7 @@ export const useSessionState = ({ sessionId, durationMs, sessionFilter, onComple
       correct: boolean | null,
       retryCard?: { wordKey: string; cardType: Exclude<CardType, 'wordIntro'> },
     ) => {
-      setRunner((prev) => {
+      setRunner(prev => {
         const isExercise = prev.cardType !== 'wordIntro';
         const newCardsDone = isExercise ? prev.cardsDone + 1 : prev.cardsDone;
         const newCorrectCount =
@@ -156,7 +195,12 @@ export const useSessionState = ({ sessionId, durationMs, sessionFilter, onComple
           });
         } else if (!isExercise) {
           nextWordStats = seedWordStats(wordStats, prev.wordKey);
-          appendExerciseEvent({ ts: Date.now(), sessionId, wordKey: prev.wordKey, type: 'intro' });
+          appendExerciseEvent({
+            ts: Date.now(),
+            sessionId,
+            wordKey: prev.wordKey,
+            type: 'intro',
+          });
         }
 
         if (nextWordStats !== wordStats) {
@@ -174,8 +218,12 @@ export const useSessionState = ({ sessionId, durationMs, sessionFilter, onComple
           return prev;
         }
 
-        const newExercisesSinceLastIntro = isExercise ? prev.exercisesSinceLastIntro + 1 : 0;
-        const newLastIntroducedWordKey = !isExercise ? prev.wordKey : prev.lastIntroducedWordKey;
+        const newExercisesSinceLastIntro = isExercise
+          ? prev.exercisesSinceLastIntro + 1
+          : 0;
+        const newLastIntroducedWordKey = !isExercise
+          ? prev.wordKey
+          : prev.lastIntroducedWordKey;
         const activeWords = getActiveWords(filterRef.current);
 
         let wordKey: string;
@@ -200,7 +248,13 @@ export const useSessionState = ({ sessionId, durationMs, sessionFilter, onComple
 
         const exerciseData =
           cardType !== 'wordIntro'
-            ? generateExerciseDataSafe(wordKey, cardType, activeWords, sampleLearnPageContentList, nextWordStats)
+            ? generateExerciseDataSafe(
+                wordKey,
+                cardType,
+                activeWords,
+                sampleLearnPageContentList,
+                nextWordStats,
+              )
             : null;
 
         const isNewWord = cardType === 'wordIntro';
@@ -215,7 +269,9 @@ export const useSessionState = ({ sessionId, durationMs, sessionFilter, onComple
           cardsDone: newCardsDone,
           correctCount: newCorrectCount,
           wordsNew: isNewWord ? prev.wordsNew + 1 : prev.wordsNew,
-          wordsReviewed: !isNewWord ? prev.wordsReviewed + 1 : prev.wordsReviewed,
+          wordsReviewed: !isNewWord
+            ? prev.wordsReviewed + 1
+            : prev.wordsReviewed,
         };
       });
       setAnswered(null);

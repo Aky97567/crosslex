@@ -23,7 +23,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
         // resolution from each triggering their own redundant fetch.
         if (!this.publicKeyPromise) {
           this.publicKeyPromise = getJwtPublicKey(this.configService).catch(
-            (err) => {
+            err => {
               // Don't let one transient failure become permanent — reset
               // so the next call gets to retry instead of replaying this
               // same rejection forever.
@@ -34,8 +34,8 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
         }
 
         this.publicKeyPromise.then(
-          (key) => done(null, key),
-          (err) => done(err instanceof Error ? err : new Error(String(err))),
+          key => done(null, key),
+          err => done(err instanceof Error ? err : new Error(String(err))),
         );
       },
     });

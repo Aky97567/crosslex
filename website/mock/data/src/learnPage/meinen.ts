@@ -56,7 +56,7 @@ export const meinen: LearnPageContent = {
             article: null,
             translation: "to think, find (in one's opinion)",
             similarityScore: 3,
-            level: ["A2"],
+            level: ['A2'],
             cefrRelevant: true,
           },
         ],
@@ -67,8 +67,7 @@ export const meinen: LearnPageContent = {
         mnemonics: [
           {
             id: 1,
-            content:
-              "'Meinen' sounds like 'mean in' — what do you mean?",
+            content: "'Meinen' sounds like 'mean in' — what do you mean?",
           },
           {
             id: 2,

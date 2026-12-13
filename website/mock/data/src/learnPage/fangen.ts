@@ -56,7 +56,7 @@ export const fangen: LearnPageContent = {
             article: null,
             translation: 'to catch, capture',
             similarityScore: 4,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],
@@ -72,8 +72,7 @@ export const fangen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture a goalkeeper diving to fangen the ball.",
+            content: 'Picture a goalkeeper diving to fangen the ball.',
           },
         ],
       },

@@ -64,8 +64,7 @@ export const stehen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture waiting patiently in line — that's stehen.",
+            content: "Picture waiting patiently in line — that's stehen.",
           },
         ],
       },

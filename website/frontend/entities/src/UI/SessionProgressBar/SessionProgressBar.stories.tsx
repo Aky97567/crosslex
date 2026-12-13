@@ -10,8 +10,15 @@ export default {
     durationMs: 30 * 60 * 1000,
   },
   argTypes: {
-    elapsed:     { control: { type: 'range', min: 0, max: 30 * 60 * 1000, step: 1000 }, name: 'Elapsed (ms)' },
-    durationMs:  { control: { type: 'select' }, options: [5, 10, 15, 30].map(m => m * 60 * 1000), name: 'Duration' },
+    elapsed: {
+      control: { type: 'range', min: 0, max: 30 * 60 * 1000, step: 1000 },
+      name: 'Elapsed (ms)',
+    },
+    durationMs: {
+      control: { type: 'select' },
+      options: [5, 10, 15, 30].map(m => m * 60 * 1000),
+      name: 'Duration',
+    },
   },
 } as Meta<typeof SessionProgressBar>;
 

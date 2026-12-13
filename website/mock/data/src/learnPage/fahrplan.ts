@@ -26,7 +26,10 @@ export const fahrplan: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'der Fahrplan'?",
           options: [
-            { text: 'a timetable showing departure and arrival times', isCorrect: true },
+            {
+              text: 'a timetable showing departure and arrival times',
+              isCorrect: true,
+            },
             { text: 'a map of the bus and train routes', isCorrect: false },
             { text: 'a ticket for public transport', isCorrect: false },
           ],

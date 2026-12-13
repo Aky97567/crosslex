@@ -76,7 +76,8 @@ export const kurz: LearnPageContent = {
         mnemonics: [
           {
             id: 1,
-            content: "'Kurz' relates to English 'curt' — a curt answer is a short one.",
+            content:
+              "'Kurz' relates to English 'curt' — a curt answer is a short one.",
           },
           {
             id: 2,

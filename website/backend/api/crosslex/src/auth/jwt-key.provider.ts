@@ -74,9 +74,7 @@ export function getJwtPrivateKey(
   );
 }
 
-export function getJwtPublicKey(
-  configService: ConfigService,
-): Promise<string> {
+export function getJwtPublicKey(configService: ConfigService): Promise<string> {
   return resolveKey(
     configService,
     'JWT_PUBLIC_KEY_PATH',

@@ -17,8 +17,7 @@ export const freundlich: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'Behaving in a kind and pleasant way toward others.',
+        meaning: 'Behaving in a kind and pleasant way toward others.',
       },
       {
         moduleType: 'meaningGuessQuestion',
