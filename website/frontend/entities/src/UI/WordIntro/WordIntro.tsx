@@ -26,7 +26,7 @@ export const WordIntro: React.FC<WordIntroProps> = ({
     <WordIntroCard hasImage={!!representativeImageUrl}>
       <div>
         <Heading
-          className="break-words"
+          className="wrap-break-word"
           style={{ hyphens: 'auto' }}
           heading={{
             text: article

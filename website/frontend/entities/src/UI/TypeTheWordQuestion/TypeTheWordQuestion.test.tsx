@@ -29,14 +29,15 @@ describe('TypeTheWordQuestion', () => {
     ).toBeTruthy();
   });
 
-  it('keeps the capture input visually hidden at 1px via w-px/h-px', () => {
+  it('keeps the capture input visually hidden at 1px via size-px', () => {
     render(
       <TypeTheWordQuestion heading={heading} typeTheWordQuestion={question} />,
     );
 
     const input = screen.getByLabelText('Type the German word for station');
-    expect(input.className).toContain('w-px');
-    expect(input.className).toContain('h-px');
+    // `size-px`, not `w-px h-px`: enforce-shorthand collapsed the pair to the
+    // equivalent single utility.
+    expect(input.className).toContain('size-px');
     expect(input.className).toContain('opacity-0');
     expect(input.className).toContain('pointer-events-none');
   });

@@ -94,7 +94,7 @@ const SessionFooter: React.FC<Props> = ({
         : null;
 
   return (
-    <div className="fixed right-0 bottom-0 left-0 z-40 border-t-2 border-brand bg-bg-l1 py-15 pr-[max(16px,env(safe-area-inset-right))] pb-[max(6px,env(safe-area-inset-bottom))] pl-[max(16px,env(safe-area-inset-left))]">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-brand bg-bg-l1 py-15 pr-[max(16px,env(safe-area-inset-right))] pb-[max(6px,env(safe-area-inset-bottom))] pl-[max(16px,env(safe-area-inset-left))]">
       {isAutoAdvancing && footerAction && (
         <AutoAdvanceDialog
           message={

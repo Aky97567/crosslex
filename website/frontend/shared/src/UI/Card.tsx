@@ -33,7 +33,7 @@ const Card: FC<CardProps> = ({
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="h-60 w-60"
+                className="size-60"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"

@@ -88,7 +88,7 @@ const AppNav: React.FC<Props> = ({
   onPaletteClick,
   onBadgesClick,
 }) => (
-  <header className="fixed top-0 right-0 left-0 z-20 border-b-2 border-brand bg-bg-l2">
+  <header className="fixed inset-x-0 top-0 z-20 border-b-2 border-brand bg-bg-l2">
     <div className="mx-auto flex h-60 max-w-4xl items-center justify-between px-20">
       <span className="font-semibold text-text">Crosslex</span>
       <div className="flex items-center gap-20">

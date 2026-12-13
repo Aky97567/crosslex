@@ -25,7 +25,7 @@ const BadgesDrawer: React.FC<Props> = ({ isOpen, onClose }) => {
         />
       )}
       <div
-        className={`fixed top-0 right-0 z-40 flex h-full w-full flex-col border-l-2 border-brand bg-bg-l1 shadow-lg transition-transform duration-300 ${
+        className={`fixed top-0 right-0 z-40 flex size-full flex-col border-l-2 border-brand bg-bg-l1 shadow-lg transition-transform duration-300 ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
         style={{ maxWidth: '380px' }}

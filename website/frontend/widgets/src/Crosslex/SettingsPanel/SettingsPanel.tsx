@@ -22,7 +22,7 @@ const SettingsPanel: React.FC<Props> = ({ isOpen, onClose }) => (
       />
     )}
     <div
-      className={`fixed top-0 right-0 z-40 flex h-full w-full max-w-4xl flex-col border-l-2 border-brand bg-bg-l1 shadow-lg transition-transform duration-300 ${
+      className={`fixed top-0 right-0 z-40 flex size-full max-w-4xl flex-col border-l-2 border-brand bg-bg-l1 shadow-lg transition-transform duration-300 ${
         isOpen ? 'translate-x-0' : 'translate-x-full'
       }`}
       style={{ maxWidth: '380px' }}
@@ -39,7 +39,7 @@ const SettingsPanel: React.FC<Props> = ({ isOpen, onClose }) => (
           </button>
         </div>
       </div>
-      <div className="flex-1 overflow-y-auto overscroll-contain px-20 py-20">
+      <div className="flex-1 overflow-y-auto overscroll-contain p-20">
         <LevelSection />
         <Divider />
         <SessionTimeoutSection />

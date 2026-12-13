@@ -25,7 +25,7 @@ const Carousel = ({ tabs, children }: CarouselProps) => {
   };
 
   return (
-    <div className="carousel pt-50">
+    <div className="pt-50">
       {/* Tabs Indicator */}
       <div
         ref={scrollContainerRef}
@@ -34,6 +34,11 @@ const Carousel = ({ tabs, children }: CarouselProps) => {
         {tabs.map((tab, index) => (
           <div key={index} className="shrink-0 px-10">
             <button
+              // `tab-${index}` is not a Tailwind class — it is the hook
+              // `document.querySelector('.tab-N')` uses above to scroll the
+              // active tab into view. Tailwind correctly generates no CSS for
+              // it, which is the point.
+              // oxlint-disable-next-line tailwindcss/no-dynamic-classes
               className={`tab-${index} py-35 shrink-0 rounded-sm px-10 text-md font-semibold transition-all duration-300 hover:bg-brand ${
                 currentTab === index
                   ? 'border-r-2 border-b-2 border-text bg-brand text-text'

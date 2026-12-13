@@ -77,13 +77,13 @@ const SteppedSlider = <T extends string | number>({
               {/* Fixed w-50/h-50 regardless of active state — the dot/ring
                   rendered inside never changes this wrapper's own size, so
                   toggling selection can't shift any button's width. */}
-              <span className="flex h-50 w-50 items-center justify-center">
+              <span className="flex size-50 items-center justify-center">
                 {active ? (
-                  <span className="flex h-50 w-50 items-center justify-center rounded-lg border-2 border-brand bg-bg-l1">
-                    <span className="h-30 w-30 rounded-lg bg-brand" />
+                  <span className="flex size-50 items-center justify-center rounded-lg border-2 border-brand bg-bg-l1">
+                    <span className="size-30 rounded-lg bg-brand" />
                   </span>
                 ) : (
-                  <span className="block h-20 w-20 rounded-lg bg-brand-2 transition-colors duration-200 group-hover:bg-brand" />
+                  <span className="block size-20 rounded-lg bg-brand-2 transition-colors duration-200 group-hover:bg-brand" />
                 )}
               </span>
               {/* Opacity only, never font-weight — a weight change alters

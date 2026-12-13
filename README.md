@@ -104,7 +104,8 @@ All commands run from `website/`.
 - `yarn dev:storybook-react`: Start the React/Vite Storybook (port 6007)
 - `yarn build:storybook-react`: Build the React/Vite Storybook
 - `yarn format`: Format the workspace with Prettier (also sorts Tailwind classes)
-- `yarn format:check`: Verify formatting — CI runs this and fails on drift (deployed to GitHub Pages under `/storybook`)
+- `yarn format:check`: Verify formatting — CI runs this and fails on drift
+- `yarn lint:tw`: Lint Tailwind classes against the project's own theme — CI runs this (deployed to GitHub Pages under `/storybook`)
 
 ## Component Storybook
 

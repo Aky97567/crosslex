@@ -136,7 +136,7 @@ const SessionRunner: React.FC<Props> = ({
     useCoachMark('first-wrong-answer');
 
   return (
-    <div className="mx-auto max-w-4xl px-20 py-20 pb-[120px]">
+    <div className="mx-auto max-w-4xl p-20 pb-[120px]">
       <SessionProgressBar elapsed={elapsed} durationMs={durationMs} />
 
       <SessionCardRenderer

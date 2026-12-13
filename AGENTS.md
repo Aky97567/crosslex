@@ -29,6 +29,9 @@ yarn test:update         # Update snapshots
 yarn format              # Prettier --write
 yarn format:check        # Prettier --check — CI runs this and fails on drift
 
+# Tailwind class linting (from website/)
+yarn lint:tw             # oxlint-tailwindcss — CI runs this; errors fail the build
+
 # Linting (inside a frontend package)
 yarn lint:js             # ESLint
 yarn lint:css            # Stylelint
@@ -36,10 +39,12 @@ yarn lint:css            # Stylelint
 
 To run a single test file: `yarn test <path-to-file>` from within the relevant package.
 
-**Formatting is enforced.** `.github/workflows/test.yml` runs `yarn
-format:check` and fails the job on any drift, and a `pre-commit` hook
-(`.githooks/pre-commit` → `lint-staged` → Prettier) formats staged files
-automatically, so a normal commit cannot introduce drift. `core.hooksPath` is
+**Formatting and Tailwind linting are enforced.**
+`.github/workflows/test.yml` runs `yarn format:check` and `yarn lint:tw` and
+fails the job on drift or on any lint *error*, and a `pre-commit` hook
+(`.githooks/pre-commit` → `lint-staged` → `oxlint --fix` then Prettier) fixes
+staged files automatically and blocks the commit on an unfixable error, so a
+normal commit cannot introduce either. `core.hooksPath` is
 wired by the root `prepare` script, so a fresh clone picks it up on
 `yarn install`. Bypass with `git commit --no-verify` only when you mean it.
 
@@ -101,6 +106,25 @@ website/
 **Creating a new package**: (1) add its path to `workspaces` in `website/package.json` — prefer a glob (`backend/api/*`) so future siblings need no edit; (2) add its `@whitelotus/*` alias to `tsconfig.base.json` paths; (3) declare `jest`/`ts-jest`/`@types/jest` in its own `devDependencies` — root-level jest is not resolvable from workspaces under Yarn 4's node-modules linker.
 
 **IMPORTANT — `front-shared` has two index files**: When adding a new export to `frontend/shared/src/UI/`, update BOTH `frontend/shared/src/UI/index.ts` AND `frontend/shared/src/index.ts` (the root index has an explicit named list). Missing the root index causes build failures in consuming packages.
+
+**`yarn lint:tw` is the guard for the problem below.** `oxlint-tailwindcss`
+reads `config/tailwind/theme.css`, so it knows which classes this project
+actually defines and flags the ones that silently compile to nothing. Run it
+before assuming a utility works. It is also wired into the pre-commit hook and
+CI. Two things to know about its configuration:
+
+- `no-unknown-classes` and `no-hardcoded-colors` are **`warn`** — there are 26
+  known pre-existing violations, listed as a burn-down in
+  `2026-12-13-oxlint-tailwindcss.md`. Every other rule is **`error`** and
+  currently at zero, so CI fails on any new one. Do not add to the warnings.
+- `enforce-sort-order` is **off** on purpose: `prettier-plugin-tailwindcss`
+  already sorts classes on every commit, and one owner per concern avoids two
+  tools fighting. If you run `oxlint --fix`, run `yarn format` after it — its
+  shorthand rewrites change class strings that then need re-sorting.
+
+For a genuinely non-Tailwind class (a `querySelector` hook, say), annotate the
+line with `// oxlint-disable-next-line tailwindcss/<rule>` and say why —
+see `TabbedCarousel.tsx` for the pattern.
 
 **IMPORTANT — custom Tailwind scale**: This project *replaces* (not extends) almost every default Tailwind scale, so stock utilities like `mb-6`, `gap-8` or `text-base` compile to **no CSS at all** and fail silently. Before using any utility class, read `config/tailwind/theme.css` to check the actual values. Each replaced scale is cleared with `--<namespace>-*: initial` before redefinition, so anything absent from that file does not exist. Key overrides:
 - `--text-*` (fontSize): `text-sm` = 1rem (16px), `text-md` = 1.555rem (~25px), `text-lg` = 2.111rem (~34px) — these are NOT standard Tailwind sizes

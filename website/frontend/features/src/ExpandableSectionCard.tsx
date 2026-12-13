@@ -127,7 +127,7 @@ const ExpandableSectionCard: React.FC<Props> = ({
             ref={el => (cardRefs.current[index] = el)}
           >
             <div
-              className={`absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center rounded-md border-2 border-brand bg-brand text-center shadow-lg preserve-3d ${
+              className={`absolute inset-0 flex size-full cursor-pointer items-center justify-center rounded-md border-2 border-brand bg-brand text-center shadow-lg preserve-3d ${
                 animatingCardIndex === index
                   ? 'z-20 animate-flipAndExpand opacity-0'
                   : ''
@@ -148,7 +148,7 @@ const ExpandableSectionCard: React.FC<Props> = ({
             !animated ? 'inset-0' : ''
           }`}
         >
-          <div className={`text-center} px-40`}>
+          <div className="px-40 text-center">
             {sections[activeSection].content}
           </div>
         </div>

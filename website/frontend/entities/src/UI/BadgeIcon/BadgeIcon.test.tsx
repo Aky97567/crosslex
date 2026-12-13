@@ -34,8 +34,10 @@ describe('BadgeIcon', () => {
 
     const medallion = screen.getByText('7d');
     expect(medallion.className).toContain('rounded-full');
-    expect(medallion.className).toContain('w-60');
-    expect(medallion.className).toContain('h-60');
+    // `size-60`, not `w-60 h-60`: oxlint-tailwindcss's enforce-shorthand
+    // collapsed the pair, which is the same CSS. Asserted as the shorthand so
+    // this pins what the component actually renders.
+    expect(medallion.className).toContain('size-60');
   });
 
   it('dims the whole badge when not earned', () => {
