@@ -31,7 +31,7 @@ jobs:
 
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js ⚙️ - Cache dependencies ⚡ - Install dependencies 🔧
         uses: ./.github/workflows/setup-node
@@ -148,7 +148,7 @@ jobs:
         # percentage swing that is a change in measurement, not in how
         # well the code is covered.
         if: always()
-        uses: getsentry/coverage-action@0.3.8
+        uses: getsentry/coverage-action@0.4.4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           directory: website
@@ -167,7 +167,7 @@ jobs:
         # Upserts a single comment keyed by an HTML marker, so re-runs edit
         # in place instead of stacking duplicates.
         if: always() && github.event_name == 'pull_request'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           # Passed as env rather than interpolated into the script body:
           # ${{ }} inside `script` would splice the value into source text.
