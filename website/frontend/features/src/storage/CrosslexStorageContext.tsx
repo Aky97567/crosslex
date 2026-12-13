@@ -153,7 +153,6 @@ const CrosslexStorageProvider: React.FC<Props> = ({ adapter, children }) => {
       },
 
       refresh: () => setSnapshot(adapter.read()),
-      // eslint-disable-next-line react-hooks/exhaustive-deps
     }),
     [snapshot, practicedToday, metricsSummary, wordMetrics],
   );

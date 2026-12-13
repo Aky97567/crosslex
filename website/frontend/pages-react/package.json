@@ -5,11 +5,8 @@
   "main": "src/index",
   "description": "Pure React page compositions for the Crosslex SPA",
   "scripts": {
-    "check:precommit": "lint-staged",
     "test": "vitest run",
-    "test:ci": "vitest run --coverage",
-    "lint": "yarn lint:js",
-    "lint:js": "eslint src"
+    "test:ci": "vitest run --coverage"
   },
   "dependencies": {
     "@whitelotus/common-crosslex-view": "*",

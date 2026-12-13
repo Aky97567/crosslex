@@ -5,11 +5,8 @@
   "description": "",
   "main": "src/index",
   "scripts": {
-    "check:precommit": "lint-staged",
     "test": "vitest run",
-    "test:ci": "vitest run --coverage",
-    "lint": "yarn lint:js && yarn lint:css",
-    "lint:js": "eslint src test"
+    "test:ci": "vitest run --coverage"
   },
   "dependencies": {
     "react": "18.3.1",
@@ -22,10 +19,7 @@
     "@types/node": "20.11.28",
     "@types/react": "18.3.5",
     "@types/react-dom": "18.3.0",
-    "@typescript-eslint/eslint-plugin": "^7.2.0",
-    "@typescript-eslint/parser": "^7.2.0",
     "@vitest/coverage-v8": "^5.0.3",
-    "eslint": "9.9.1",
     "jsdom": "^27.0.0",
     "prisma": "^5.1.1",
     "typescript": "5.5.4",
