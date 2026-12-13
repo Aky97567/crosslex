@@ -29,14 +29,14 @@ const Carousel = ({ tabs, children }: CarouselProps) => {
       {/* Tabs Indicator */}
       <div
         ref={scrollContainerRef}
-        className="flex overflow-x-auto mb-5 scrollbar-hidden"
+        className="mb-5 flex scrollbar-hidden overflow-x-auto"
       >
         {tabs.map((tab, index) => (
           <div key={index} className="shrink-0 px-10">
             <button
-              className={`tab-${index} shrink-0 px-10 py-35 text-md font-semibold transition-all duration-300 hover:bg-brand rounded-sm ${
+              className={`tab-${index} py-35 shrink-0 rounded-sm px-10 text-md font-semibold transition-all duration-300 hover:bg-brand ${
                 currentTab === index
-                  ? 'bg-brand border-b-2 border-r-2 border-text text-text'
+                  ? 'border-r-2 border-b-2 border-text bg-brand text-text'
                   : 'bg-brand-2 text-text-cta'
               }`}
               onClick={() => handleTabClick(index)}
@@ -49,13 +49,13 @@ const Carousel = ({ tabs, children }: CarouselProps) => {
 
       {/* Carousel Content */}
       <div className="relative">
-        <div className="flex transition-opacity duration-500 py-20">
+        <div className="flex py-20 transition-opacity duration-500">
           {children.map((child, index) =>
             currentTab === index ? (
               <div
                 key={index}
-                className={`shrink-0 w-full transition-opacity duration-500 ${
-                  currentTab === index ? 'opacity-100' : 'opacity-0 absolute'
+                className={`w-full shrink-0 transition-opacity duration-500 ${
+                  currentTab === index ? 'opacity-100' : 'absolute opacity-0'
                 }`}
               >
                 {child}

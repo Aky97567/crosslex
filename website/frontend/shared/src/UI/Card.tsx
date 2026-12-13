@@ -21,15 +21,15 @@ const Card: FC<CardProps> = ({
 }) => {
   return (
     <div
-      className={`bg-bg-l2 border-solid border-2 border-brand shadow-lg rounded-lg p-30 md:max-w-none`}
+      className={`rounded-lg border-2 border-solid border-brand bg-bg-l2 p-30 shadow-lg md:max-w-none`}
     >
       {needClose ? (
-        <div className="flex justify-between items-center mb-4">
+        <div className="mb-4 flex items-center justify-between">
           <Heading heading={heading} />
           {needClose && (
             <button
               onClick={onClose}
-              className="hover:text-brand focus:outline-hidden text-text"
+              className="text-text hover:text-brand focus:outline-hidden"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

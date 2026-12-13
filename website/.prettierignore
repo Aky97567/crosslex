@@ -1,0 +1,28 @@
+# Prettier does not read .gitignore (its --ignore-path defaults to this file
+# only), so build output and generated code must be listed again here. Without
+# this, `prettier --write` at the repo root rewrites the generated Prisma
+# client, the Storybook bundle and every dist/ and coverage/ artifact.
+
+# Build output
+**/dist/
+**/storybook-static/
+**/.next/
+**/out/
+**/build/
+
+# Generated code — never hand-edit, never format
+**/src/generated/
+**/*.d.ts.map
+
+# Test and coverage artifacts
+**/coverage/
+**/*.tsbuildinfo
+
+# Dependencies and tooling internals
+**/node_modules/
+.yarn/
+.pnp.*
+
+# Lockfiles
+yarn.lock
+**/package-lock.json
