@@ -7,4 +7,8 @@
 # Only add commits that are purely mechanical — repo-wide reformats, mass
 # renames — never ones that change behaviour, or real authorship is lost.
 
-# (entries are appended as such commits land)
+# chore: bump Prettier, reformat the workspace, and enforce formatting (#133)
+# Repo-wide Prettier reformat — 421 files, no behaviour change. Verified at
+# the time by byte-identical compiled CSS against main and by every
+# `className` multiset being preserved.
+3b759335af3edd5b269255f5fad9b7e666d93643
