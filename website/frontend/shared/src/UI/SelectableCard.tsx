@@ -25,7 +25,7 @@ const SelectableCard: FC<SelectableCardProps> = ({
     <button
       onClick={onClick}
       data-active={String(active)}
-      className={`group w-full rounded-md border-2 px-20 py-12 text-left text-text transition-colors duration-200 cursor-pointer ${border} ${className}`}
+      className={`group py-12 w-full cursor-pointer rounded-md border-2 px-20 text-left text-text transition-colors duration-200 ${border} ${className}`}
     >
       {children}
     </button>

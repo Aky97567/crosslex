@@ -26,7 +26,7 @@ export const Mnemonics: React.FC<MnemonicsProps> = ({
     <div className="mb-6">
       {mnemonics && mnemonics.length > 0 ? (
         <>
-          <ul className="list-disc list-inside">
+          <ul className="list-inside list-disc">
             {mnemonics.map((hook, index) => (
               <li key={index}>
                 <BodyText as="span">{hook.content}</BodyText>

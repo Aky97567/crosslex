@@ -22,24 +22,24 @@ const SettingsPanel: React.FC<Props> = ({ isOpen, onClose }) => (
       />
     )}
     <div
-      className={`fixed top-0 right-0 h-full z-40 w-full max-w-4xl bg-bg-l1 border-l-2 border-brand shadow-lg flex flex-col transition-transform duration-300 ${
+      className={`fixed top-0 right-0 z-40 flex h-full w-full max-w-4xl flex-col border-l-2 border-brand bg-bg-l1 shadow-lg transition-transform duration-300 ${
         isOpen ? 'translate-x-0' : 'translate-x-full'
       }`}
       style={{ maxWidth: '380px' }}
     >
-      <div className="border-b-2 border-brand bg-bg-l2 shrink-0">
-        <div className="flex items-center justify-between px-20 h-60">
-          <span className="text-text font-semibold">Settings</span>
+      <div className="shrink-0 border-b-2 border-brand bg-bg-l2">
+        <div className="flex h-60 items-center justify-between px-20">
+          <span className="font-semibold text-text">Settings</span>
           <button
             onClick={onClose}
-            className="text-text hover:text-brand transition-colors duration-200 text-md leading-none"
+            className="text-md leading-none text-text transition-colors duration-200 hover:text-brand"
             aria-label="Close settings"
           >
             ✕
           </button>
         </div>
       </div>
-      <div className="overflow-y-auto overscroll-contain flex-1 px-20 py-20">
+      <div className="flex-1 overflow-y-auto overscroll-contain px-20 py-20">
         <LevelSection />
         <Divider />
         <SessionTimeoutSection />

@@ -21,9 +21,9 @@ const ReturningUserCard: React.FC<Props> = ({ entry, buildId, onDismiss }) => {
         needClose
         onClose={handleDismiss}
       >
-        <p className="text-text mb-10">{entry.returningUser.body}</p>
+        <p className="mb-10 text-text">{entry.returningUser.body}</p>
         {entry.returningUser.changes.length > 0 && (
-          <ul className="list-disc list-inside text-text space-y-10">
+          <ul className="list-inside list-disc space-y-10 text-text">
             {entry.returningUser.changes.map((change, i) => (
               <li key={i}>{change}</li>
             ))}

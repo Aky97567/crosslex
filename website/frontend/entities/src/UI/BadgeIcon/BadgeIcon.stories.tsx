@@ -27,7 +27,7 @@ export const Locked: Story = {
 export const AllBadges: Story = {
   name: 'All badges — earned',
   render: () => (
-    <div className="flex flex-wrap gap-20 justify-center">
+    <div className="flex flex-wrap justify-center gap-20">
       {BADGES.map(b => (
         <BadgeIcon key={b.days} earned days={b.days} name={b.name} />
       ))}
@@ -38,7 +38,7 @@ export const AllBadges: Story = {
 export const AllBadgesLocked: Story = {
   name: 'All badges — locked',
   render: () => (
-    <div className="flex flex-wrap gap-20 justify-center">
+    <div className="flex flex-wrap justify-center gap-20">
       {BADGES.map(b => (
         <BadgeIcon key={b.days} earned={false} days={b.days} name={b.name} />
       ))}
@@ -49,7 +49,7 @@ export const AllBadgesLocked: Story = {
 export const MixedState: Story = {
   name: 'Mixed — first 3 earned',
   render: () => (
-    <div className="flex flex-wrap gap-20 justify-center">
+    <div className="flex flex-wrap justify-center gap-20">
       {BADGES.map((b, i) => (
         <BadgeIcon key={b.days} earned={i < 3} days={b.days} name={b.name} />
       ))}

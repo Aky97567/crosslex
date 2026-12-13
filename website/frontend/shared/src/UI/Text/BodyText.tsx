@@ -12,7 +12,7 @@ const BodyText: React.FC<BodyTextProps> = ({
   as: Tag = 'p',
 }) => (
   <Tag
-    className={`text-base sm:text-md md:text-lg lg:text-lg text-text mb-10 ${className}`}
+    className={`text-base mb-10 text-text sm:text-md md:text-lg lg:text-lg ${className}`}
   >
     {children}
   </Tag>

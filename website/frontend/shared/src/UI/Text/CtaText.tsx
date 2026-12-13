@@ -8,7 +8,7 @@ type CtaTextProps = {
 const CtaText: React.FC<CtaTextProps> = ({ children, className = '' }) => {
   return (
     <p
-      className={`text-base sm:text-md md:text-md lg:text-md text-text-cta ${className}`}
+      className={`text-base text-text-cta sm:text-md md:text-md lg:text-md ${className}`}
     >
       {children}
     </p>
