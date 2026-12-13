@@ -23,8 +23,7 @@ export const waschen: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question:
-            "What is the best guess for the meaning of 'sich waschen'?",
+          question: "What is the best guess for the meaning of 'sich waschen'?",
           options: [
             { text: 'to wash oneself', isCorrect: true },
             { text: 'to get dressed', isCorrect: false },

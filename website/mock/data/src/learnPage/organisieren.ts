@@ -26,7 +26,10 @@ export const organisieren: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'organisieren'?",
           options: [
-            { text: 'To arrange or plan something in a structured way', isCorrect: true },
+            {
+              text: 'To arrange or plan something in a structured way',
+              isCorrect: true,
+            },
             { text: 'To destroy something', isCorrect: false },
             { text: 'To forget something', isCorrect: false },
           ],

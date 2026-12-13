@@ -17,14 +17,14 @@ export const konzentrieren: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          "To focus one's full attention on a single task or thought.",
+        meaning: "To focus one's full attention on a single task or thought.",
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'sich konzentrieren'?",
+          question:
+            "What is the best guess for the meaning of 'sich konzentrieren'?",
           options: [
             { text: 'to concentrate', isCorrect: true },
             { text: 'to become distracted', isCorrect: false },

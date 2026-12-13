@@ -26,7 +26,10 @@ export const miete: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'die Miete'?",
           options: [
-            { text: 'the monthly payment for living in a rented home', isCorrect: true },
+            {
+              text: 'the monthly payment for living in a rented home',
+              isCorrect: true,
+            },
             { text: 'the cost of electricity and heating', isCorrect: false },
             { text: 'the price of buying a house', isCorrect: false },
           ],

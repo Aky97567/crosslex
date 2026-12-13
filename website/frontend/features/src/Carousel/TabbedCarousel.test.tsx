@@ -11,7 +11,8 @@ afterEach(cleanup);
 // tab-click handler throws on it. Stub it rather than guard in the component.
 beforeAll(() => {
   if (!Element.prototype.scrollTo) {
-    Element.prototype.scrollTo = vi.fn() as unknown as typeof Element.prototype.scrollTo;
+    Element.prototype.scrollTo =
+      vi.fn() as unknown as typeof Element.prototype.scrollTo;
   }
 });
 

@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { readHardcoreMode, writeHardcoreMode } from '@whitelotus/front-features';
+import {
+  readHardcoreMode,
+  writeHardcoreMode,
+} from '@whitelotus/front-features';
 import { Checkbox } from '@whitelotus/front-shared';
 import { SectionHeading } from './SettingsPrimitives';
 
@@ -19,8 +22,9 @@ export const HardcoreModeSection: React.FC = () => {
         onChange={handleChange}
         label="Hardcore word completion"
       />
-      <p className="text-text text-sm opacity-60 mt-10">
-        Disables the Peek hint in type-the-word exercises. No letter reveals allowed.
+      <p className="mt-10 text-sm text-text opacity-60">
+        Disables the Peek hint in type-the-word exercises. No letter reveals
+        allowed.
       </p>
     </div>
   );

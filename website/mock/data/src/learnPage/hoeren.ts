@@ -17,8 +17,7 @@ export const hoeren: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To perceive sound with the ears; to listen to something.',
+        meaning: 'To perceive sound with the ears; to listen to something.',
       },
       {
         moduleType: 'meaningGuessQuestion',

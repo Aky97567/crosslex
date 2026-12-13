@@ -3,7 +3,12 @@ import { WordIntro } from '@whitelotus/front-entities';
 import { SteppedSlider } from '@whitelotus/front-shared';
 import { sampleLearnPageContentList } from '@whitelotus/mock-test';
 import type { WordIntroModule } from '@whitelotus/common-crosslex-view';
-import { fetchPronunciation, fetchVoices, TtsError, type Voice } from './ttsClient';
+import {
+  fetchPronunciation,
+  fetchVoices,
+  TtsError,
+  type Voice,
+} from './ttsClient';
 
 type WordKey = keyof typeof sampleLearnPageContentList;
 
@@ -15,8 +20,8 @@ const getWordIntro = (key: WordKey): WordIntroModule => {
   return module;
 };
 
-const wordKeys = (Object.keys(sampleLearnPageContentList) as WordKey[]).sort((a, b) =>
-  getWordIntro(a).word.localeCompare(getWordIntro(b).word, 'de'),
+const wordKeys = (Object.keys(sampleLearnPageContentList) as WordKey[]).sort(
+  (a, b) => getWordIntro(a).word.localeCompare(getWordIntro(b).word, 'de'),
 );
 
 type PlaybackState = 'idle' | 'loading' | 'error';
@@ -37,29 +42,38 @@ const App: React.FC = () => {
   const [selectedKey, setSelectedKey] = useState<WordKey>(wordKeys[0]);
   const [playback, setPlayback] = useState<PlaybackState>('idle');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [voicesState, setVoicesState] = useState<VoicesState>({ status: 'loading' });
-  const [selectedVoiceId, setSelectedVoiceId] = useState<string | undefined>(undefined);
+  const [voicesState, setVoicesState] = useState<VoicesState>({
+    status: 'loading',
+  });
+  const [selectedVoiceId, setSelectedVoiceId] = useState<string | undefined>(
+    undefined,
+  );
   const [speed, setSpeed] = useState<Speed>(1);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     fetchVoices()
-      .then((voices) => {
+      .then(voices => {
         setVoicesState({ status: 'ready', voices });
-        setSelectedVoiceId((current) => current ?? voices[0]?.voice_id);
+        setSelectedVoiceId(current => current ?? voices[0]?.voice_id);
       })
-      .catch((err) => {
+      .catch(err => {
         // Not fatal — /api/tts falls back to ELEVENLABS_VOICE_ID or its own
         // discovery when no voiceId is sent, so pronunciation still works.
         setVoicesState({
           status: 'unavailable',
-          message: err instanceof TtsError ? err.message : 'Could not load voice list.',
+          message:
+            err instanceof TtsError
+              ? err.message
+              : 'Could not load voice list.',
         });
       });
   }, []);
 
   const wordIntro = useMemo(() => getWordIntro(selectedKey), [selectedKey]);
-  const textToSpeak = wordIntro.article ? `${wordIntro.article} ${wordIntro.word}` : wordIntro.word;
+  const textToSpeak = wordIntro.article
+    ? `${wordIntro.article} ${wordIntro.word}`
+    : wordIntro.word;
 
   const handleSelectChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setSelectedKey(e.target.value as WordKey);
@@ -89,34 +103,43 @@ const App: React.FC = () => {
       setPlayback('idle');
     } catch (err) {
       setPlayback('error');
-      setErrorMessage(err instanceof TtsError ? err.message : 'Something went wrong.');
+      setErrorMessage(
+        err instanceof TtsError ? err.message : 'Something went wrong.',
+      );
     }
   };
 
   return (
-    <div className="min-h-screen bg-bg-l1 text-text px-20 py-40">
-      <div className="max-w-2xl mx-auto flex flex-col gap-30">
+    <div className="min-h-screen bg-bg-l1 px-20 py-40 text-text">
+      <div className="mx-auto flex max-w-2xl flex-col gap-30">
         <div>
-          <h1 className="text-lg font-semibold mb-10">Word Pronunciation POC</h1>
+          <h1 className="mb-10 text-lg font-semibold">
+            Word Pronunciation POC
+          </h1>
           <p className="text-sm opacity-70">
-            Crosslex word data + ElevenLabs text-to-speech. Pick a word, then press play to hear it
-            pronounced.
+            Crosslex word data + ElevenLabs text-to-speech. Pick a word, then
+            press play to hear it pronounced.
           </p>
         </div>
 
         <div>
-          <label htmlFor="word-select" className="text-text font-semibold block mb-10">
+          <label
+            htmlFor="word-select"
+            className="mb-10 block font-semibold text-text"
+          >
             Word ({wordKeys.length} available)
           </label>
           <select
             id="word-select"
             value={selectedKey}
             onChange={handleSelectChange}
-            className="bg-bg-l2 border-2 border-brand rounded-md px-20 py-10 text-text w-full"
+            className="w-full rounded-md border-2 border-brand bg-bg-l2 px-20 py-10 text-text"
           >
-            {wordKeys.map((key) => {
+            {wordKeys.map(key => {
               const intro = getWordIntro(key);
-              const label = intro.article ? `${intro.article} ${intro.word}` : intro.word;
+              const label = intro.article
+                ? `${intro.article} ${intro.word}`
+                : intro.word;
               return (
                 <option key={key} value={key}>
                   {label} — {intro.translation}
@@ -127,7 +150,10 @@ const App: React.FC = () => {
         </div>
 
         <div>
-          <label htmlFor="voice-select" className="text-text font-semibold block mb-10">
+          <label
+            htmlFor="voice-select"
+            className="mb-10 block font-semibold text-text"
+          >
             Voice
           </label>
           {voicesState.status === 'loading' && (
@@ -138,9 +164,9 @@ const App: React.FC = () => {
               id="voice-select"
               value={selectedVoiceId}
               onChange={handleVoiceChange}
-              className="bg-bg-l2 border-2 border-brand rounded-md px-20 py-10 text-text w-full"
+              className="w-full rounded-md border-2 border-brand bg-bg-l2 px-20 py-10 text-text"
             >
-              {voicesState.voices.map((voice) => (
+              {voicesState.voices.map(voice => (
                 <option key={voice.voice_id} value={voice.voice_id}>
                   {voice.name}
                 </option>
@@ -149,12 +175,13 @@ const App: React.FC = () => {
           )}
           {voicesState.status === 'unavailable' && (
             <p className="text-sm opacity-70">
-              Voice list unavailable ({voicesState.message}) — using the server's default voice.
+              Voice list unavailable ({voicesState.message}) — using the
+              server's default voice.
             </p>
           )}
         </div>
 
-        <div className="bg-bg-l2 rounded-md p-20">
+        <div className="rounded-md bg-bg-l2 p-20">
           <WordIntro
             word={wordIntro.word}
             displayName={wordIntro.displayName}
@@ -166,8 +193,10 @@ const App: React.FC = () => {
         </div>
 
         <div>
-          <label className="text-text font-semibold block mb-10">Playback speed</label>
-          <div className="max-w-xs mb-10">
+          <label className="mb-10 block font-semibold text-text">
+            Playback speed
+          </label>
+          <div className="mb-10 max-w-xs">
             <SteppedSlider
               options={[...SPEED_OPTIONS]}
               value={speed}
@@ -179,12 +208,14 @@ const App: React.FC = () => {
           <button
             onClick={handlePronounce}
             disabled={playback === 'loading'}
-            className="bg-brand border-2 border-brand rounded-md text-text-cta px-40 py-10 transition-colors duration-300 disabled:opacity-40 disabled:cursor-not-allowed"
+            className="rounded-md border-2 border-brand bg-brand px-40 py-10 text-text-cta transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            {playback === 'loading' ? 'Generating…' : `🔊 Pronounce "${textToSpeak}"`}
+            {playback === 'loading'
+              ? 'Generating…'
+              : `🔊 Pronounce "${textToSpeak}"`}
           </button>
           {playback === 'error' && errorMessage && (
-            <p className="text-sm mt-10 text-red-500">{errorMessage}</p>
+            <p className="text-red-500 mt-10 text-sm">{errorMessage}</p>
           )}
           <audio ref={audioRef} className="hidden" />
         </div>

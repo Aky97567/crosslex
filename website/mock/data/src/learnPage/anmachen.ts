@@ -18,8 +18,7 @@ export const anmachen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To make a device or light start working by switching it on.',
+        meaning: 'To make a device or light start working by switching it on.',
       },
       {
         moduleType: 'meaningGuessQuestion',

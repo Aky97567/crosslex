@@ -73,7 +73,7 @@ export const umgang: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of learning the ropes of how to deal with a new tool — Umgang.",
+              'Think of learning the ropes of how to deal with a new tool — Umgang.',
           },
         ],
       },

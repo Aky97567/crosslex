@@ -24,7 +24,8 @@ export const schluessel: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'der Schlüssel'?",
+          question:
+            "What is the best guess for the meaning of 'der Schlüssel'?",
           options: [
             { text: 'a key for a lock or door', isCorrect: true },
             { text: 'a wallet for money and cards', isCorrect: false },

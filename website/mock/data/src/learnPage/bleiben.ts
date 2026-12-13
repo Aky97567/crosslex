@@ -56,7 +56,7 @@ export const bleiben: LearnPageContent = {
             article: null,
             translation: 'to remain (formal)',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],

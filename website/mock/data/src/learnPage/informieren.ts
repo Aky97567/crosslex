@@ -26,7 +26,10 @@ export const informieren: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'informieren'?",
           options: [
-            { text: 'To give someone facts or details about something', isCorrect: true },
+            {
+              text: 'To give someone facts or details about something',
+              isCorrect: true,
+            },
             { text: 'To hide information from someone', isCorrect: false },
             { text: 'To ask someone for advice', isCorrect: false },
           ],

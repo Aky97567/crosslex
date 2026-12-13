@@ -24,11 +24,21 @@ export const befristung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Befristung'?",
+          question:
+            "What is the best guess for the meaning of 'die Befristung'?",
           options: [
-            { text: 'The limitation of a contract or agreement to a fixed time period', isCorrect: true },
-            { text: 'The extension of a contract beyond its originally agreed end date', isCorrect: false },
-            { text: 'A penalty clause activated when a contract deadline is missed', isCorrect: false },
+            {
+              text: 'The limitation of a contract or agreement to a fixed time period',
+              isCorrect: true,
+            },
+            {
+              text: 'The extension of a contract beyond its originally agreed end date',
+              isCorrect: false,
+            },
+            {
+              text: 'A penalty clause activated when a contract deadline is missed',
+              isCorrect: false,
+            },
           ],
         },
       },

@@ -17,15 +17,13 @@ export const treffen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To come together with someone at an agreed time or place.',
+        meaning: 'To come together with someone at an agreed time or place.',
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question:
-            "What is the best guess for the meaning of 'sich treffen'?",
+          question: "What is the best guess for the meaning of 'sich treffen'?",
           options: [
             { text: 'to meet (with someone)', isCorrect: true },
             { text: 'to leave', isCorrect: false },

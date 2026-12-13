@@ -25,11 +25,21 @@ export const steuererklaerung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Steuererklärung'?",
+          question:
+            "What is the best guess for the meaning of 'die Steuererklärung'?",
           options: [
-            { text: 'The annual document you submit to declare your income and claim tax refunds', isCorrect: true },
-            { text: 'A monthly payment plan set up with the tax authority', isCorrect: false },
-            { text: 'A formal objection to a tax assessment issued by the Finanzamt', isCorrect: false },
+            {
+              text: 'The annual document you submit to declare your income and claim tax refunds',
+              isCorrect: true,
+            },
+            {
+              text: 'A monthly payment plan set up with the tax authority',
+              isCorrect: false,
+            },
+            {
+              text: 'A formal objection to a tax assessment issued by the Finanzamt',
+              isCorrect: false,
+            },
           ],
         },
       },

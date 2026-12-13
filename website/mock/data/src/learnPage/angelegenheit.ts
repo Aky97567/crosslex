@@ -23,7 +23,8 @@ export const angelegenheit: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Angelegenheit'?",
+          question:
+            "What is the best guess for the meaning of 'die Angelegenheit'?",
           options: [
             { text: 'a matter, affair', isCorrect: true },
             { text: 'a solution', isCorrect: false },

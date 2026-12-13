@@ -5,7 +5,7 @@ import { Comparison } from './Comparison';
 
 const getComparison = (key: keyof typeof sampleLearnPageContentList) => {
   const modules = sampleLearnPageContentList[key].content.modules;
-  return modules.find((m) => m.moduleType === 'comparison') as ComparisonModule;
+  return modules.find(m => m.moduleType === 'comparison') as ComparisonModule;
 };
 
 const altComparison = getComparison('alt');

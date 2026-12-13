@@ -26,7 +26,7 @@ export const apotheke: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'die Apotheke'?",
           options: [
-            { text: 'a doctor\'s office', isCorrect: false },
+            { text: "a doctor's office", isCorrect: false },
             { text: 'a pharmacy', isCorrect: true },
             { text: 'a health insurance office', isCorrect: false },
           ],

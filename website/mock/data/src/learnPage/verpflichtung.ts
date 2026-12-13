@@ -23,7 +23,8 @@ export const verpflichtung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Verpflichtung'?",
+          question:
+            "What is the best guess for the meaning of 'die Verpflichtung'?",
           options: [
             { text: 'an obligation, duty', isCorrect: true },
             { text: 'a favor', isCorrect: false },
@@ -72,7 +73,7 @@ export const verpflichtung: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of signing a contract that binds you to your duties — Verpflichtung.",
+              'Think of signing a contract that binds you to your duties — Verpflichtung.',
           },
         ],
       },

@@ -23,7 +23,8 @@ export const vorschlag: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'der Vorschlag'?",
+          question:
+            "What is the best guess for the meaning of 'der Vorschlag'?",
           options: [
             { text: 'a suggestion, proposal', isCorrect: true },
             { text: 'a decision', isCorrect: false },

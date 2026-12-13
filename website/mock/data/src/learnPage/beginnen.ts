@@ -56,7 +56,7 @@ export const beginnen: LearnPageContent = {
             article: null,
             translation: 'to begin, start',
             similarityScore: 4,
-            level: ["A1"],
+            level: ['A1'],
             cefrRelevant: true,
           },
         ],
@@ -72,8 +72,7 @@ export const beginnen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture a race starting gun — 'Los, wir beginnen!'",
+            content: "Picture a race starting gun — 'Los, wir beginnen!'",
           },
         ],
       },

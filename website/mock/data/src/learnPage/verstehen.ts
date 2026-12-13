@@ -64,8 +64,7 @@ export const verstehen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture a lightbulb switching on — 'Jetzt verstehe ich!'",
+            content: "Picture a lightbulb switching on — 'Jetzt verstehe ich!'",
           },
         ],
       },

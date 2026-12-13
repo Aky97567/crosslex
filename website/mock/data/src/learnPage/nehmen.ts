@@ -17,8 +17,7 @@ export const nehmen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To take hold of something, or to accept something offered.',
+        meaning: 'To take hold of something, or to accept something offered.',
       },
       {
         moduleType: 'meaningGuessQuestion',

@@ -17,8 +17,7 @@ export const tragen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To carry something, or to have clothing on your body.',
+        meaning: 'To carry something, or to have clothing on your body.',
       },
       {
         moduleType: 'meaningGuessQuestion',

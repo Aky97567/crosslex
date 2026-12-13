@@ -17,8 +17,7 @@ export const joggen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To run at a slow, steady pace, usually for exercise.',
+        meaning: 'To run at a slow, steady pace, usually for exercise.',
       },
       {
         moduleType: 'meaningGuessQuestion',

@@ -56,7 +56,7 @@ export const oeffnen: LearnPageContent = {
             article: null,
             translation: 'to open',
             similarityScore: 4,
-            level: ["A1"],
+            level: ['A1'],
             cefrRelevant: true,
           },
         ],

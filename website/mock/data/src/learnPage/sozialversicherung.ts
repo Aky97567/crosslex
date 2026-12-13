@@ -19,17 +19,27 @@ export const sozialversicherung: LearnPageContent = {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
         meaning:
-          'The collective term for Germany\'s five compulsory statutory insurance systems: health insurance (Krankenversicherung), pension insurance (Rentenversicherung), unemployment insurance (Arbeitslosenversicherung), care insurance (Pflegeversicherung), and accident insurance (Unfallversicherung). Contributions are deducted directly from wages and split between employer and employee.',
+          "The collective term for Germany's five compulsory statutory insurance systems: health insurance (Krankenversicherung), pension insurance (Rentenversicherung), unemployment insurance (Arbeitslosenversicherung), care insurance (Pflegeversicherung), and accident insurance (Unfallversicherung). Contributions are deducted directly from wages and split between employer and employee.",
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Sozialversicherung'?",
+          question:
+            "What is the best guess for the meaning of 'die Sozialversicherung'?",
           options: [
-            { text: "The collective system of five compulsory state insurances deducted from wages in Germany", isCorrect: true },
-            { text: 'A government welfare payment made to people living below the poverty line', isCorrect: false },
-            { text: 'A voluntary savings scheme run by the state for long-term financial security', isCorrect: false },
+            {
+              text: 'The collective system of five compulsory state insurances deducted from wages in Germany',
+              isCorrect: true,
+            },
+            {
+              text: 'A government welfare payment made to people living below the poverty line',
+              isCorrect: false,
+            },
+            {
+              text: 'A voluntary savings scheme run by the state for long-term financial security',
+              isCorrect: false,
+            },
           ],
         },
       },

@@ -56,7 +56,7 @@ export const teilen: LearnPageContent = {
             article: null,
             translation: 'to divide up',
             similarityScore: 4,
-            level: ["A2"],
+            level: ['A2'],
             cefrRelevant: true,
           },
         ],

@@ -23,7 +23,8 @@ export const erklaerung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Erklärung'?",
+          question:
+            "What is the best guess for the meaning of 'die Erklärung'?",
           options: [
             { text: 'an explanation, declaration', isCorrect: true },
             { text: 'a question', isCorrect: false },

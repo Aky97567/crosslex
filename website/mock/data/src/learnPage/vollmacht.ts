@@ -24,10 +24,17 @@ export const vollmacht: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Vollmacht'?",
+          question:
+            "What is the best guess for the meaning of 'die Vollmacht'?",
           options: [
-            { text: 'A document granting someone authority to act on your behalf', isCorrect: true },
-            { text: 'A written objection to an official decision', isCorrect: false },
+            {
+              text: 'A document granting someone authority to act on your behalf',
+              isCorrect: true,
+            },
+            {
+              text: 'A written objection to an official decision',
+              isCorrect: false,
+            },
             { text: 'A full-time employment contract', isCorrect: false },
           ],
         },

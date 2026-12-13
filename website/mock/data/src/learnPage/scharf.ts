@@ -49,7 +49,8 @@ export const scharf: LearnPageContent = {
         komparativPredicativ: 'Dieses Curry ist {{schärfer}} als das andere.',
         komparativAttributiv: 'Das ist das {{schärfere}} Curry.',
         superlativPredicativ: 'Dieses Gericht schmeckt {{am schärfsten}}.',
-        superlativAttributiv: 'Das ist das {{schärfste}} Gericht auf der Karte.',
+        superlativAttributiv:
+          'Das ist das {{schärfste}} Gericht auf der Karte.',
       },
       {
         moduleType: 'etymology',
@@ -82,7 +83,7 @@ export const scharf: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of a sharp chili pepper — scharf.",
+            content: 'Think of a sharp chili pepper — scharf.',
           },
         ],
       },

@@ -24,7 +24,8 @@ export const strecken: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'sich strecken'?",
+          question:
+            "What is the best guess for the meaning of 'sich strecken'?",
           options: [
             { text: 'to stretch', isCorrect: true },
             { text: 'to sit down', isCorrect: false },
@@ -56,7 +57,7 @@ export const strecken: LearnPageContent = {
             article: null,
             translation: 'to stretch, extend (muscles)',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],

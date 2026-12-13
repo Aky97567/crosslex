@@ -17,8 +17,7 @@ export const gut: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'Of a high standard or quality; pleasant or favorable.',
+        meaning: 'Of a high standard or quality; pleasant or favorable.',
       },
       {
         moduleType: 'meaningGuessQuestion',

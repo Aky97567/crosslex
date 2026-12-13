@@ -23,7 +23,8 @@ export const entschuldigung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Entschuldigung'?",
+          question:
+            "What is the best guess for the meaning of 'die Entschuldigung'?",
           options: [
             { text: 'an apology, excuse', isCorrect: true },
             { text: 'a compliment', isCorrect: false },

@@ -13,8 +13,23 @@ export type PartOfSpeechFilter = 'verbs_only' | 'adjectives_only';
 export type SessionFilter = WordTheme | PartOfSpeechFilter | null;
 
 const SESSION_FILTER_KEY = 'crosslex:session_filter';
-const VALID_THEMES: WordTheme[] = ['transport', 'health', 'daily_life', 'work', 'bureaucracy', 'finance', 'trennbar', 'timetable', 'reflexiv', 'irregular', 'irregular_comparison'];
-const VALID_PART_OF_SPEECH_FILTERS: PartOfSpeechFilter[] = ['verbs_only', 'adjectives_only'];
+const VALID_THEMES: WordTheme[] = [
+  'transport',
+  'health',
+  'daily_life',
+  'work',
+  'bureaucracy',
+  'finance',
+  'trennbar',
+  'timetable',
+  'reflexiv',
+  'irregular',
+  'irregular_comparison',
+];
+const VALID_PART_OF_SPEECH_FILTERS: PartOfSpeechFilter[] = [
+  'verbs_only',
+  'adjectives_only',
+];
 
 export const readSessionFilter = (): SessionFilter => {
   try {
@@ -43,9 +58,9 @@ export type RateConfig = {
 };
 
 export const RATE_CONFIG: Record<LearningRate, RateConfig> = {
-  review:    { newWordProbability: 0 },
-  easy:      { newWordProbability: 0.1 },
-  balanced:  { newWordProbability: 0.25 },
+  review: { newWordProbability: 0 },
+  easy: { newWordProbability: 0.1 },
+  balanced: { newWordProbability: 0.25 },
   intensive: { newWordProbability: 0.5 },
 };
 
@@ -60,7 +75,9 @@ const VALID_LEVELS: ActiveLevel[] = ['a1', 'a2', 'b1', 'b2'];
 export const readActiveLevel = (): ActiveLevel => {
   try {
     const raw = localStorage.getItem(LEVEL_KEY);
-    return VALID_LEVELS.includes(raw as ActiveLevel) ? (raw as ActiveLevel) : 'b1';
+    return VALID_LEVELS.includes(raw as ActiveLevel)
+      ? (raw as ActiveLevel)
+      : 'b1';
   } catch {
     return 'b1';
   }
@@ -99,9 +116,9 @@ export const writeLevelSelected = (): void => {
 
 export const migrateStorage = (): void => {
   const migrations: [string, string][] = [
-    ['crosslex:words_seen',  'crosslex:words_seen:b1'],
+    ['crosslex:words_seen', 'crosslex:words_seen:b1'],
     ['crosslex:exercise_log', 'crosslex:exercise_log:b1'],
-    ['crosslex:known_words',  'crosslex:known_words:b1'],
+    ['crosslex:known_words', 'crosslex:known_words:b1'],
   ];
 
   let hadLegacyData = false;
@@ -148,7 +165,10 @@ export const readWordsSeen = (): WordsSeenStore => {
 
 export const writeWordsSeen = (store: WordsSeenStore): void => {
   try {
-    localStorage.setItem(leveledKey('crosslex:words_seen'), JSON.stringify(store));
+    localStorage.setItem(
+      leveledKey('crosslex:words_seen'),
+      JSON.stringify(store),
+    );
   } catch {}
 };
 
@@ -159,16 +179,23 @@ export const updateWordStats = (
 ): WordsSeenStore => {
   const prev = store[wordKey] ?? { count: 0, accuracy: 0, lastSeen: 0 };
   const newCount = prev.count + 1;
-  const newAccuracy = (prev.accuracy * prev.count + (correct ? 1 : 0)) / newCount;
+  const newAccuracy =
+    (prev.accuracy * prev.count + (correct ? 1 : 0)) / newCount;
   return {
     ...store,
     [wordKey]: { count: newCount, accuracy: newAccuracy, lastSeen: Date.now() },
   };
 };
 
-export const seedWordStats = (store: WordsSeenStore, wordKey: string): WordsSeenStore => {
+export const seedWordStats = (
+  store: WordsSeenStore,
+  wordKey: string,
+): WordsSeenStore => {
   if (store[wordKey]) return store;
-  return { ...store, [wordKey]: { count: 0, accuracy: 0, lastSeen: Date.now() } };
+  return {
+    ...store,
+    [wordKey]: { count: 0, accuracy: 0, lastSeen: Date.now() },
+  };
 };
 
 // ─── Learning rate ────────────────────────────────────────────────────────────
@@ -198,7 +225,8 @@ export type ExerciseEvent = {
   sessionId: number;
   wordKey: string;
   type: 'intro' | 'exercise';
-  exerciseType?: 'meaningGuess' | 'contextBlank' | 'wordDefinition' | 'typeTheWord';
+  exerciseType?:
+    'meaningGuess' | 'contextBlank' | 'wordDefinition' | 'typeTheWord';
   correct?: boolean;
 };
 
@@ -206,7 +234,9 @@ export const appendExerciseEvent = (event: ExerciseEvent): void => {
   try {
     const key = leveledKey('crosslex:exercise_log');
     const raw = localStorage.getItem(key);
-    const log: ExerciseEvent[] = raw ? (JSON.parse(raw) as ExerciseEvent[]) : [];
+    const log: ExerciseEvent[] = raw
+      ? (JSON.parse(raw) as ExerciseEvent[])
+      : [];
     log.push(event);
     localStorage.setItem(key, JSON.stringify(log));
   } catch {}
@@ -248,9 +278,10 @@ export const computeWordMetrics = (
   const result: Record<string, WordReadiness> = {};
   for (const wordKey of Array.from(introduced)) {
     const exercises = exercisesByWord[wordKey] ?? [];
-    const correctCount = exercises.filter((e) => e.correct).length;
+    const correctCount = exercises.filter(e => e.correct).length;
     const lastTwo = exercises.slice(-2);
-    const lastTwoCorrect = lastTwo.length === 2 && lastTwo.every((e) => e.correct);
+    const lastTwoCorrect =
+      lastTwo.length === 2 && lastTwo.every(e => e.correct);
 
     if (correctCount >= 4 && lastTwoCorrect) {
       result[wordKey] = 'wired';
@@ -310,7 +341,10 @@ export const readAutoAdvanceCorrectSeconds = (): number => {
 
 export const writeAutoAdvanceCorrectSeconds = (seconds: number): void => {
   try {
-    localStorage.setItem('crosslex:auto_advance_correct_seconds', String(clampAutoAdvanceSeconds(seconds)));
+    localStorage.setItem(
+      'crosslex:auto_advance_correct_seconds',
+      String(clampAutoAdvanceSeconds(seconds)),
+    );
   } catch {}
 };
 
@@ -328,7 +362,10 @@ export const readAutoAdvanceWrongSeconds = (): number => {
 
 export const writeAutoAdvanceWrongSeconds = (seconds: number): void => {
   try {
-    localStorage.setItem('crosslex:auto_advance_wrong_seconds', String(clampAutoAdvanceSeconds(seconds)));
+    localStorage.setItem(
+      'crosslex:auto_advance_wrong_seconds',
+      String(clampAutoAdvanceSeconds(seconds)),
+    );
   } catch {}
 };
 
@@ -365,7 +402,10 @@ export const addKnownWord = (wordKey: string): void => {
   try {
     const current = readKnownWords();
     if (!current.includes(wordKey)) {
-      localStorage.setItem(leveledKey('crosslex:known_words'), JSON.stringify([...current, wordKey]));
+      localStorage.setItem(
+        leveledKey('crosslex:known_words'),
+        JSON.stringify([...current, wordKey]),
+      );
     }
   } catch {}
 };
@@ -373,7 +413,10 @@ export const addKnownWord = (wordKey: string): void => {
 export const removeKnownWord = (wordKey: string): void => {
   try {
     const current = readKnownWords();
-    localStorage.setItem(leveledKey('crosslex:known_words'), JSON.stringify(current.filter((k) => k !== wordKey)));
+    localStorage.setItem(
+      leveledKey('crosslex:known_words'),
+      JSON.stringify(current.filter(k => k !== wordKey)),
+    );
   } catch {}
 };
 
@@ -505,7 +548,7 @@ export const readStorageUsage = (): { key: string; bytes: number }[] => {
     'crosslex:seen_build',
     LEVEL_KEY,
   ];
-  return keys.map((key) => ({
+  return keys.map(key => ({
     key,
     bytes: new Blob([localStorage.getItem(key) ?? '']).size,
   }));

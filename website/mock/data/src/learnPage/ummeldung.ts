@@ -18,17 +18,27 @@ export const ummeldung: LearnPageContent = {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
         meaning:
-          'The official process of registering a new address with the local residents\' registration office (Einwohnermeldeamt) when moving within Germany. By law, you must complete the Ummeldung within two weeks of moving. You need your ID and a written confirmation from your landlord (Wohnungsgeberbestätigung). Failure to register can result in a fine.',
+          "The official process of registering a new address with the local residents' registration office (Einwohnermeldeamt) when moving within Germany. By law, you must complete the Ummeldung within two weeks of moving. You need your ID and a written confirmation from your landlord (Wohnungsgeberbestätigung). Failure to register can result in a fine.",
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Ummeldung'?",
+          question:
+            "What is the best guess for the meaning of 'die Ummeldung'?",
           options: [
-            { text: 'The official re-registration of your address after moving', isCorrect: true },
-            { text: 'The cancellation of a registration at a government office', isCorrect: false },
-            { text: 'A form submitted to update your name in official records', isCorrect: false },
+            {
+              text: 'The official re-registration of your address after moving',
+              isCorrect: true,
+            },
+            {
+              text: 'The cancellation of a registration at a government office',
+              isCorrect: false,
+            },
+            {
+              text: 'A form submitted to update your name in official records',
+              isCorrect: false,
+            },
           ],
         },
       },

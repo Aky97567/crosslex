@@ -1,0 +1,10 @@
+# Revisions to skip when running `git blame`.
+#
+# Enable locally with:
+#   git config --local blame.ignoreRevsFile .git-blame-ignore-revs
+# (the root `prepare` script in website/package.json does this on install)
+#
+# Only add commits that are purely mechanical — repo-wide reformats, mass
+# renames — never ones that change behaviour, or real authorship is lost.
+
+# (entries are appended as such commits land)

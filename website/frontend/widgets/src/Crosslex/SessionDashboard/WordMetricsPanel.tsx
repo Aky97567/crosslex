@@ -1,17 +1,21 @@
 import React, { useState } from 'react';
 import { Card, Badge } from '@whitelotus/front-shared';
-import {
-  WordReadiness,
-  useCrosslexStorage,
-} from '@whitelotus/front-features';
+import { WordReadiness, useCrosslexStorage } from '@whitelotus/front-features';
 import { WordReadinessStat } from '@whitelotus/front-entities';
 import { sampleLearnPageContentList } from '@whitelotus/mock-test';
 import { WordIntroModule } from '@whitelotus/common-crosslex-view';
 
 const getWordIntro = (wordKey: string): WordIntroModule | null => {
-  const data = sampleLearnPageContentList[wordKey as keyof typeof sampleLearnPageContentList];
+  const data =
+    sampleLearnPageContentList[
+      wordKey as keyof typeof sampleLearnPageContentList
+    ];
   if (!data) return null;
-  return data.content.modules.find((m): m is WordIntroModule => m.moduleType === 'wordIntro') ?? null;
+  return (
+    data.content.modules.find(
+      (m): m is WordIntroModule => m.moduleType === 'wordIntro',
+    ) ?? null
+  );
 };
 
 const LEVEL_LABELS: Record<WordReadiness, string> = {
@@ -24,9 +28,12 @@ type Props = { onWordClick?: (wordKey: string) => void };
 
 const WordMetricsPanel: React.FC<Props> = ({ onWordClick }) => {
   const [selected, setSelected] = useState<WordReadiness | null>(null);
-  const { exerciseLog, metricsSummary, wordMetrics, streak, practicedToday } = useCrosslexStorage();
+  const { exerciseLog, metricsSummary, wordMetrics, streak, practicedToday } =
+    useCrosslexStorage();
 
-  const total = new Set(exerciseLog.filter(e => e.type === 'intro').map(e => e.wordKey)).size;
+  const total = new Set(
+    exerciseLog.filter(e => e.type === 'intro').map(e => e.wordKey),
+  ).size;
 
   if (total === 0) return null;
 
@@ -37,12 +44,15 @@ const WordMetricsPanel: React.FC<Props> = ({ onWordClick }) => {
     setSelected(prev => (prev === level ? null : level));
 
   const wordsAtLevel = selected
-    ? Object.entries(metrics).filter(([, l]) => l === selected).map(([key]) => key).sort()
+    ? Object.entries(metrics)
+        .filter(([, l]) => l === selected)
+        .map(([key]) => key)
+        .sort()
     : [];
 
   return (
     <Card heading={{ level: 'h2', text: 'Your progress' }}>
-      <div className="grid grid-cols-3 gap-10 mt-10">
+      <div className="mt-10 grid grid-cols-3 gap-10">
         <WordReadinessStat
           count={seedPlanted}
           label="Seed planted"
@@ -68,7 +78,7 @@ const WordMetricsPanel: React.FC<Props> = ({ onWordClick }) => {
 
       {selected && (
         <div className="mt-20 border-t-2 border-brand pt-15">
-          <p className="text-text text-sm font-semibold mb-10 opacity-70">
+          <p className="mb-10 text-sm font-semibold text-text opacity-70">
             {LEVEL_LABELS[selected]} ({wordsAtLevel.length})
           </p>
           <ul className="flex flex-wrap gap-10">
@@ -77,11 +87,18 @@ const WordMetricsPanel: React.FC<Props> = ({ onWordClick }) => {
               return (
                 <li key={key}>
                   {onWordClick ? (
-                    <button onClick={() => onWordClick(key)} className="cursor-pointer">
-                      <Badge>{intro ? (intro.displayName ?? intro.word) : key}</Badge>
+                    <button
+                      onClick={() => onWordClick(key)}
+                      className="cursor-pointer"
+                    >
+                      <Badge>
+                        {intro ? (intro.displayName ?? intro.word) : key}
+                      </Badge>
                     </button>
                   ) : (
-                    <Badge>{intro ? (intro.displayName ?? intro.word) : key}</Badge>
+                    <Badge>
+                      {intro ? (intro.displayName ?? intro.word) : key}
+                    </Badge>
                   )}
                 </li>
               );
@@ -90,7 +107,7 @@ const WordMetricsPanel: React.FC<Props> = ({ onWordClick }) => {
         </div>
       )}
 
-      <p className="text-text text-sm opacity-60 text-center mt-20">
+      <p className="mt-20 text-center text-sm text-text opacity-60">
         {total} word{total !== 1 ? 's' : ''} introduced
         {streak && streak.count > 0 && (
           <span className="ml-10 opacity-100">

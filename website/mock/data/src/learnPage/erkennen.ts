@@ -56,7 +56,7 @@ export const erkennen: LearnPageContent = {
             article: null,
             translation: 'to identify (formal)',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],

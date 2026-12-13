@@ -24,11 +24,21 @@ export const gewerkschaft: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Gewerkschaft'?",
+          question:
+            "What is the best guess for the meaning of 'die Gewerkschaft'?",
           options: [
-            { text: 'An organised association of workers that negotiates collectively with employers', isCorrect: true },
-            { text: 'A government agency overseeing workplace safety and labour laws', isCorrect: false },
-            { text: 'A professional association for licensed tradespeople', isCorrect: false },
+            {
+              text: 'An organised association of workers that negotiates collectively with employers',
+              isCorrect: true,
+            },
+            {
+              text: 'A government agency overseeing workplace safety and labour laws',
+              isCorrect: false,
+            },
+            {
+              text: 'A professional association for licensed tradespeople',
+              isCorrect: false,
+            },
           ],
         },
       },

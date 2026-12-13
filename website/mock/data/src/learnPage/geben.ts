@@ -17,8 +17,7 @@ export const geben: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To hand something to someone, or to provide something.',
+        meaning: 'To hand something to someone, or to provide something.',
       },
       {
         moduleType: 'meaningGuessQuestion',

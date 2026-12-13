@@ -28,7 +28,10 @@ export const wiederholen: LearnPageContent = {
           options: [
             { text: 'to repeat', isCorrect: true },
             { text: 'to forget something', isCorrect: false },
-            { text: 'to explain something for the first time', isCorrect: false },
+            {
+              text: 'to explain something for the first time',
+              isCorrect: false,
+            },
           ],
         },
       },

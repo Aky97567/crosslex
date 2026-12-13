@@ -18,8 +18,7 @@ export const mitbringen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To bring something or someone with you when you come.',
+        meaning: 'To bring something or someone with you when you come.',
       },
       {
         moduleType: 'meaningGuessQuestion',

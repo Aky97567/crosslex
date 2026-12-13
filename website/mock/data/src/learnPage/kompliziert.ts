@@ -45,10 +45,12 @@ export const kompliziert: LearnPageContent = {
         heading: { text: 'Comparison' },
         positivPredicativ: 'Dieses Formular ist {{kompliziert}}.',
         positivAttributiv: 'Das ist ein {{kompliziertes}} Formular.',
-        komparativPredicativ: 'Dieses Formular ist {{komplizierter}} als jenes.',
+        komparativPredicativ:
+          'Dieses Formular ist {{komplizierter}} als jenes.',
         komparativAttributiv: 'Das ist das {{kompliziertere}} Formular.',
         superlativPredicativ: 'Dieser Fall ist {{am kompliziertesten}}.',
-        superlativAttributiv: 'Das ist der {{komplizierteste}} Fall, den ich kenne.',
+        superlativAttributiv:
+          'Das ist der {{komplizierteste}} Fall, den ich kenne.',
       },
       {
         moduleType: 'etymology',

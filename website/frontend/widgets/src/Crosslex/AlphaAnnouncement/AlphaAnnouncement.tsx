@@ -15,7 +15,9 @@ type AlphaAnnouncementProps = {
   onAllDismissed?: () => void;
 };
 
-const AlphaAnnouncement: React.FC<AlphaAnnouncementProps> = ({ onAllDismissed }) => {
+const AlphaAnnouncement: React.FC<AlphaAnnouncementProps> = ({
+  onAllDismissed,
+}) => {
   const [dismissed, setDismissed] = useState(false);
 
   if (dismissed) return null;
@@ -26,7 +28,10 @@ const AlphaAnnouncement: React.FC<AlphaAnnouncementProps> = ({ onAllDismissed })
   const entry = CHANGELOG[CURRENT_BUILD_ID];
   if (!entry) return null;
 
-  const onDismiss = () => { setDismissed(true); onAllDismissed?.(); };
+  const onDismiss = () => {
+    setDismissed(true);
+    onAllDismissed?.();
+  };
 
   if (!seenBuild) {
     return (

@@ -17,8 +17,7 @@ export const kaemmen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To arrange or straighten hair using a comb.',
+        meaning: 'To arrange or straighten hair using a comb.',
       },
       {
         moduleType: 'meaningGuessQuestion',

@@ -24,7 +24,8 @@ export const supermarkt: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'der Supermarkt'?",
+          question:
+            "What is the best guess for the meaning of 'der Supermarkt'?",
           options: [
             { text: 'a clothing shop', isCorrect: false },
             { text: 'a large food shop', isCorrect: true },
@@ -88,8 +89,7 @@ export const supermarkt: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Think of Superman shopping — he goes to the Super-markt.",
+            content: 'Think of Superman shopping — he goes to the Super-markt.',
           },
         ],
       },

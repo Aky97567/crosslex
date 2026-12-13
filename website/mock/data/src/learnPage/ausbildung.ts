@@ -24,11 +24,21 @@ export const ausbildung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Ausbildung'?",
+          question:
+            "What is the best guess for the meaning of 'die Ausbildung'?",
           options: [
-            { text: 'A structured vocational training programme combining work and school', isCorrect: true },
-            { text: 'A university degree completed over several years', isCorrect: false },
-            { text: 'A short language course taken at an evening school', isCorrect: false },
+            {
+              text: 'A structured vocational training programme combining work and school',
+              isCorrect: true,
+            },
+            {
+              text: 'A university degree completed over several years',
+              isCorrect: false,
+            },
+            {
+              text: 'A short language course taken at an evening school',
+              isCorrect: false,
+            },
           ],
         },
       },

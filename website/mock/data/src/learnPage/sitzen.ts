@@ -64,8 +64,7 @@ export const sitzen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture relaxing in a comfortable chair — that's sitzen.",
+            content: "Picture relaxing in a comfortable chair — that's sitzen.",
           },
         ],
       },

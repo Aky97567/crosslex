@@ -27,7 +27,10 @@ export const uebertragen: LearnPageContent = {
           question: "What is the best guess for the meaning of 'übertragen'?",
           options: [
             { text: 'To carry something heavy upstairs', isCorrect: false },
-            { text: 'To transfer or transmit something to another place or person', isCorrect: true },
+            {
+              text: 'To transfer or transmit something to another place or person',
+              isCorrect: true,
+            },
             { text: 'To refuse a delivery', isCorrect: false },
           ],
         },
@@ -89,7 +92,7 @@ export const uebertragen: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture a relay race: the runner carries (trägt) the baton over (über) to the next person.",
+              'Picture a relay race: the runner carries (trägt) the baton over (über) to the next person.',
           },
         ],
       },

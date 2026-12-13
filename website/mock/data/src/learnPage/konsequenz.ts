@@ -23,7 +23,8 @@ export const konsequenz: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Konsequenz'?",
+          question:
+            "What is the best guess for the meaning of 'die Konsequenz'?",
           options: [
             { text: 'a consequence', isCorrect: true },
             { text: 'a cause', isCorrect: false },

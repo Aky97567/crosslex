@@ -24,7 +24,8 @@ export const voraussetzung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Voraussetzung'?",
+          question:
+            "What is the best guess for the meaning of 'die Voraussetzung'?",
           options: [
             { text: 'a prerequisite, requirement', isCorrect: true },
             { text: 'a result', isCorrect: false },
@@ -73,7 +74,7 @@ export const voraussetzung: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of a checklist item you must set in place first — Voraussetzung.",
+              'Think of a checklist item you must set in place first — Voraussetzung.',
           },
         ],
       },

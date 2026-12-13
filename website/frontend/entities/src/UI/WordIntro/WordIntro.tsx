@@ -23,26 +23,33 @@ export const WordIntro: React.FC<WordIntroProps> = ({
 }) => {
   const label = displayName ?? word;
   return (
-  <WordIntroCard hasImage={!!representativeImageUrl}>
-    <div>
-      <Heading
-        className="break-words"
-        style={{ hyphens: 'auto' }}
-        heading={{ text: article ? `${article} ${label.trimStart()}` : label.trimStart(), level: 'h1' }}
-      />
-      <BodyText className="italic mb-5">{translation}</BodyText>
-      <BodyText className="mb-5">
-        {partOfSpeech}
-        {trennbar && <span className="ml-10 text-brand font-semibold">· trennbar</span>}
-      </BodyText>
-    </div>
-    {representativeImageUrl && (
-      <img
-        src={representativeImageUrl}
-        alt={label}
-        className="object-cover mb-4 rounded-lg max-w-[50%]"
-      />
-    )}
-  </WordIntroCard>
+    <WordIntroCard hasImage={!!representativeImageUrl}>
+      <div>
+        <Heading
+          className="break-words"
+          style={{ hyphens: 'auto' }}
+          heading={{
+            text: article
+              ? `${article} ${label.trimStart()}`
+              : label.trimStart(),
+            level: 'h1',
+          }}
+        />
+        <BodyText className="mb-5 italic">{translation}</BodyText>
+        <BodyText className="mb-5">
+          {partOfSpeech}
+          {trennbar && (
+            <span className="ml-10 font-semibold text-brand">· trennbar</span>
+          )}
+        </BodyText>
+      </div>
+      {representativeImageUrl && (
+        <img
+          src={representativeImageUrl}
+          alt={label}
+          className="mb-4 max-w-[50%] rounded-lg object-cover"
+        />
+      )}
+    </WordIntroCard>
   );
 };

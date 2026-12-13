@@ -26,7 +26,10 @@ export const reservieren: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'reservieren'?",
           options: [
-            { text: 'To arrange for something to be kept for you', isCorrect: true },
+            {
+              text: 'To arrange for something to be kept for you',
+              isCorrect: true,
+            },
             { text: 'To cancel a booking', isCorrect: false },
             { text: 'To pay in advance', isCorrect: false },
           ],

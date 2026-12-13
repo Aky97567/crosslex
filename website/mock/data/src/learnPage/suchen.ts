@@ -17,8 +17,7 @@ export const suchen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To try to find someone or something by looking carefully.',
+        meaning: 'To try to find someone or something by looking carefully.',
       },
       {
         moduleType: 'meaningGuessQuestion',

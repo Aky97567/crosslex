@@ -23,7 +23,8 @@ export const herausforderung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Herausforderung'?",
+          question:
+            "What is the best guess for the meaning of 'die Herausforderung'?",
           options: [
             { text: 'a challenge', isCorrect: true },
             { text: 'an easy task', isCorrect: false },

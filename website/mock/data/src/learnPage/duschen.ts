@@ -17,8 +17,7 @@ export const duschen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To wash oneself by standing under running water.',
+        meaning: 'To wash oneself by standing under running water.',
       },
       {
         moduleType: 'meaningGuessQuestion',

@@ -1,11 +1,4 @@
-import {
-  describe,
-  it,
-  expect,
-  beforeEach,
-  vi,
-  type Mock,
-} from 'vitest';
+import { describe, it, expect, beforeEach, vi, type Mock } from 'vitest';
 import {
   BadRequestException,
   ConflictException,
@@ -19,7 +12,7 @@ import * as argon2 from 'argon2';
 // the whole module with a vi.fn() wrapping the real implementation
 // keeps every other test's hashing/verification genuinely real while
 // making just this one call trackable.
-vi.mock('argon2', async (importOriginal) => {
+vi.mock('argon2', async importOriginal => {
   const actual = await importOriginal<typeof import('argon2')>();
   return { ...actual, verify: vi.fn(actual.verify) };
 });
@@ -81,13 +74,16 @@ describe('AuthService', () => {
         passwordHash: 'irrelevant',
       });
 
-      await service.signup({ email: 'a@b.com', password: 'correct horse battery staple' });
+      await service.signup({
+        email: 'a@b.com',
+        password: 'correct horse battery staple',
+      });
 
       const data = prisma.user.create.mock.calls[0][0].data;
       expect(data.passwordHash).not.toBe('correct horse battery staple');
-      expect(await argon2.verify(data.passwordHash, 'correct horse battery staple')).toBe(
-        true,
-      );
+      expect(
+        await argon2.verify(data.passwordHash, 'correct horse battery staple'),
+      ).toBe(true);
     });
 
     it('turns a unique-constraint violation into a clean ConflictException', async () => {
@@ -99,19 +95,28 @@ describe('AuthService', () => {
       );
 
       await expect(
-        service.signup({ email: 'a@b.com', password: 'correct horse battery staple' }),
+        service.signup({
+          email: 'a@b.com',
+          password: 'correct horse battery staple',
+        }),
       ).rejects.toThrow(ConflictException);
     });
 
     it('re-throws any other Prisma error unchanged', async () => {
-      const dbError = new Prisma.PrismaClientKnownRequestError('Connection lost', {
-        code: 'P1001',
-        clientVersion: 'test',
-      });
+      const dbError = new Prisma.PrismaClientKnownRequestError(
+        'Connection lost',
+        {
+          code: 'P1001',
+          clientVersion: 'test',
+        },
+      );
       prisma.user.create.mockRejectedValue(dbError);
 
       await expect(
-        service.signup({ email: 'a@b.com', password: 'correct horse battery staple' }),
+        service.signup({
+          email: 'a@b.com',
+          password: 'correct horse battery staple',
+        }),
       ).rejects.toBe(dbError);
     });
 
@@ -147,13 +152,19 @@ describe('AuthService', () => {
       prisma.user.findUnique.mockResolvedValue({ id: 'user-1', passwordHash });
 
       await expect(
-        service.login({ email: 'a@b.com', password: 'wrong password entirely' }),
+        service.login({
+          email: 'a@b.com',
+          password: 'wrong password entirely',
+        }),
       ).rejects.toThrow('Invalid credentials');
 
       prisma.user.findUnique.mockResolvedValue(null);
 
       await expect(
-        service.login({ email: 'nobody@b.com', password: 'wrong password entirely' }),
+        service.login({
+          email: 'nobody@b.com',
+          password: 'wrong password entirely',
+        }),
       ).rejects.toThrow('Invalid credentials');
     });
 

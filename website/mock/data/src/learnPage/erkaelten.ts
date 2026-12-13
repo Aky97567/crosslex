@@ -24,7 +24,8 @@ export const erkaelten: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'sich erkälten'?",
+          question:
+            "What is the best guess for the meaning of 'sich erkälten'?",
           options: [
             { text: 'to catch a cold', isCorrect: true },
             { text: 'to get a sunburn', isCorrect: false },
@@ -65,7 +66,7 @@ export const erkaelten: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture shivering in wet clothes — a classic way to sich erkälten.",
+              'Picture shivering in wet clothes — a classic way to sich erkälten.',
           },
         ],
       },

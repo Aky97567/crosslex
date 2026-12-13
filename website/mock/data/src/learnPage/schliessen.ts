@@ -56,7 +56,7 @@ export const schliessen: LearnPageContent = {
             article: null,
             translation: 'to close, shut',
             similarityScore: 4,
-            level: ["A2"],
+            level: ['A2'],
             cefrRelevant: true,
           },
         ],

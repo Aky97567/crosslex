@@ -26,7 +26,10 @@ export const rezept: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'das Rezept'?",
           options: [
-            { text: 'a prescription from a doctor or a cooking recipe', isCorrect: true },
+            {
+              text: 'a prescription from a doctor or a cooking recipe',
+              isCorrect: true,
+            },
             { text: 'a medical appointment at the doctor', isCorrect: false },
             { text: 'a bill for medicine from the pharmacy', isCorrect: false },
           ],

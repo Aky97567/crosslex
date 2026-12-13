@@ -89,7 +89,7 @@ export const handy: LearnPageContent = {
           {
             id: 2,
             content:
-              "It fits in your hand — a hand-y device. Easy to remember once you know the story.",
+              'It fits in your hand — a hand-y device. Easy to remember once you know the story.',
           },
         ],
       },

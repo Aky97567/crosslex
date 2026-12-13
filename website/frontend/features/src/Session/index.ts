@@ -54,10 +54,22 @@ export {
   hasSessionToday,
 } from './sessionStorage';
 
-export type { CardType, SessionSnapshot, ExerciseData } from './sessionAlgorithm';
-export { pickNextCard, generateExerciseData, generateExerciseDataSafe } from './sessionAlgorithm';
+export type {
+  CardType,
+  SessionSnapshot,
+  ExerciseData,
+} from './sessionAlgorithm';
+export {
+  pickNextCard,
+  generateExerciseData,
+  generateExerciseDataSafe,
+} from './sessionAlgorithm';
 
-export { hasSeenCoachMark, markCoachMarkSeen, useCoachMark } from './coachMarks';
+export {
+  hasSeenCoachMark,
+  markCoachMarkSeen,
+  useCoachMark,
+} from './coachMarks';
 
 export type { Badge } from './badges';
 export { BADGES, getEarnedBadges, getNewlyEarnedBadge } from './badges';

@@ -28,7 +28,10 @@ export const nachweisen: LearnPageContent = {
           question: "What is the best guess for the meaning of 'nachweisen'?",
           options: [
             { text: 'To point to a destination on a map', isCorrect: false },
-            { text: 'To provide documented proof of something', isCorrect: true },
+            {
+              text: 'To provide documented proof of something',
+              isCorrect: true,
+            },
             { text: 'To follow someone', isCorrect: false },
           ],
         },
@@ -91,7 +94,7 @@ export const nachweisen: LearnPageContent = {
           {
             id: 2,
             content:
-              "Imagine a detective pointing out (weisen) what happened afterwards (nach) to prove the case.",
+              'Imagine a detective pointing out (weisen) what happened afterwards (nach) to prove the case.',
           },
         ],
       },

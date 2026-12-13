@@ -3,6 +3,6 @@ import { WordsService } from './words.service';
 import { WordsResolver } from './words.resolver';
 
 @Module({
-  providers: [WordsService, WordsResolver]
+  providers: [WordsService, WordsResolver],
 })
 export class WordsModule {}

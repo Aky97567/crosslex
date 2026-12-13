@@ -23,7 +23,8 @@ export const entschuldigen: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'sich entschuldigen'?",
+          question:
+            "What is the best guess for the meaning of 'sich entschuldigen'?",
           options: [
             { text: 'to apologize', isCorrect: true },
             { text: 'to accuse', isCorrect: false },
@@ -71,7 +72,8 @@ export const entschuldigen: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of clearing your 'fault' away — sich entschuldigen.",
+            content:
+              "Think of clearing your 'fault' away — sich entschuldigen.",
           },
         ],
       },

@@ -56,7 +56,7 @@ export const reden: LearnPageContent = {
             article: null,
             translation: 'to speak',
             similarityScore: 4,
-            level: ["A1"],
+            level: ['A1'],
             cefrRelevant: true,
           },
         ],

@@ -56,7 +56,7 @@ export const schaden: LearnPageContent = {
             article: null,
             translation: 'to damage, harm (formal)',
             similarityScore: 4,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],

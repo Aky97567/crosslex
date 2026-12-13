@@ -25,11 +25,21 @@ export const krankmeldung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Krankmeldung'?",
+          question:
+            "What is the best guess for the meaning of 'die Krankmeldung'?",
           options: [
-            { text: 'A formal notification to your employer that you are too ill to work', isCorrect: true },
-            { text: 'An application for paid medical leave submitted to your health insurer', isCorrect: false },
-            { text: "A doctor's recommendation to take preventive health measures", isCorrect: false },
+            {
+              text: 'A formal notification to your employer that you are too ill to work',
+              isCorrect: true,
+            },
+            {
+              text: 'An application for paid medical leave submitted to your health insurer',
+              isCorrect: false,
+            },
+            {
+              text: "A doctor's recommendation to take preventive health measures",
+              isCorrect: false,
+            },
           ],
         },
       },

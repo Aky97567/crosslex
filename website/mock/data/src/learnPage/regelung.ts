@@ -74,7 +74,7 @@ export const regelung: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of the fine print that sets the official rule — Regelung.",
+              'Think of the fine print that sets the official rule — Regelung.',
           },
         ],
       },

@@ -48,8 +48,10 @@ export const puenktlich: LearnPageContent = {
         positivAttributiv: 'Das ist ein {{pünktlicher}} Zug.',
         komparativPredicativ: 'Der Zug ist heute {{pünktlicher}} als gestern.',
         komparativAttributiv: 'Das ist der {{pünktlichere}} Zug.',
-        superlativPredicativ: 'Sie kommt {{am pünktlichsten}} von allen Kollegen.',
-        superlativAttributiv: 'Das ist die {{pünktlichste}} Mitarbeiterin im Büro.',
+        superlativPredicativ:
+          'Sie kommt {{am pünktlichsten}} von allen Kollegen.',
+        superlativAttributiv:
+          'Das ist die {{pünktlichste}} Mitarbeiterin im Büro.',
       },
       {
         moduleType: 'etymology',

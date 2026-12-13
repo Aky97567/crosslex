@@ -24,7 +24,8 @@ export const bescheinigung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Bescheinigung'?",
+          question:
+            "What is the best guess for the meaning of 'die Bescheinigung'?",
           options: [
             { text: 'A type of fine or penalty', isCorrect: false },
             { text: 'An official document confirming a fact', isCorrect: true },

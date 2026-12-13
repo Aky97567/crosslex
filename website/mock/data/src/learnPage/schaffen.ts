@@ -56,7 +56,7 @@ export const schaffen: LearnPageContent = {
             article: null,
             translation: 'to manage, cope with',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],

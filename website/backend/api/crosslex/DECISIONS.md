@@ -16,6 +16,7 @@ rather than editing the old one away.
 ## Auth (Phase 3)
 
 ### D1 — httpOnly cookie + relay, not a JS-readable cookie
+
 **Decision:** Refresh token travels only in an `httpOnly` cookie; the SPA
 never reads it directly.
 **Why:** The refresh token is the long-lived, high-value credential — an
@@ -26,6 +27,7 @@ mitigation addresses which). Full reasoning recorded in
 `2026-07-18-phase-3-instructions.md`.
 
 ### RS256, not HS256
+
 **Decision:** JWTs are signed with RS256 (asymmetric), not HS256
 (symmetric).
 **Why:** A symmetric secret has to be shared with anything that verifies a
@@ -35,6 +37,7 @@ exactly one place (the signer) while the public key can be handed out freely
 for verification.
 
 ### argon2id for passwords, SHA-256 for refresh tokens — not the same algorithm for both
+
 **Decision:** Passwords are hashed with argon2id (slow, memory-hard).
 Refresh tokens are hashed with SHA-256 (fast) before storage.
 **Why:** These defend against different things. Passwords are low-entropy
@@ -44,6 +47,7 @@ fast hash costs nothing in security and avoids paying argon2's real CPU cost
 on every single refresh call.
 
 ### Refresh rotation via atomic conditional UPDATE, not read-then-write
+
 **Decision:** Rotation does `updateMany({ where: { id, revokedAt: null },
 data: { revokedAt: now } })` and branches on the returned count, rather than
 reading the row, checking `revokedAt` in application code, then writing.
@@ -53,15 +57,17 @@ both read "not yet revoked" before either writes — a classic check-then-act
 race. `count === 0` on the update is the actual reuse signal.
 
 ### Login always calls argon2.verify(), even for a nonexistent user
+
 **Decision:** `login()` verifies against a precomputed dummy hash when no
 user is found, rather than returning early.
 **Why:** No-account-enumeration isn't just about the error message being
 identical for "wrong password" and "unknown email" — it's also about
-*timing*. Skipping the hash for an unknown email would make that path
+_timing_. Skipping the hash for an unknown email would make that path
 measurably faster, leaking which case occurred even with an identical error
 string.
 
 ### Cookie-setting lives in the resolver via `@Context()`, not `@Res()`
+
 **Decision:** `signup`/`login`/`refresh`/`logout` all read `res` off
 `@Context()`, not a `@Res({ passthrough: true })` parameter.
 **Why:** Not style — `@Res()` is fundamentally broken in this stack.
@@ -74,6 +80,7 @@ GraphQL context object instead of the response — compiles fine, throws
 the e2e suite, not by any build or boot check.
 
 ### `GraphQLModule.forRoot()` needs an explicit `context` factory
+
 **Decision:** `context: ({ req, res }) => ({ req, res })` is set explicitly
 in `app.module.ts`.
 **Why:** `@nestjs/apollo`'s default context only forwards `req` — `res` is
@@ -82,6 +89,7 @@ after fixing `@Res()` → `@Context()`, `res` was still `undefined` until this
 was added).
 
 ### `TokenService` stays inside `AuthModule` — doesn't get its own module
+
 **Decision:** `TokenService` is a provider in `AuthModule`, not exported.
 **Why:** A NestJS module should be a feature/domain boundary, not a
 per-class wrapper. The rule that actually matters: does more than one
@@ -92,6 +100,7 @@ deliberate: it keeps `TokenService` genuinely private to the module, not
 just conventionally private.
 
 ### AWS Secrets Manager: fetch by ARN, one raw PEM per secret
+
 **Decision:** `JWT_KEY_SOURCE=secrets-manager` calls `GetSecretValueCommand`
 with the configured `SecretId` (ARN or name), returns `SecretString`
 directly — no JSON wrapping, no caching layer inside the provider itself.
@@ -101,7 +110,8 @@ matching is fragile). No caching here because the callers already handle
 it correctly — `JwtModule.registerAsync`'s factory runs once at boot,
 `JwtStrategy` already caches its own call via a cached promise (see below).
 
-### `JwtStrategy` caches the *promise*, not the resolved key
+### `JwtStrategy` caches the _promise_, not the resolved key
+
 **Decision:** `secretOrKeyProvider` stores `Promise<string>` in an instance
 field, assigned synchronously (no `await` between the check and the
 assignment), with the promise reset to `null` on rejection.
@@ -117,6 +127,7 @@ poisoning every future request until a restart.
 ## Progress / schema (Phase 4)
 
 ### `Word.id` is a surrogate UUID — `wordKey` is not the primary key
+
 **Decision:** `Word` has its own generated `id`; `wordKey` is a plain,
 non-unique, indexed column.
 **Why:** German has real homographs — "die Mutter" means both "mother" and
@@ -124,7 +135,7 @@ non-unique, indexed column.
 the meaning differs. No composite of grammatical columns (`wordKey` +
 `article`, even `wordKey` + `article` + `partOfSpeech`) can reliably
 disambiguate every case, because a homograph's whole definition is that its
-*form* is identical — only meaning differs, and meaning isn't a column you
+_form_ is identical — only meaning differs, and meaning isn't a column you
 can build a uniqueness constraint on. The surrogate id sidesteps the
 problem entirely instead of chasing an unreachable "right" natural key.
 **Alternatives considered:** `wordKey` as the primary key (rejected — can't
@@ -133,6 +144,7 @@ metadata (rejected — `Mutter`/`Mutter` proves no finite set of columns
 reliably works).
 
 ### `Word` stays content-free
+
 **Decision:** `Word` holds `id`/`wordKey`/`createdAt` only — no meaning,
 theme, or exercise content.
 **Why:** `mock/data/` is the sole authority on what a word means; nothing
@@ -142,6 +154,7 @@ Revisit only if/when word content genuinely needs to be served from the API
 (a separate, larger decision — see "Deferred" below).
 
 ### `WordProgress`: one composite unique index, not two
+
 **Decision:** `@@unique([userId, wordId])`, no separate `@@index([userId])`.
 **Why:** A composite unique index is a real b-tree index under the hood,
 and Postgres supports leftmost-prefix matching — a query filtering on
@@ -151,6 +164,7 @@ per the scheduling algorithm's actual access pattern in
 redundant.
 
 ### `ExerciseEvent` is indexed `(userId, wordId)`, not `(userId, occurredAt)`
+
 **Decision:** The event log's index matches "this user's history for this
 word," not a time-ordered activity feed.
 **Why:** Index for the query you actually have. Nothing in the documented
@@ -161,16 +175,18 @@ index later costs nothing extra (no backfill, unlike a key-structure
 change), so there's no reason to pre-empt it.
 
 ### `ExerciseEvent` denormalizes `wordId`/`exerciseType` even though `exerciseId` exists
+
 **Decision:** `ExerciseEvent` keeps its own `wordId` and `exerciseType`
 columns alongside the `exerciseId` FK, rather than relying purely on a join
 through `Exercise`.
-**Why:** `exerciseType` is a snapshot of what the exercise *was* at attempt
+**Why:** `exerciseType` is a snapshot of what the exercise _was_ at attempt
 time — this table is an append-only audit log, and event logs snapshot
 relevant facts rather than depending on a live join to data that might
 later be edited or reclassified. `wordId` is kept mainly so the
 `(userId, wordId)` index doesn't require joining through `Exercise` first.
 
 ### `Exercise.content` is `Json` + a type discriminator, not per-type tables
+
 **Decision:** One `Exercise` table, `exerciseType: String`,
 `content: Json`, rather than a table per exercise kind (or a base +
 extension-table split).
@@ -184,15 +200,17 @@ real cost: Postgres can't validate `content`'s shape, so that check moves to
 the application boundary (a discriminated union validated before write).
 
 ### `userId` is never a GraphQL argument — always from `@CurrentUser()`
+
 **Decision:** No mutation or query in `ProgressModule` accepts `userId` as
 input. `JwtAuthGuard` is applied at the resolver-class level (not per
 method), so any future method is covered automatically.
 **Why:** This is the entire authorization model in one rule. The guard
-proves *who you are* (authentication); the service's
-`where userId = claim.sub` proves *what you may touch* (authorization) —
+proves _who you are_ (authentication); the service's
+`where userId = claim.sub` proves _what you may touch_ (authorization) —
 and the second only holds if the client can never supply `userId` itself.
 
 ### `wordId`/`exerciseType` are derived server-side from the `Exercise` row, not sent by the client
+
 **Decision:** `recordExerciseResult`'s input is just `{ exerciseId,
 correct }`. The service looks up `Exercise` to get `wordId`/`exerciseType`,
 rather than trusting the client to also assert them.
@@ -204,6 +222,7 @@ crafted or stale input, or just a bug — which would need its own
 validation code to catch. Deriving it eliminates the whole problem class.
 
 ### No update/delete mutation exists for `ExerciseEvent`
+
 **Decision:** The append-only invariant (mirroring `crosslex:exercise_log`'s
 client-side rule from `AGENTS.md`) is enforced by simply never exposing a
 mutation capable of violating it.
@@ -212,6 +231,7 @@ the capability to break it, rather than adding logic to prevent misuse of a
 capability that didn't need to exist.
 
 ### Rejected: pruning `ExerciseEvent` to the last N rows per (user, word)
+
 **Decision:** Explicitly rejected — the table keeps full history,
 unbounded.
 **Why:** The problem it would solve (efficient "last N" retrieval) is
@@ -225,6 +245,7 @@ currently trivial to reason about specifically because nothing in it can
 ever be corrupted by a bad update/delete — because none exist.
 
 ### Deferred: dashboard rollup table / Redis cache
+
 **Decision:** Not built now. If real usage ever makes trend-style dashboard
 queries slow, the lever is a `(userId, occurredAt)` index first (cheap,
 no backfill cost — unlike the key-structure decisions above, this can
@@ -242,16 +263,18 @@ before it exists is premature.
 ## Product scope (cross-cutting)
 
 ### Online-required, offline as a later opt-in feature — not offline-first
+
 **Decision:** The backend assumes connectivity; a "keep words offline"
 feature is explicitly deferred, not designed in from day one.
 **Why:** Matches how most real products in this category actually sequence
 it (Duolingo: online-first, offline download bolted on later, not built in
 originally) — but worth remembering this doesn't by itself change where
-word *content* lives. Bundling static content into the JS build is fully
+word _content_ lives. Bundling static content into the JS build is fully
 compatible with an online-required app; those are two independent
 decisions.
 
 ### Word content stays static/bundled — full DB migration deferred
+
 **Decision:** `mock/data/` remains the source of truth for word content.
 Moving it into Postgres (with a real content-authoring/seeding story) is a
 separate, larger initiative, not something to fold into Progress module
@@ -259,10 +282,11 @@ work.
 **Why:** Nothing currently needs the API to serve word content — the
 `Word` table exists purely for referential integrity (see above). Scope
 creep risk was real: this came up while designing a schema for progress
-*tracking*, which doesn't require content modeling at all.
+_tracking_, which doesn't require content modeling at all.
 **Tracked in:** `ROADMAP.md` → Deferred.
 
 ### Frontend auth integration deferred
+
 **Decision:** No login/signup UI built yet.
 **Why:** Not required for interview-prep depth — the backend work is
 demonstrable and tested via GraphQL/supertest without a UI. Real product
@@ -271,6 +295,7 @@ optimizing for.
 **Tracked in:** `ROADMAP.md` → Deferred.
 
 ### AWS deploy (Phase 5) deferred; Phase 4/6/7 rescoped around it
+
 **Decision:** Phase 5 (VPC/RDS/RDS Proxy/Secrets Manager/Lambda) is
 explicitly out of scope for the current interview-prep timeline. Phase 6's
 cross-subdomain cookie work is rescoped to run locally via
@@ -280,7 +305,7 @@ service-split decision left as written reasoning rather than a build.
 **Why:** Phase 5 is a new vendor and a new category of problem (cloud
 infra debugging is far less predictable than application code), and
 nothing in the target interview is AWS-specific. The Secrets Manager
-*code path* was still implemented on request, ahead of when it's needed —
+_code path_ was still implemented on request, ahead of when it's needed —
 that doesn't change the scoping decision, it was just cheap to do while the
 relevant file was already open.
 **Tracked in:** `ROADMAP.md` → Deferred (AWS deploy, cross-subdomain
@@ -291,6 +316,7 @@ cookies) and → Open decisions (Content-module D2).
 ## Testing conventions
 
 ### `backend/api/crosslex` uses NestJS's own spec-naming convention, not the monorepo default
+
 **Decision:** Unit tests are colocated `*.spec.ts`; e2e tests live in
 `test/` as `*.e2e-spec.ts`. The monorepo's shared `jest.config.base.js`
 default (`*.test.ts`) is not used here.
@@ -301,6 +327,7 @@ directory (`src/` vs `test/`), not a suffix-ignore pattern, since both
 families now share the `*.spec.ts` root.
 
 ### Unit tests mock Prisma entirely; e2e tests hit a real, dedicated Postgres `test` schema
+
 **Decision:** Two separate jest projects (`unit`, `e2e`). Unit tests never
 touch a database. E2e tests run the real app against a `test` schema on
 the same local Postgres container as dev, never the dev schema itself.
@@ -310,10 +337,11 @@ real filtering. E2e tests prove the real thing works, including the parts
 a mock can't (cookie attributes, guard/JWT chain, actual FK constraints).
 
 ### E2e spec files must run serially (`--runInBand`), not in parallel workers
+
 **Decision:** `test:e2e` passes `--runInBand`. A shared `resetDatabase()`
 helper (`test/reset-database.ts`) is used by every e2e spec's `beforeEach`,
 not a per-file copy of the cleanup list.
-**Why:** Jest parallelizes different spec *files* into separate worker
+**Why:** Jest parallelizes different spec _files_ into separate worker
 processes by default. All e2e specs share one real, mutable Postgres
 schema (not one per worker) — so with more than one e2e file, one file's
 `beforeEach` can wipe rows out from under another file's in-flight test.
@@ -327,6 +355,7 @@ tables get added — the bug that caused this in the first place.
 ## Local infra
 
 ### Docker build installs the whole Yarn workspace, not just this package
+
 **Decision:** The Dockerfile's build context is `website/` (the workspace
 root), and `COPY . .` brings in every workspace's source before `yarn
 install --immutable` runs — not a pruned, package-only install.
@@ -338,6 +367,7 @@ deploy artifact, so paying the larger install/build time is an acceptable,
 explicit tradeoff — revisit if/when this becomes a real deploy image.
 
 ### node_modules is installed inside the container, never bind-mounted from the host
+
 **Decision:** No volume-mounting a host-installed `node_modules` into the
 container for a faster dev loop.
 **Why:** `argon2` is a native addon and Prisma's tooling involves
@@ -348,6 +378,7 @@ would-be convenience of bind-mounting isn't worth the silent runtime
 breakage it risks.
 
 ### JWT keys are mounted at runtime, never baked into the image
+
 **Decision:** `private.pem`/`public.pem` are excluded via `.dockerignore`
 and instead bind-mounted read-only into the running container via
 docker-compose.
@@ -357,6 +388,7 @@ habit that's easy to carry forward into a real deploy image later. Costs
 nothing to avoid from the start.
 
 ### `node:22-slim` needs an explicit OpenSSL install
+
 **Decision:** `apt-get install -y openssl` added to both Dockerfile
 stages that invoke the Prisma CLI (build's `generate`, runtime's `migrate
 deploy`).
@@ -367,6 +399,7 @@ named the fix directly; better to install it than run on a fallback guess
 that might not match the real environment.
 
 ### The container migrates then starts, in one command
+
 **Decision:** `CMD` runs `prisma migrate deploy && node dist/main.js`,
 not just the server start.
 **Why:** Keeps `docker compose up` a genuine one-command path to a
@@ -374,6 +407,7 @@ working server against a fresh Postgres volume — no separate manual
 migrate step to remember first.
 
 ### `yarn db` was repointed to `docker compose up -d postgres` explicitly
+
 **Decision:** Updated from a bare `docker compose up -d` (which starts
 every service in the file) the moment a second service (`api`) was added.
 **Why:** Adding a new service to `docker-compose.yml` silently changes
@@ -388,6 +422,7 @@ added to the compose file later.
 ## CORS (Phase 6, local-only)
 
 ### Env-driven allowlist, not a hardcoded per-`NODE_ENV` branch
+
 **Decision:** `CORS_ALLOWED_ORIGINS` (comma-separated) is read directly
 into `enableCors({ origin: [...] })` — no `if (NODE_ENV === 'production')`
 branching in source.
@@ -398,6 +433,7 @@ and redeploy instead of a config change. Same pattern already used for
 `DATABASE_URL`/`COOKIE_DOMAIN`/`JWT_KEY_SOURCE`, applied here too.
 
 ### Only a local origin is configured; stage/prod deliberately left blank
+
 **Decision:** `CORS_ALLOWED_ORIGINS=http://app.crosslex.local:5173`
 locally. No stage/prod values exist anywhere yet.
 **Why:** Real stage/prod origins depend on real deployment, which is
@@ -405,6 +441,7 @@ Phase 5 — explicitly out of scope for the current interview-prep
 timeline. Writing placeholder values now would just be guessing.
 
 ### `credentials: true` is required, not optional
+
 **Decision:** `enableCors({ origin: [...], credentials: true })`.
 **Why:** Without it, the browser won't include the httpOnly refresh
 cookie on cross-origin requests, or accept the `Set-Cookie` response at
@@ -414,6 +451,7 @@ intact) silently fails without this flag, even though everything else
 about the request would look fine.
 
 ### `getCorsOptions()` is shared by `main.ts` and every e2e spec, not duplicated
+
 **Decision:** One function in `src/cors.config.ts`, imported everywhere
 CORS needs to be configured.
 **Why:** The exact same lesson as `test/reset-database.ts`, applied
@@ -429,11 +467,12 @@ repeating the mistake a second time.
 ## Documentation
 
 ### `DECISIONS.md` lives in this package, not at the repo root
+
 **Decision:** Kept here (`backend/api/crosslex/DECISIONS.md`), not moved
 to the repo root alongside `AGENTS.md`/`ROADMAP.md`.
 **Why:** Every entry in this file is about this package specifically —
 nobody working on the frontend or any other package in this monorepo
-needs it. Repo-root `docs/` is reserved for cross-cutting *feature* docs
+needs it. Repo-root `docs/` is reserved for cross-cutting _feature_ docs
 that span multiple files (session loop, word content), a different
 category from a single package's internal architecture reasoning.
 This file is functionally an ADR (Architecture Decision Record) log — a
@@ -442,7 +481,7 @@ in-repo rather than in a wiki (Confluence, Notion) is proximity: a
 decision doc versioned next to the code it describes, reviewed through
 the same PR the code change goes through, is far less likely to silently
 go stale than one living in a separate, unreviewed tool. That argument
-applies to *engineering* decisions specifically — genuine product
+applies to _engineering_ decisions specifically — genuine product
 decisions (roadmap tradeoffs, anything a non-engineer needs to read or
 weigh in on) are a different category and belong in a tool built for
 that audience, not here.

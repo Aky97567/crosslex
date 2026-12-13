@@ -24,7 +24,8 @@ export const moeglichkeit: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Möglichkeit'?",
+          question:
+            "What is the best guess for the meaning of 'die Möglichkeit'?",
           options: [
             { text: 'a possibility, option', isCorrect: true },
             { text: 'a certainty', isCorrect: false },
@@ -82,7 +83,7 @@ export const moeglichkeit: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of weighing your options before deciding — Möglichkeit.",
+              'Think of weighing your options before deciding — Möglichkeit.',
           },
         ],
       },

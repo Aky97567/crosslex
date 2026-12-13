@@ -17,8 +17,7 @@ export const alt: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'Having lived or existed for a long time; not young or new.',
+        meaning: 'Having lived or existed for a long time; not young or new.',
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -83,8 +82,7 @@ export const alt: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Think of an 'altar' — ancient and old — 'alt' means old.",
+            content: "Think of an 'altar' — ancient and old — 'alt' means old.",
           },
         ],
       },

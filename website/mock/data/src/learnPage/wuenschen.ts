@@ -65,7 +65,7 @@ export const wuenschen: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture blowing out birthday candles while you dir etwas wünschst.",
+              'Picture blowing out birthday candles while you dir etwas wünschst.',
           },
         ],
       },

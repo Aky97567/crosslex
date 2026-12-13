@@ -56,7 +56,7 @@ export const leiten: LearnPageContent = {
             article: null,
             translation: 'to lead, guide',
             similarityScore: 4,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],

@@ -17,14 +17,14 @@ export const bewerben: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To formally apply for a job, place, or opportunity.',
+        meaning: 'To formally apply for a job, place, or opportunity.',
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'sich bewerben'?",
+          question:
+            "What is the best guess for the meaning of 'sich bewerben'?",
           options: [
             { text: 'to apply (for a job)', isCorrect: true },
             { text: 'to resign', isCorrect: false },

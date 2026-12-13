@@ -82,7 +82,7 @@ export const beliebt: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of a crowd favorite — beliebt.",
+            content: 'Think of a crowd favorite — beliebt.',
           },
         ],
       },

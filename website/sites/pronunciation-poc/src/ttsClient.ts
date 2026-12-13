@@ -5,7 +5,10 @@ let voicesPromise: Promise<Voice[]> | null = null;
 
 export class TtsError extends Error {}
 
-const readErrorMessage = async (res: Response, fallback: string): Promise<string> => {
+const readErrorMessage = async (
+  res: Response,
+  fallback: string,
+): Promise<string> => {
   try {
     const body = await res.json();
     if (typeof body?.error === 'string') return body.error;
@@ -24,7 +27,10 @@ const readErrorMessage = async (res: Response, fallback: string): Promise<string
  * for a demo — re-clicking the same word/voice combo doesn't re-spend
  * ElevenLabs quota.
  */
-export const fetchPronunciation = async (text: string, voiceId?: string): Promise<string> => {
+export const fetchPronunciation = async (
+  text: string,
+  voiceId?: string,
+): Promise<string> => {
   const cacheKey = `${voiceId ?? 'default'}::${text}`;
   const cached = audioCache.get(cacheKey);
   if (cached) return cached;
@@ -36,7 +42,9 @@ export const fetchPronunciation = async (text: string, voiceId?: string): Promis
   });
 
   if (!res.ok) {
-    throw new TtsError(await readErrorMessage(res, `Request failed (${res.status})`));
+    throw new TtsError(
+      await readErrorMessage(res, `Request failed (${res.status})`),
+    );
   }
 
   const blob = await res.blob();
@@ -55,14 +63,16 @@ export const fetchPronunciation = async (text: string, voiceId?: string): Promis
 export const fetchVoices = (): Promise<Voice[]> => {
   if (!voicesPromise) {
     voicesPromise = fetch('/api/voices')
-      .then(async (res) => {
+      .then(async res => {
         if (!res.ok) {
-          throw new TtsError(await readErrorMessage(res, `Request failed (${res.status})`));
+          throw new TtsError(
+            await readErrorMessage(res, `Request failed (${res.status})`),
+          );
         }
         const body = (await res.json()) as { voices: Voice[] };
         return body.voices;
       })
-      .catch((err) => {
+      .catch(err => {
         voicesPromise = null; // allow retry on next call
         throw err;
       });

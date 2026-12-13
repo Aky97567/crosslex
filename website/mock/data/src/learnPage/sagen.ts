@@ -17,8 +17,7 @@ export const sagen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To express something in words; to speak or state something.',
+        meaning: 'To express something in words; to speak or state something.',
       },
       {
         moduleType: 'meaningGuessQuestion',

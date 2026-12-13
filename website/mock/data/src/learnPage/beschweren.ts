@@ -23,7 +23,8 @@ export const beschweren: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'sich beschweren'?",
+          question:
+            "What is the best guess for the meaning of 'sich beschweren'?",
           options: [
             { text: 'to complain', isCorrect: true },
             { text: 'to praise', isCorrect: false },

@@ -1,11 +1,4 @@
-import {
-  describe,
-  it,
-  expect,
-  beforeEach,
-  vi,
-  type Mock,
-} from 'vitest';
+import { describe, it, expect, beforeEach, vi, type Mock } from 'vitest';
 import { ProgressResolver } from './progress.resolver';
 import { ProgressService } from './progress.service';
 import { WordProgress } from './models/word-progress.model';

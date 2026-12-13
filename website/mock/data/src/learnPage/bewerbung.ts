@@ -24,11 +24,21 @@ export const bewerbung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Bewerbung'?",
+          question:
+            "What is the best guess for the meaning of 'die Bewerbung'?",
           options: [
-            { text: 'A formal application for a job or position', isCorrect: true },
-            { text: 'A contract signed at the start of employment', isCorrect: false },
-            { text: 'An official invitation to a job interview', isCorrect: false },
+            {
+              text: 'A formal application for a job or position',
+              isCorrect: true,
+            },
+            {
+              text: 'A contract signed at the start of employment',
+              isCorrect: false,
+            },
+            {
+              text: 'An official invitation to a job interview',
+              isCorrect: false,
+            },
           ],
         },
       },

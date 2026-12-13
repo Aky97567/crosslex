@@ -24,7 +24,8 @@ export const schneiden: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'sich schneiden'?",
+          question:
+            "What is the best guess for the meaning of 'sich schneiden'?",
           options: [
             { text: 'to cut oneself', isCorrect: true },
             { text: 'to burn oneself', isCorrect: false },

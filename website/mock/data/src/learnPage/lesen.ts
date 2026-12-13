@@ -17,8 +17,7 @@ export const lesen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To look at written words and understand their meaning.',
+        meaning: 'To look at written words and understand their meaning.',
       },
       {
         moduleType: 'meaningGuessQuestion',

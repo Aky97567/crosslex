@@ -47,8 +47,10 @@ export const gueltig: LearnPageContent = {
         positivAttributiv: 'Das ist ein {{gültiges}} Argument.',
         komparativPredicativ: 'Dieses Argument ist {{gültiger}} als jenes.',
         komparativAttributiv: 'Das ist das {{gültigere}} Argument.',
-        superlativPredicativ: 'Dieses Argument erscheint mir {{am gültigsten}}.',
-        superlativAttributiv: 'Das ist das {{gültigste}} Argument in der Diskussion.',
+        superlativPredicativ:
+          'Dieses Argument erscheint mir {{am gültigsten}}.',
+        superlativAttributiv:
+          'Das ist das {{gültigste}} Argument in der Diskussion.',
       },
       {
         moduleType: 'etymology',
@@ -83,7 +85,7 @@ export const gueltig: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of an official seal of approval — gültig means officially valid.",
+              'Think of an official seal of approval — gültig means officially valid.',
           },
         ],
       },

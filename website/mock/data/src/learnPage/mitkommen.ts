@@ -18,8 +18,7 @@ export const mitkommen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To accompany someone; to go together with someone else.',
+        meaning: 'To accompany someone; to go together with someone else.',
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -68,8 +67,7 @@ export const mitkommen: LearnPageContent = {
         mnemonics: [
           {
             id: 1,
-            content:
-              "'Mit' + 'kommen' — coming (kommen) 'with' (mit) someone.",
+            content: "'Mit' + 'kommen' — coming (kommen) 'with' (mit) someone.",
           },
           {
             id: 2,

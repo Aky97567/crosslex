@@ -17,8 +17,7 @@ export const zuverlaessig: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'Consistently good in quality or performance; trustworthy.',
+        meaning: 'Consistently good in quality or performance; trustworthy.',
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -46,10 +45,12 @@ export const zuverlaessig: LearnPageContent = {
         heading: { text: 'Comparison' },
         positivPredicativ: 'Mein Kollege ist {{zuverlässig}}.',
         positivAttributiv: 'Das ist ein {{zuverlässiger}} Kollege.',
-        komparativPredicativ: 'Mein Kollege ist {{zuverlässiger}} als der andere.',
+        komparativPredicativ:
+          'Mein Kollege ist {{zuverlässiger}} als der andere.',
         komparativAttributiv: 'Das ist der {{zuverlässigere}} Kollege.',
         superlativPredicativ: 'Dieser Partner ist {{am zuverlässigsten}}.',
-        superlativAttributiv: 'Das ist der {{zuverlässigste}} Partner, den wir haben.',
+        superlativAttributiv:
+          'Das ist der {{zuverlässigste}} Partner, den wir haben.',
       },
       {
         moduleType: 'etymology',
@@ -82,7 +83,7 @@ export const zuverlaessig: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of someone you can always count on — zuverlässig.",
+            content: 'Think of someone you can always count on — zuverlässig.',
           },
         ],
       },

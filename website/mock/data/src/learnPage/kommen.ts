@@ -17,8 +17,7 @@ export const kommen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To move toward the person speaking, or to arrive at a place.',
+        meaning: 'To move toward the person speaking, or to arrive at a place.',
       },
       {
         moduleType: 'meaningGuessQuestion',

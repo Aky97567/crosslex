@@ -65,7 +65,7 @@ export const folgen: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture ducklings walking in a line behind their mother — they folgen her.",
+              'Picture ducklings walking in a line behind their mother — they folgen her.',
           },
         ],
       },

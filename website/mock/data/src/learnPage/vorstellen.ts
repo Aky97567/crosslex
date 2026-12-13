@@ -27,7 +27,7 @@ export const vorstellen: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'vorstellen'?",
           options: [
-            { text: 'to forget someone\'s name', isCorrect: false },
+            { text: "to forget someone's name", isCorrect: false },
             { text: 'to introduce (oneself)', isCorrect: true },
             { text: 'to look for a job', isCorrect: false },
           ],

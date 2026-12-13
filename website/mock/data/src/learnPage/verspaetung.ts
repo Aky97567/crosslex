@@ -24,7 +24,8 @@ export const verspaetung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Verspätung'?",
+          question:
+            "What is the best guess for the meaning of 'die Verspätung'?",
           options: [
             { text: 'a timetable change', isCorrect: false },
             { text: 'a delay or being late', isCorrect: true },

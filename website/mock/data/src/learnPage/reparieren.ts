@@ -17,8 +17,7 @@ export const reparieren: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To fix something that is broken or not working properly.',
+        meaning: 'To fix something that is broken or not working properly.',
       },
       {
         moduleType: 'meaningGuessQuestion',

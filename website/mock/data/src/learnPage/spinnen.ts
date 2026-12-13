@@ -64,8 +64,7 @@ export const spinnen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture a spider spinning its web — 'Die Spinne spinnt.'",
+            content: "Picture a spider spinning its web — 'Die Spinne spinnt.'",
           },
         ],
       },

@@ -25,11 +25,21 @@ export const urlaubsanspruch: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'der Urlaubsanspruch'?",
+          question:
+            "What is the best guess for the meaning of 'der Urlaubsanspruch'?",
           options: [
-            { text: 'The legal right to a minimum number of paid holiday days per year', isCorrect: true },
-            { text: 'A formal request to take time off work submitted to your employer', isCorrect: false },
-            { text: 'The total number of sick days permitted in a calendar year', isCorrect: false },
+            {
+              text: 'The legal right to a minimum number of paid holiday days per year',
+              isCorrect: true,
+            },
+            {
+              text: 'A formal request to take time off work submitted to your employer',
+              isCorrect: false,
+            },
+            {
+              text: 'The total number of sick days permitted in a calendar year',
+              isCorrect: false,
+            },
           ],
         },
       },

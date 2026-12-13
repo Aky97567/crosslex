@@ -58,7 +58,9 @@ describe('BadgesDrawer', () => {
     expect(container.innerHTML).toContain('translate-x-0');
     unmount();
 
-    const closed = withStorage(<BadgesDrawer isOpen={false} onClose={() => {}} />);
+    const closed = withStorage(
+      <BadgesDrawer isOpen={false} onClose={() => {}} />,
+    );
     expect(closed.container.innerHTML).toContain('translate-x-full');
   });
 
@@ -69,7 +71,9 @@ describe('BadgesDrawer', () => {
     expect(container.querySelector('.bg-dark')).toBeTruthy();
     unmount();
 
-    const closed = withStorage(<BadgesDrawer isOpen={false} onClose={() => {}} />);
+    const closed = withStorage(
+      <BadgesDrawer isOpen={false} onClose={() => {}} />,
+    );
     expect(closed.container.querySelector('.bg-dark')).toBeNull();
   });
 });

@@ -64,8 +64,7 @@ export const gewinnen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture crossing the finish line first — 'Ich gewinne!'",
+            content: "Picture crossing the finish line first — 'Ich gewinne!'",
           },
         ],
       },

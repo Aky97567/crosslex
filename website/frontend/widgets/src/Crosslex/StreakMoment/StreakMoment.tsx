@@ -11,9 +11,10 @@ const FLAME_FILES = [
   'ecde336c-1152-11ee-94f8-13b2f86f8f07.json',
 ] as const;
 
-export type FlameVariant = typeof FLAME_FILES[number];
+export type FlameVariant = (typeof FLAME_FILES)[number];
 
-const flameUrl = (file: string) => `${import.meta.env.BASE_URL}lottie/flame/${file}`;
+const flameUrl = (file: string) =>
+  `${import.meta.env.BASE_URL}lottie/flame/${file}`;
 
 const useLottieData = (file: string) => {
   const [data, setData] = useState<object | null>(null);
@@ -31,14 +32,7 @@ type FlameProps = { file: string; className?: string };
 const FlameAnimation: React.FC<FlameProps> = ({ file, className }) => {
   const data = useLottieData(file);
   if (!data) return null;
-  return (
-    <Lottie
-      animationData={data}
-      loop
-      autoplay
-      className={className}
-    />
-  );
+  return <Lottie animationData={data} loop autoplay className={className} />;
 };
 
 type Screen = 'streak' | 'badge';
@@ -50,16 +44,22 @@ type Props = {
   flameVariant?: FlameVariant;
 };
 
-const StreakMoment: React.FC<Props> = ({ streakCount, newBadge, onContinue, flameVariant }) => {
+const StreakMoment: React.FC<Props> = ({
+  streakCount,
+  newBadge,
+  onContinue,
+  flameVariant,
+}) => {
   const [screen, setScreen] = useState<Screen>('streak');
 
   const randomFile = useMemo(
-    () => flameVariant ?? FLAME_FILES[Math.floor(Math.random() * FLAME_FILES.length)],
+    () =>
+      flameVariant ??
+      FLAME_FILES[Math.floor(Math.random() * FLAME_FILES.length)],
     // intentionally empty deps — pick once on mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
-
 
   const handleContinue = () => {
     if (screen === 'streak' && newBadge) {
@@ -71,16 +71,18 @@ const StreakMoment: React.FC<Props> = ({ streakCount, newBadge, onContinue, flam
 
   if (screen === 'badge' && newBadge) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center px-40 py-60 text-center">
-        <div className="animate-badge-reveal mb-30">
+      <div className="flex min-h-screen flex-col items-center justify-center px-40 py-60 text-center">
+        <div className="mb-30 animate-badge-reveal">
           <BadgeIcon earned days={newBadge.days} name={newBadge.name} />
         </div>
-        <p className="text-text opacity-60 text-sm mb-10">Badge unlocked</p>
-        <p className="text-text font-bold text-md mb-15">{newBadge.name}</p>
-        <p className="text-text opacity-70 text-sm mb-50 max-w-[280px]">{newBadge.flavourText}</p>
+        <p className="mb-10 text-sm text-text opacity-60">Badge unlocked</p>
+        <p className="mb-15 text-md font-bold text-text">{newBadge.name}</p>
+        <p className="mb-50 max-w-[280px] text-sm text-text opacity-70">
+          {newBadge.flavourText}
+        </p>
         <button
           onClick={onContinue}
-          className="border-2 border-brand rounded-md text-text px-40 py-10 text-sm hover:bg-brand-2 transition-colors duration-300"
+          className="rounded-md border-2 border-brand px-40 py-10 text-sm text-text transition-colors duration-300 hover:bg-brand-2"
         >
           Continue →
         </button>
@@ -89,16 +91,20 @@ const StreakMoment: React.FC<Props> = ({ streakCount, newBadge, onContinue, flam
   }
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center px-40 py-60 text-center">
-      <FlameAnimation file={randomFile} className="w-[160px] h-[160px] mb-10" />
-      <p className="animate-count-in text-text font-bold text-lg mb-10">{streakCount}</p>
-      <p className="text-text text-md mb-10">day streak</p>
-      <p className="text-text opacity-60 text-sm mb-50">
-        {streakCount === 1 ? 'You started a streak.' : 'Keep showing up tomorrow.'}
+    <div className="flex min-h-screen flex-col items-center justify-center px-40 py-60 text-center">
+      <FlameAnimation file={randomFile} className="mb-10 h-[160px] w-[160px]" />
+      <p className="mb-10 animate-count-in text-lg font-bold text-text">
+        {streakCount}
+      </p>
+      <p className="mb-10 text-md text-text">day streak</p>
+      <p className="mb-50 text-sm text-text opacity-60">
+        {streakCount === 1
+          ? 'You started a streak.'
+          : 'Keep showing up tomorrow.'}
       </p>
       <button
         onClick={handleContinue}
-        className="border-2 border-brand rounded-md text-text px-40 py-10 text-sm hover:bg-brand-2 transition-colors duration-300"
+        className="rounded-md border-2 border-brand px-40 py-10 text-sm text-text transition-colors duration-300 hover:bg-brand-2"
       >
         {newBadge ? 'Next →' : 'Continue →'}
       </button>

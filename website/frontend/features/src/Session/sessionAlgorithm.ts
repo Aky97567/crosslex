@@ -4,10 +4,24 @@ import {
   MeaningGuessQuestionModule,
   parseAnnotatedParagraph,
 } from '@whitelotus/common-crosslex-view';
-import { ContextBlankQuestionData, WordDefinitionQuestionData, TypeTheWordQuestionData } from '@whitelotus/front-entities';
-import { LearningRate, RATE_CONFIG, WordsSeenStore, WordStats } from './sessionStorage';
+import {
+  ContextBlankQuestionData,
+  WordDefinitionQuestionData,
+  TypeTheWordQuestionData,
+} from '@whitelotus/front-entities';
+import {
+  LearningRate,
+  RATE_CONFIG,
+  WordsSeenStore,
+  WordStats,
+} from './sessionStorage';
 
-export type CardType = 'wordIntro' | 'meaningGuess' | 'contextBlank' | 'wordDefinition' | 'typeTheWord';
+export type CardType =
+  | 'wordIntro'
+  | 'meaningGuess'
+  | 'contextBlank'
+  | 'wordDefinition'
+  | 'typeTheWord';
 
 export type SessionSnapshot = {
   lastIntroducedWordKey: string | null;
@@ -39,7 +53,8 @@ const pickWeightedRandom = (keys: string[], weights: number[]): string => {
   return keys[keys.length - 1];
 };
 
-const pickRandom = <T>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
+const pickRandom = <T>(arr: T[]): T =>
+  arr[Math.floor(Math.random() * arr.length)];
 
 const shuffle = <T>(arr: T[]): T[] => {
   const out = [...arr];
@@ -51,17 +66,25 @@ const shuffle = <T>(arr: T[]): T[] => {
 };
 
 const getWordIntroModule = (wordData: WordData): WordIntroModule | null => {
-  const m = wordData.content.modules.find((mod) => mod.moduleType === 'wordIntro');
+  const m = wordData.content.modules.find(
+    mod => mod.moduleType === 'wordIntro',
+  );
   return m ? (m as WordIntroModule) : null;
 };
 
 const getWordContextModule = (wordData: WordData): WordContextModule | null => {
-  const m = wordData.content.modules.find((mod) => mod.moduleType === 'wordContext');
+  const m = wordData.content.modules.find(
+    mod => mod.moduleType === 'wordContext',
+  );
   return m ? (m as WordContextModule) : null;
 };
 
-const getMeaningGuessModule = (wordData: WordData): MeaningGuessQuestionModule | null => {
-  const m = wordData.content.modules.find((mod) => mod.moduleType === 'meaningGuessQuestion');
+const getMeaningGuessModule = (
+  wordData: WordData,
+): MeaningGuessQuestionModule | null => {
+  const m = wordData.content.modules.find(
+    mod => mod.moduleType === 'meaningGuessQuestion',
+  );
   return m ? (m as MeaningGuessQuestionModule) : null;
 };
 
@@ -97,44 +120,62 @@ export const pickNextCard = (
   wordData: WordDataMap,
 ): { wordKey: string; cardType: CardType } => {
   const { newWordProbability } = RATE_CONFIG[learningRate];
-  const unseenKeys = allWordKeys.filter((k) => !wordStats[k]);
-  const seenKeys = allWordKeys.filter((k) => !!wordStats[k]);
+  const unseenKeys = allWordKeys.filter(k => !wordStats[k]);
+  const seenKeys = allWordKeys.filter(k => !!wordStats[k]);
 
   // Cold start — pool is empty
   if (seenKeys.length === 0) {
-    const key = unseenKeys.length > 0 ? pickRandom(unseenKeys) : pickRandom(allWordKeys);
+    const key =
+      unseenKeys.length > 0 ? pickRandom(unseenKeys) : pickRandom(allWordKeys);
     return { wordKey: key, cardType: 'wordIntro' };
   }
 
   // Guarantee the [intro → quiz] unit
-  if (session.exercisesSinceLastIntro === 0 && session.lastIntroducedWordKey !== null) {
-    const types = availableExerciseTypes(session.lastIntroducedWordKey, wordData, wordStats);
-    return { wordKey: session.lastIntroducedWordKey, cardType: pickRandom(types) };
+  if (
+    session.exercisesSinceLastIntro === 0 &&
+    session.lastIntroducedWordKey !== null
+  ) {
+    const types = availableExerciseTypes(
+      session.lastIntroducedWordKey,
+      wordData,
+      wordStats,
+    );
+    return {
+      wordKey: session.lastIntroducedWordKey,
+      cardType: pickRandom(types),
+    };
   }
 
   // Dynamic coin flip: probability scales up when pool is small so early sessions
   // don't hammer the same word repeatedly.
   // P = baseP + (1 - baseP) / poolSize  →  converges to baseP as pool grows
-  const dynamicP = newWordProbability + (1 - newWordProbability) / seenKeys.length;
+  const dynamicP =
+    newWordProbability + (1 - newWordProbability) / seenKeys.length;
   if (unseenKeys.length > 0 && Math.random() < dynamicP) {
     return { wordKey: pickRandom(unseenKeys), cardType: 'wordIntro' };
   }
 
   // Weighted random exercise from pool
   const now = Date.now();
-  const weights = seenKeys.map((k) => {
+  const weights = seenKeys.map(k => {
     const stats = wordStats[k];
-    const recency = (now - stats.lastSeen) / Math.max(session.sessionDurationMs, 1);
-    return Math.max(0.01, (1 - stats.accuracy) + recency);
+    const recency =
+      (now - stats.lastSeen) / Math.max(session.sessionDurationMs, 1);
+    return Math.max(0.01, 1 - stats.accuracy + recency);
   });
 
   const wordKey = pickWeightedRandom(seenKeys, weights);
-  const cardType = pickRandom(availableExerciseTypes(wordKey, wordData, wordStats));
+  const cardType = pickRandom(
+    availableExerciseTypes(wordKey, wordData, wordStats),
+  );
   return { wordKey, cardType };
 };
 
 export type ExerciseData =
-  | { cardType: 'meaningGuess'; data: MeaningGuessQuestionModule['meaningBestGuessQuestion'] }
+  | {
+      cardType: 'meaningGuess';
+      data: MeaningGuessQuestionModule['meaningBestGuessQuestion'];
+    }
   | { cardType: 'contextBlank'; data: ContextBlankQuestionData }
   | { cardType: 'wordDefinition'; data: WordDefinitionQuestionData }
   | { cardType: 'typeTheWord'; data: TypeTheWordQuestionData };
@@ -176,11 +217,13 @@ export const generateExerciseData = (
     const isTier1Unlocked = isReflexiveTarget && isMastered(wordStats[wordKey]);
 
     const fills: string[] = [];
-    const sentences = mod.paragraphWithUsage.map((rawSentence) =>
+    const sentences = mod.paragraphWithUsage.map(rawSentence =>
       parseAnnotatedParagraph(rawSentence)
-        .map((seg) => {
+        .map(seg => {
           if (!seg.marked) return seg.text;
-          const isReflexivePronoun = REFLEXIVE_PRONOUNS.has(seg.text.trim().toLowerCase());
+          const isReflexivePronoun = REFLEXIVE_PRONOUNS.has(
+            seg.text.trim().toLowerCase(),
+          );
           if (isReflexivePronoun && !isTier1Unlocked) return seg.text;
           fills.push(seg.text);
           return '___';
@@ -190,7 +233,9 @@ export const generateExerciseData = (
     if (fills.length === 0) return null;
 
     const rawDisplayText = intro.displayName ?? intro.word;
-    const displayText = isTier1Unlocked ? stripReflexivePronounPrefix(rawDisplayText) : rawDisplayText;
+    const displayText = isTier1Unlocked
+      ? stripReflexivePronounPrefix(rawDisplayText)
+      : rawDisplayText;
 
     // Some grammatical properties of a word leak through the context
     // sentence itself, before the learner even looks at the options:
@@ -209,32 +254,45 @@ export const generateExerciseData = (
     // word is tagged both (only 'sich ausruhen' today): it's the stronger
     // leak — "sich" is a universal, zero-knowledge marker, whereas spotting
     // a trennbar split still requires already knowing which verbs separate.
-    const otherKeys = allWordKeys.filter((k) => k !== wordKey);
+    const otherKeys = allWordKeys.filter(k => k !== wordKey);
     const reflexiveKeys = isReflexiveTarget
-      ? otherKeys.filter((k) => getWordIntroModule(wordData[k])?.themes?.includes('reflexiv'))
+      ? otherKeys.filter(k =>
+          getWordIntroModule(wordData[k])?.themes?.includes('reflexiv'),
+        )
       : [];
     const isTrennbarTarget = intro.trennbar ?? false;
     const trennbarKeys = isTrennbarTarget
-      ? otherKeys.filter((k) => getWordIntroModule(wordData[k])?.trennbar)
+      ? otherKeys.filter(k => getWordIntroModule(wordData[k])?.trennbar)
       : [];
     const distractorPool =
-      reflexiveKeys.length >= 3 ? reflexiveKeys
-      : trennbarKeys.length >= 3 ? trennbarKeys
-      : otherKeys;
+      reflexiveKeys.length >= 3
+        ? reflexiveKeys
+        : trennbarKeys.length >= 3
+          ? trennbarKeys
+          : otherKeys;
 
     const distractors = distractorPool
       .sort(() => Math.random() - 0.5)
       .slice(0, 3)
-      .map((k) => { const m = getWordIntroModule(wordData[k]); return m ? (m.displayName ?? m.word) : null; })
+      .map(k => {
+        const m = getWordIntroModule(wordData[k]);
+        return m ? (m.displayName ?? m.word) : null;
+      })
       .filter((w): w is string => !!w)
-      .map((text) => ({ text: isTier1Unlocked ? stripReflexivePronounPrefix(text) : text, isCorrect: false }));
+      .map(text => ({
+        text: isTier1Unlocked ? stripReflexivePronounPrefix(text) : text,
+        isCorrect: false,
+      }));
 
     return {
       cardType: 'contextBlank',
       data: {
         sentences,
         fills,
-        options: shuffle([{ text: displayText, isCorrect: true }, ...distractors]),
+        options: shuffle([
+          { text: displayText, isCorrect: true },
+          ...distractors,
+        ]),
         contextSentenceIndices: intro.trennbar ? [1] : undefined,
       },
     };
@@ -245,19 +303,22 @@ export const generateExerciseData = (
     if (!intro) return null;
 
     const distractors = allWordKeys
-      .filter((k) => k !== wordKey)
+      .filter(k => k !== wordKey)
       .sort(() => Math.random() - 0.5)
       .slice(0, 3)
-      .map((k) => getWordIntroModule(wordData[k])?.translation)
+      .map(k => getWordIntroModule(wordData[k])?.translation)
       .filter((t): t is string => !!t)
-      .map((text) => ({ text, isCorrect: false }));
+      .map(text => ({ text, isCorrect: false }));
 
     return {
       cardType: 'wordDefinition',
       data: {
         word: intro.displayName ?? intro.word,
         article: intro.article ?? undefined,
-        options: shuffle([{ text: intro.translation, isCorrect: true }, ...distractors]),
+        options: shuffle([
+          { text: intro.translation, isCorrect: true },
+          ...distractors,
+        ]),
       },
     };
   }
@@ -267,7 +328,11 @@ export const generateExerciseData = (
     if (!intro) return null;
     return {
       cardType: 'typeTheWord',
-      data: { word: intro.word, article: intro.article ?? undefined, translation: intro.translation },
+      data: {
+        word: intro.word,
+        article: intro.article ?? undefined,
+        translation: intro.translation,
+      },
     };
   }
 
@@ -282,8 +347,20 @@ export const generateExerciseDataSafe = (
   wordData: WordDataMap,
   wordStats: WordsSeenStore = {},
 ): ExerciseData | null => {
-  const result = generateExerciseData(wordKey, cardType, allWordKeys, wordData, wordStats);
+  const result = generateExerciseData(
+    wordKey,
+    cardType,
+    allWordKeys,
+    wordData,
+    wordStats,
+  );
   if (result !== null) return result;
   if (cardType === 'wordDefinition') return null;
-  return generateExerciseData(wordKey, 'wordDefinition', allWordKeys, wordData, wordStats);
+  return generateExerciseData(
+    wordKey,
+    'wordDefinition',
+    allWordKeys,
+    wordData,
+    wordStats,
+  );
 };

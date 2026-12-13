@@ -25,9 +25,10 @@ export const krankenhaus: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'das Krankenhaus'?",
+          question:
+            "What is the best guess for the meaning of 'das Krankenhaus'?",
           options: [
-            { text: 'a doctor\'s surgery', isCorrect: false },
+            { text: "a doctor's surgery", isCorrect: false },
             { text: 'a hospital', isCorrect: true },
             { text: 'a pharmacy', isCorrect: false },
           ],
@@ -77,7 +78,7 @@ export const krankenhaus: LearnPageContent = {
           {
             id: 1,
             content:
-              "Break it down: Kranken (sick people) + Haus (house) = the house for sick people. Transparent compound!",
+              'Break it down: Kranken (sick people) + Haus (house) = the house for sick people. Transparent compound!',
           },
           {
             id: 2,

@@ -53,13 +53,17 @@ const SteppedSlider = <T extends string | number>({
   const edgeInsetPercent = 50 / options.length;
 
   return (
-    <div className={`relative ${className}`} role="group" aria-label={ariaLabel}>
+    <div
+      className={`relative ${className}`}
+      role="group"
+      aria-label={ariaLabel}
+    >
       <div
-        className="absolute top-30 -translate-y-1/2 h-5 rounded-lg bg-brand-2"
+        className="absolute top-30 h-5 -translate-y-1/2 rounded-lg bg-brand-2"
         style={{ left: `${edgeInsetPercent}%`, right: `${edgeInsetPercent}%` }}
       />
       <div className="relative flex">
-        {options.map((opt) => {
+        {options.map(opt => {
           const active = opt.value === value;
           return (
             <button
@@ -68,25 +72,29 @@ const SteppedSlider = <T extends string | number>({
               onClick={() => onChange(opt.value)}
               aria-pressed={active}
               aria-label={opt.label}
-              className="group flex-1 flex flex-col items-center gap-10 cursor-pointer"
+              className="group flex flex-1 cursor-pointer flex-col items-center gap-10"
             >
               {/* Fixed w-50/h-50 regardless of active state — the dot/ring
                   rendered inside never changes this wrapper's own size, so
                   toggling selection can't shift any button's width. */}
-              <span className="w-50 h-50 flex items-center justify-center">
+              <span className="flex h-50 w-50 items-center justify-center">
                 {active ? (
-                  <span className="w-50 h-50 rounded-lg border-2 border-brand bg-bg-l1 flex items-center justify-center">
-                    <span className="w-30 h-30 rounded-lg bg-brand" />
+                  <span className="flex h-50 w-50 items-center justify-center rounded-lg border-2 border-brand bg-bg-l1">
+                    <span className="h-30 w-30 rounded-lg bg-brand" />
                   </span>
                 ) : (
-                  <span className="block w-20 h-20 rounded-lg bg-brand-2 transition-colors duration-200 group-hover:bg-brand" />
+                  <span className="block h-20 w-20 rounded-lg bg-brand-2 transition-colors duration-200 group-hover:bg-brand" />
                 )}
               </span>
               {/* Opacity only, never font-weight — a weight change alters
                   the label's own text width (bold is wider), which would
                   reintroduce the per-button width shift the fixed-size dot
                   wrapper above was added to eliminate. */}
-              <span className={`text-sm text-text ${active ? '' : 'opacity-70'}`}>{opt.label}</span>
+              <span
+                className={`text-sm text-text ${active ? '' : 'opacity-70'}`}
+              >
+                {opt.label}
+              </span>
             </button>
           );
         })}

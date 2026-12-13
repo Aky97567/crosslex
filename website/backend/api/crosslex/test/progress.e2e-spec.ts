@@ -1,11 +1,4 @@
-import {
-  describe,
-  it,
-  expect,
-  beforeAll,
-  beforeEach,
-  afterAll,
-} from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import cookieParser from 'cookie-parser';
@@ -146,7 +139,10 @@ describe('Progress (e2e)', () => {
       const accessToken = await signupAndGetAccessToken('unknown@user.com');
 
       const res = await gqlWithAuth(RECORD_EXERCISE_RESULT, accessToken, {
-        input: { exerciseId: '00000000-0000-0000-0000-000000000000', correct: true },
+        input: {
+          exerciseId: '00000000-0000-0000-0000-000000000000',
+          correct: true,
+        },
       });
 
       expect(res.body.data?.recordExerciseResult ?? null).toBeNull();
@@ -230,10 +226,18 @@ describe('Progress (e2e)', () => {
       const bProgress = await gqlWithAuth(MY_PROGRESS, tokenB);
 
       expect(aProgress.body.data.myProgress).toEqual([
-        expect.objectContaining({ wordKey: 'katze', seenCount: 1, correctCount: 1 }),
+        expect.objectContaining({
+          wordKey: 'katze',
+          seenCount: 1,
+          correctCount: 1,
+        }),
       ]);
       expect(bProgress.body.data.myProgress).toEqual([
-        expect.objectContaining({ wordKey: 'katze', seenCount: 2, correctCount: 0 }),
+        expect.objectContaining({
+          wordKey: 'katze',
+          seenCount: 2,
+          correctCount: 0,
+        }),
       ]);
     });
   });

@@ -17,8 +17,7 @@ export const bekommen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To receive something that is given, sent, or offered to you.',
+        meaning: 'To receive something that is given, sent, or offered to you.',
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -56,7 +55,7 @@ export const bekommen: LearnPageContent = {
             article: null,
             translation: 'to receive (formal)',
             similarityScore: 3,
-            level: ["A2"],
+            level: ['A2'],
             cefrRelevant: true,
           },
         ],

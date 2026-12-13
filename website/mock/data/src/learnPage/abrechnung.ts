@@ -24,11 +24,21 @@ export const abrechnung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Abrechnung'?",
+          question:
+            "What is the best guess for the meaning of 'die Abrechnung'?",
           options: [
-            { text: 'A detailed billing statement showing costs and balances owed', isCorrect: true },
-            { text: 'An agreement to pay costs in monthly instalments', isCorrect: false },
-            { text: 'A request to extend a payment deadline', isCorrect: false },
+            {
+              text: 'A detailed billing statement showing costs and balances owed',
+              isCorrect: true,
+            },
+            {
+              text: 'An agreement to pay costs in monthly instalments',
+              isCorrect: false,
+            },
+            {
+              text: 'A request to extend a payment deadline',
+              isCorrect: false,
+            },
           ],
         },
       },

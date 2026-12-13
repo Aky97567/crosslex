@@ -26,9 +26,11 @@ const WordDetail: React.FC<WordDetailProps> = ({
   );
 
   return (
-    <div className="bg-bg-l1 p-20 max-w-4xl mx-auto">
+    <div className="mx-auto max-w-4xl bg-bg-l1 p-20">
       {/* Mobile/tablet: word intro + flip card grid — hidden when mobileFullView is on */}
-      <div className={`${mobileFullView ? 'hidden' : 'md:hidden'} flex flex-col gap-20`}>
+      <div
+        className={`${mobileFullView ? 'hidden' : 'md:hidden'} flex flex-col gap-20`}
+      >
         {introModule && renderContentModule({ module: introModule })}
         <ExpandableSectionCard
           content={content}
@@ -39,7 +41,9 @@ const WordDetail: React.FC<WordDetailProps> = ({
       </div>
 
       {/* Full module list — always shown on desktop; also shown on mobile when mobileFullView is on */}
-      <div className={`${mobileFullView ? 'flex' : 'hidden md:flex'} flex-col gap-20`}>
+      <div
+        className={`${mobileFullView ? 'flex' : 'hidden md:flex'} flex-col gap-20`}
+      >
         {sortModulesByDisplayOrder(content.modules).map((module, index) => (
           <React.Fragment key={index}>
             {renderContentModule({ module })}

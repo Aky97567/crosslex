@@ -5,7 +5,7 @@ import { WordShowcase } from './WordShowcase';
 
 const getShowcase = (key: keyof typeof sampleLearnPageContentList) =>
   sampleLearnPageContentList[key].content.modules.find(
-    (m) => m.moduleType === 'wordShowcase',
+    m => m.moduleType === 'wordShowcase',
   ) as WordShowcaseModule;
 
 export default {

@@ -6,7 +6,7 @@ import { Mnemonics } from './Mnemonics';
 const getMnemonics = (key: keyof typeof sampleLearnPageContentList) =>
   (
     sampleLearnPageContentList[key].content.modules.find(
-      (m) => m.moduleType === 'mnemonics',
+      m => m.moduleType === 'mnemonics',
     ) as MnemonicsModule
   ).mnemonics;
 

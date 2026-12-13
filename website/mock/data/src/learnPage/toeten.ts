@@ -56,7 +56,7 @@ export const toeten: LearnPageContent = {
             article: null,
             translation: 'to kill (colloquial)',
             similarityScore: 4,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],
@@ -73,7 +73,7 @@ export const toeten: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture a skull-and-crossbones warning sign — a grim reminder of töten.",
+              'Picture a skull-and-crossbones warning sign — a grim reminder of töten.',
           },
         ],
       },

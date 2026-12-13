@@ -44,7 +44,7 @@ function makeProvider(): SecretOrKeyProvider {
 function invoke(
   provider: SecretOrKeyProvider,
 ): Promise<{ err: Error | null; key?: string }> {
-  return new Promise((resolve) => {
+  return new Promise(resolve => {
     provider({}, 'raw.jwt.token', (err, key) => resolve({ err, key }));
   });
 }
@@ -89,7 +89,7 @@ describe('secretOrKeyProvider', () => {
     // Secrets Manager call.
     let release: (key: string) => void = () => {};
     getJwtPublicKey.mockReturnValue(
-      new Promise<string>((resolve) => {
+      new Promise<string>(resolve => {
         release = resolve;
       }),
     );

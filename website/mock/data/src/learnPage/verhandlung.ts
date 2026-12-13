@@ -23,7 +23,8 @@ export const verhandlung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Verhandlung'?",
+          question:
+            "What is the best guess for the meaning of 'die Verhandlung'?",
           options: [
             { text: 'negotiation', isCorrect: true },
             { text: 'a celebration', isCorrect: false },
@@ -72,7 +73,7 @@ export const verhandlung: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of two sides trading offers back and forth — Verhandlung.",
+              'Think of two sides trading offers back and forth — Verhandlung.',
           },
         ],
       },

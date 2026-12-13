@@ -26,9 +26,15 @@ export const baeckerei: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'die Bäckerei'?",
           options: [
-            { text: 'a bakery where bread and rolls are sold', isCorrect: true },
+            {
+              text: 'a bakery where bread and rolls are sold',
+              isCorrect: true,
+            },
             { text: 'a supermarket with a food counter', isCorrect: false },
-            { text: 'a café where you can sit and drink coffee', isCorrect: false },
+            {
+              text: 'a café where you can sit and drink coffee',
+              isCorrect: false,
+            },
           ],
         },
       },

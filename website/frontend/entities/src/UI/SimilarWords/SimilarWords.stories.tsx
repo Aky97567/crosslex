@@ -6,7 +6,7 @@ import { SimilarWords } from './SimilarWords';
 const getSimilarWords = (key: keyof typeof sampleLearnPageContentList) =>
   (
     sampleLearnPageContentList[key].content.modules.find(
-      (m) => m.moduleType === 'similarWords',
+      m => m.moduleType === 'similarWords',
     ) as SimilarWordsModule
   ).similarWords;
 

@@ -24,7 +24,8 @@ export const auswirkung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Auswirkung'?",
+          question:
+            "What is the best guess for the meaning of 'die Auswirkung'?",
           options: [
             { text: 'an effect, impact', isCorrect: true },
             { text: 'a cause', isCorrect: false },
@@ -73,7 +74,7 @@ export const auswirkung: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of ripples spreading out from a single action — Auswirkung.",
+              'Think of ripples spreading out from a single action — Auswirkung.',
           },
         ],
       },

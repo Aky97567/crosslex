@@ -17,14 +17,14 @@ export const schminken: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          "To apply makeup to one's face.",
+        meaning: "To apply makeup to one's face.",
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'sich schminken'?",
+          question:
+            "What is the best guess for the meaning of 'sich schminken'?",
           options: [
             { text: 'to put on makeup', isCorrect: true },
             { text: "to brush one's hair", isCorrect: false },
@@ -65,7 +65,7 @@ export const schminken: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture a mirror, brushes, and lipstick — the tools of schminken.",
+              'Picture a mirror, brushes, and lipstick — the tools of schminken.',
           },
         ],
       },

@@ -65,7 +65,7 @@ export const trennen: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture drawing a line between two things to trennen them.",
+              'Picture drawing a line between two things to trennen them.',
           },
         ],
       },

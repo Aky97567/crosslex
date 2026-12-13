@@ -24,11 +24,21 @@ export const probezeit: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Probezeit'?",
+          question:
+            "What is the best guess for the meaning of 'die Probezeit'?",
           options: [
-            { text: 'A probationary or trial period at the start of a job', isCorrect: true },
-            { text: 'A period of unpaid leave for personal reasons', isCorrect: false },
-            { text: 'The notice period required before leaving a job', isCorrect: false },
+            {
+              text: 'A probationary or trial period at the start of a job',
+              isCorrect: true,
+            },
+            {
+              text: 'A period of unpaid leave for personal reasons',
+              isCorrect: false,
+            },
+            {
+              text: 'The notice period required before leaving a job',
+              isCorrect: false,
+            },
           ],
         },
       },

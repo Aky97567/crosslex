@@ -47,7 +47,8 @@ export const bekannt: LearnPageContent = {
         positivAttributiv: 'Das ist ein {{bekannter}} Sänger.',
         komparativPredicativ: 'Dieser Sänger ist {{bekannter}} als jener.',
         komparativAttributiv: 'Das ist der {{bekanntere}} Sänger.',
-        superlativPredicativ: 'Dieser Sänger ist in Deutschland {{am bekanntesten}}.',
+        superlativPredicativ:
+          'Dieser Sänger ist in Deutschland {{am bekanntesten}}.',
         superlativAttributiv: 'Das ist der {{bekannteste}} Sänger des Landes.',
       },
       {
@@ -81,7 +82,8 @@ export const bekannt: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of a familiar face — jemand, den man kennt — bekannt.",
+            content:
+              'Think of a familiar face — jemand, den man kennt — bekannt.',
           },
         ],
       },

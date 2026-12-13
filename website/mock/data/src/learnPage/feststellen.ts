@@ -74,8 +74,7 @@ export const feststellen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Think of pinning down the facts 'firmly' — feststellen.",
+            content: "Think of pinning down the facts 'firmly' — feststellen.",
           },
         ],
       },

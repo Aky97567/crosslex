@@ -23,7 +23,8 @@ export const ablehnung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Ablehnung'?",
+          question:
+            "What is the best guess for the meaning of 'die Ablehnung'?",
           options: [
             { text: 'rejection, refusal', isCorrect: true },
             { text: 'approval', isCorrect: false },
@@ -71,7 +72,7 @@ export const ablehnung: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of physically leaning back and away — Ablehnung.",
+            content: 'Think of physically leaning back and away — Ablehnung.',
           },
         ],
       },

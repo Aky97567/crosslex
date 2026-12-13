@@ -17,14 +17,14 @@ export const fotografieren: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To take a picture of someone or something using a camera.',
+        meaning: 'To take a picture of someone or something using a camera.',
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'fotografieren'?",
+          question:
+            "What is the best guess for the meaning of 'fotografieren'?",
           options: [
             { text: 'to photograph', isCorrect: true },
             { text: 'to draw a picture', isCorrect: false },
@@ -56,7 +56,7 @@ export const fotografieren: LearnPageContent = {
             article: null,
             translation: 'to snap a photo (colloquial)',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             register: 'colloquial',
             cefrRelevant: true,
           },

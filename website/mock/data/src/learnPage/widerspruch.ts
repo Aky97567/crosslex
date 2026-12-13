@@ -24,11 +24,18 @@ export const widerspruch: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'der Widerspruch'?",
+          question:
+            "What is the best guess for the meaning of 'der Widerspruch'?",
           options: [
             { text: 'A formal objection or legal appeal', isCorrect: true },
-            { text: 'A written agreement between two parties', isCorrect: false },
-            { text: 'A type of official identification document', isCorrect: false },
+            {
+              text: 'A written agreement between two parties',
+              isCorrect: false,
+            },
+            {
+              text: 'A type of official identification document',
+              isCorrect: false,
+            },
           ],
         },
       },

@@ -76,7 +76,8 @@ export const kalt: LearnPageContent = {
         mnemonics: [
           {
             id: 1,
-            content: "'Kalt' sounds close to 'cold' — same root, different vowel.",
+            content:
+              "'Kalt' sounds close to 'cold' — same root, different vowel.",
           },
           {
             id: 2,

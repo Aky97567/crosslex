@@ -23,21 +23,36 @@ const SessionComplete: React.FC<Props> = ({
   onDone,
 }) => {
   const { refresh } = useCrosslexStorage();
-  useEffect(() => { refresh(); }, []);
+  useEffect(() => {
+    refresh();
+  }, []);
 
   const accuracy =
     cardsDone > 0 ? Math.round((correctCount / cardsDone) * 100) : 0;
 
   return (
-    <div className="max-w-4xl mx-auto px-20 py-40">
+    <div className="mx-auto max-w-4xl px-20 py-40">
       <Card heading={{ level: 'h1', text: 'Session complete' }}>
-        <div className="flex flex-col gap-10 text-text mb-20">
-          <p>New words introduced: <span className="font-bold">{wordsNew}</span></p>
-          <p>Words reviewed: <span className="font-bold">{wordsReviewed}</span></p>
-          <p>Cards completed: <span className="font-bold">{cardsDone}</span></p>
-          <p>Accuracy: <span className="font-bold">{accuracy}%</span></p>
+        <div className="mb-20 flex flex-col gap-10 text-text">
+          <p>
+            New words introduced: <span className="font-bold">{wordsNew}</span>
+          </p>
+          <p>
+            Words reviewed: <span className="font-bold">{wordsReviewed}</span>
+          </p>
+          <p>
+            Cards completed: <span className="font-bold">{cardsDone}</span>
+          </p>
+          <p>
+            Accuracy: <span className="font-bold">{accuracy}%</span>
+          </p>
           {streakCount && streakCount > 0 && (
-            <p>Streak: <span className="font-bold">{streakCount} {streakCount === 1 ? 'day' : 'days'}</span></p>
+            <p>
+              Streak:{' '}
+              <span className="font-bold">
+                {streakCount} {streakCount === 1 ? 'day' : 'days'}
+              </span>
+            </p>
           )}
         </div>
         <div className="flex justify-center">

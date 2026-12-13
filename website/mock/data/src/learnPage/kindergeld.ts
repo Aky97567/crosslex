@@ -25,10 +25,17 @@ export const kindergeld: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'das Kindergeld'?",
+          question:
+            "What is the best guess for the meaning of 'das Kindergeld'?",
           options: [
-            { text: 'Money paid by the state to parents for each child', isCorrect: true },
-            { text: 'A savings account opened in a child\'s name', isCorrect: false },
+            {
+              text: 'Money paid by the state to parents for each child',
+              isCorrect: true,
+            },
+            {
+              text: "A savings account opened in a child's name",
+              isCorrect: false,
+            },
             { text: 'A tax deduction for school expenses', isCorrect: false },
           ],
         },
@@ -90,7 +97,7 @@ export const kindergeld: LearnPageContent = {
           {
             id: 2,
             content:
-              "The pattern repeats in German welfare: Elterngeld (parent money), Wohngeld (housing money), Kindergeld (child money). Learn one, guess the others.",
+              'The pattern repeats in German welfare: Elterngeld (parent money), Wohngeld (housing money), Kindergeld (child money). Learn one, guess the others.',
           },
         ],
       },

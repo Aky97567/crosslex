@@ -26,9 +26,18 @@ export const mahnung: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'die Mahnung'?",
           options: [
-            { text: 'A formal reminder demanding payment of an overdue amount', isCorrect: true },
-            { text: 'A written confirmation that a payment has been received', isCorrect: false },
-            { text: 'A notice informing you that a contract has been renewed', isCorrect: false },
+            {
+              text: 'A formal reminder demanding payment of an overdue amount',
+              isCorrect: true,
+            },
+            {
+              text: 'A written confirmation that a payment has been received',
+              isCorrect: false,
+            },
+            {
+              text: 'A notice informing you that a contract has been renewed',
+              isCorrect: false,
+            },
           ],
         },
       },

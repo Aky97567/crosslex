@@ -8,7 +8,7 @@ export const SVG_FLAME_FILES = [
   'ecde336c-1152-11ee-94f8-13b2f86f8f07',
 ] as const;
 
-export type SvgFlameVariant = typeof SVG_FLAME_FILES[number];
+export type SvgFlameVariant = (typeof SVG_FLAME_FILES)[number];
 
 type Props = {
   file: SvgFlameVariant;
@@ -16,11 +16,7 @@ type Props = {
 };
 
 const FlameAnimationSvg: React.FC<Props> = ({ file, className }) => (
-  <img
-    src={`/lottie/flame/${file}.svg`}
-    className={className}
-    alt=""
-  />
+  <img src={`/lottie/flame/${file}.svg`} className={className} alt="" />
 );
 
 export { FlameAnimationSvg };

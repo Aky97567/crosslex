@@ -17,8 +17,7 @@ export const bringen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To carry or take something or someone to a place or person.',
+        meaning: 'To carry or take something or someone to a place or person.',
       },
       {
         moduleType: 'meaningGuessQuestion',

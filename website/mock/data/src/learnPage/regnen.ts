@@ -64,8 +64,7 @@ export const regnen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture dark clouds and an umbrella — 'Es regnet!'",
+            content: "Picture dark clouds and an umbrella — 'Es regnet!'",
           },
         ],
       },

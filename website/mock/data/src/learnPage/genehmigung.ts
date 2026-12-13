@@ -24,7 +24,8 @@ export const genehmigung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Genehmigung'?",
+          question:
+            "What is the best guess for the meaning of 'die Genehmigung'?",
           options: [
             { text: 'A type of fine', isCorrect: false },
             { text: 'Official permission or authorization', isCorrect: true },

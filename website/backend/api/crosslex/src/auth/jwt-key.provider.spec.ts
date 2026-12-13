@@ -23,7 +23,9 @@ vi.mock('@aws-sdk/client-secrets-manager', () => ({
 import { getJwtPrivateKey, getJwtPublicKey } from './jwt-key.provider';
 
 function makeConfig(values: Record<string, string | undefined>): ConfigService {
-  return { get: vi.fn((key: string) => values[key]) } as unknown as ConfigService;
+  return {
+    get: vi.fn((key: string) => values[key]),
+  } as unknown as ConfigService;
 }
 
 beforeEach(() => {

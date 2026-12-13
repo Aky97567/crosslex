@@ -25,7 +25,8 @@ export const schlafzimmer: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'das Schlafzimmer'?",
+          question:
+            "What is the best guess for the meaning of 'das Schlafzimmer'?",
           options: [
             { text: 'the bedroom', isCorrect: true },
             { text: 'the living room', isCorrect: false },

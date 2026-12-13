@@ -27,7 +27,10 @@ export const anspruch: LearnPageContent = {
           question: "What is the best guess for the meaning of 'der Anspruch'?",
           options: [
             { text: 'A formal greeting', isCorrect: false },
-            { text: 'A legal entitlement or claim to something', isCorrect: true },
+            {
+              text: 'A legal entitlement or claim to something',
+              isCorrect: true,
+            },
             { text: 'A type of contract', isCorrect: false },
           ],
         },

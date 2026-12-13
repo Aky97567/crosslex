@@ -65,7 +65,7 @@ export const beten: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture folded hands and closed eyes — the universal posture for beten.",
+              'Picture folded hands and closed eyes — the universal posture for beten.',
           },
         ],
       },

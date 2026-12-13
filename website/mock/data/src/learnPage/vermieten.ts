@@ -26,7 +26,10 @@ export const vermieten: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'vermieten'?",
           options: [
-            { text: 'To let someone use your property for payment', isCorrect: true },
+            {
+              text: 'To let someone use your property for payment',
+              isCorrect: true,
+            },
             { text: 'To buy a property', isCorrect: false },
             { text: 'To sell a property', isCorrect: false },
           ],

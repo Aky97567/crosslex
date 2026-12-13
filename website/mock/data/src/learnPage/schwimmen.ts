@@ -17,8 +17,7 @@ export const schwimmen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          "To move through water by moving one's arms, legs, or body.",
+        meaning: "To move through water by moving one's arms, legs, or body.",
       },
       {
         moduleType: 'meaningGuessQuestion',

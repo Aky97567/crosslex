@@ -73,7 +73,7 @@ export const zunehmen: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of a scale needle moving up — zunehmen.",
+            content: 'Think of a scale needle moving up — zunehmen.',
           },
         ],
       },

@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
-import { readSessionTimeout, writeSessionTimeout } from '@whitelotus/front-features';
+import {
+  readSessionTimeout,
+  writeSessionTimeout,
+} from '@whitelotus/front-features';
 import { SectionHeading } from './SettingsPrimitives';
 
 export const SessionTimeoutSection: React.FC = () => {
@@ -21,11 +24,13 @@ export const SessionTimeoutSection: React.FC = () => {
           min={1}
           value={timeout}
           onChange={handleChange}
-          className="bg-bg-l2 border-2 border-brand rounded-md px-15 py-10 text-text w-80 text-center"
+          className="w-80 rounded-md border-2 border-brand bg-bg-l2 px-15 py-10 text-center text-text"
         />
-        <span className="text-text opacity-70 text-sm">minutes of inactivity</span>
+        <span className="text-sm text-text opacity-70">
+          minutes of inactivity
+        </span>
       </div>
-      <p className="text-text text-sm opacity-60 mt-10">
+      <p className="mt-10 text-sm text-text opacity-60">
         Active sessions end automatically after this period of no interaction.
       </p>
     </div>

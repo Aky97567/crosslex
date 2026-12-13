@@ -23,7 +23,8 @@ export const beteiligung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Beteiligung'?",
+          question:
+            "What is the best guess for the meaning of 'die Beteiligung'?",
           options: [
             { text: 'participation, involvement', isCorrect: true },
             { text: 'a refusal', isCorrect: false },
@@ -71,7 +72,7 @@ export const beteiligung: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of everyone contributing their part — Beteiligung.",
+            content: 'Think of everyone contributing their part — Beteiligung.',
           },
         ],
       },

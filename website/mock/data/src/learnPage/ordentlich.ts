@@ -47,7 +47,8 @@ export const ordentlich: LearnPageContent = {
         positivAttributiv: 'Das ist ein {{ordentliches}} Zimmer.',
         komparativPredicativ: 'Sein Zimmer ist {{ordentlicher}} als meins.',
         komparativAttributiv: 'Das ist das {{ordentlichere}} Zimmer.',
-        superlativPredicativ: 'Am Sonntag ist sein Zimmer {{am ordentlichsten}}.',
+        superlativPredicativ:
+          'Am Sonntag ist sein Zimmer {{am ordentlichsten}}.',
         superlativAttributiv: 'Das ist das {{ordentlichste}} Zimmer im Haus.',
       },
       {
@@ -81,7 +82,7 @@ export const ordentlich: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of a perfectly organized desk — ordentlich.",
+            content: 'Think of a perfectly organized desk — ordentlich.',
           },
         ],
       },

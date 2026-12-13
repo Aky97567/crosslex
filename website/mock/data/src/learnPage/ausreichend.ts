@@ -45,10 +45,12 @@ export const ausreichend: LearnPageContent = {
         heading: { text: 'Comparison' },
         positivPredicativ: 'Diese Menge ist {{ausreichend}}.',
         positivAttributiv: 'Das ist eine {{ausreichende}} Menge.',
-        komparativPredicativ: 'Diese Menge ist {{ausreichender}} als die vorherige.',
+        komparativPredicativ:
+          'Diese Menge ist {{ausreichender}} als die vorherige.',
         komparativAttributiv: 'Das ist die {{ausreichendere}} Menge.',
         superlativPredicativ: 'Diese Antwort war {{am ausreichendsten}}.',
-        superlativAttributiv: 'Das war die {{ausreichendste}} Antwort von allen.',
+        superlativAttributiv:
+          'Das war die {{ausreichendste}} Antwort von allen.',
       },
       {
         moduleType: 'etymology',

@@ -17,14 +17,14 @@ export const verlieben: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To begin to feel romantic love for someone.',
+        meaning: 'To begin to feel romantic love for someone.',
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'sich verlieben'?",
+          question:
+            "What is the best guess for the meaning of 'sich verlieben'?",
           options: [
             { text: 'to fall in love', isCorrect: true },
             { text: 'to become angry with someone', isCorrect: false },
@@ -65,7 +65,7 @@ export const verlieben: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture a heart-shaped arrow (Amor) as you dich verliebst.",
+              'Picture a heart-shaped arrow (Amor) as you dich verliebst.',
           },
         ],
       },

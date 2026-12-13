@@ -56,7 +56,7 @@ export const packen: LearnPageContent = {
             article: null,
             translation: 'to pack up',
             similarityScore: 4,
-            level: ["A2"],
+            level: ['A2'],
             cefrRelevant: true,
           },
         ],

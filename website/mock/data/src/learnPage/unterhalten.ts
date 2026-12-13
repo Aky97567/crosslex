@@ -23,7 +23,8 @@ export const unterhalten: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'sich unterhalten'?",
+          question:
+            "What is the best guess for the meaning of 'sich unterhalten'?",
           options: [
             { text: 'to converse, chat', isCorrect: true },
             { text: 'to argue', isCorrect: false },

@@ -17,8 +17,7 @@ export const gehen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To move from one place to another, usually on foot.',
+        meaning: 'To move from one place to another, usually on foot.',
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -56,7 +55,7 @@ export const gehen: LearnPageContent = {
             article: null,
             translation: 'to walk, run',
             similarityScore: 3,
-            level: ["A1"],
+            level: ['A1'],
             cefrRelevant: true,
           },
         ],
@@ -72,8 +71,7 @@ export const gehen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture walking out the front door — 'Ich gehe jetzt.'",
+            content: "Picture walking out the front door — 'Ich gehe jetzt.'",
           },
         ],
       },

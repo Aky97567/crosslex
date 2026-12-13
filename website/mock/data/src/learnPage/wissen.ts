@@ -64,8 +64,7 @@ export const wissen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture a lightbulb of certainty — 'Ich weiß es genau!'",
+            content: "Picture a lightbulb of certainty — 'Ich weiß es genau!'",
           },
         ],
       },

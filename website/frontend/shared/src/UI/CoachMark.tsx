@@ -9,13 +9,19 @@ type CoachMarkProps = {
 const RADIUS = 15;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-const CoachMark: React.FC<CoachMarkProps> = ({ text, duration = 10000, onDismiss }) => {
+const CoachMark: React.FC<CoachMarkProps> = ({
+  text,
+  duration = 10000,
+  onDismiss,
+}) => {
   const [paused, setPaused] = useState(false);
   const remainingRef = useRef(duration);
   const segmentStartRef = useRef<number | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const onDismissRef = useRef(onDismiss);
-  useEffect(() => { onDismissRef.current = onDismiss; });
+  useEffect(() => {
+    onDismissRef.current = onDismiss;
+  });
 
   const clearTimer = () => {
     if (timerRef.current !== null) {
@@ -29,8 +35,8 @@ const CoachMark: React.FC<CoachMarkProps> = ({ text, duration = 10000, onDismiss
     segmentStartRef.current = Date.now();
     timerRef.current = setTimeout(() => onDismissRef.current(), duration);
     return clearTimer;
-  // duration is a mount-time constant; onDismiss captured via ref.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // duration is a mount-time constant; onDismiss captured via ref.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleMouseEnter = () => {
@@ -44,7 +50,10 @@ const CoachMark: React.FC<CoachMarkProps> = ({ text, duration = 10000, onDismiss
 
   const handleMouseLeave = () => {
     segmentStartRef.current = Date.now();
-    timerRef.current = setTimeout(() => onDismissRef.current(), remainingRef.current);
+    timerRef.current = setTimeout(
+      () => onDismissRef.current(),
+      remainingRef.current,
+    );
     setPaused(false);
   };
 
@@ -52,7 +61,7 @@ const CoachMark: React.FC<CoachMarkProps> = ({ text, duration = 10000, onDismiss
     <>
       <style>{`@keyframes coach-ring{from{stroke-dashoffset:0}to{stroke-dashoffset:${CIRCUMFERENCE}}}`}</style>
       <div
-        className="flex items-start gap-10 bg-bg-l2 border-2 border-brand rounded-md px-15 py-10 text-sm text-text"
+        className="flex items-start gap-10 rounded-md border-2 border-brand bg-bg-l2 px-15 py-10 text-sm text-text"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
@@ -61,7 +70,7 @@ const CoachMark: React.FC<CoachMarkProps> = ({ text, duration = 10000, onDismiss
         <button
           onClick={onDismiss}
           aria-label="Dismiss tip"
-          className="relative shrink-0 flex items-center justify-center hover:opacity-70 transition-opacity duration-200"
+          className="relative flex shrink-0 items-center justify-center transition-opacity duration-200 hover:opacity-70"
           style={{ width: 36, height: 36 }}
         >
           <svg

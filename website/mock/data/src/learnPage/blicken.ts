@@ -56,7 +56,7 @@ export const blicken: LearnPageContent = {
             article: null,
             translation: 'to look, watch',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],

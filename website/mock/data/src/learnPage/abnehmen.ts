@@ -73,7 +73,7 @@ export const abnehmen: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of a scale needle moving down — abnehmen.",
+            content: 'Think of a scale needle moving down — abnehmen.',
           },
         ],
       },

@@ -10,7 +10,8 @@ export const tarifvertrag: LearnPageContent = {
         word: 'Tarifvertrag',
         displayName: 'Tarif­vertrag',
         article: 'der',
-        translation: 'collective wage agreement, collective bargaining agreement',
+        translation:
+          'collective wage agreement, collective bargaining agreement',
         partOfSpeech: 'noun',
         themes: ['work', 'bureaucracy'],
         level: ['B1'],
@@ -19,17 +20,27 @@ export const tarifvertrag: LearnPageContent = {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
         meaning:
-          'A legally binding agreement negotiated between a trade union (Gewerkschaft) and an employers\' association, setting minimum wages, working hours, holiday entitlement, and other conditions for an entire sector or company. Workers covered by a Tarifvertrag receive at minimum the agreed conditions; individual contracts may exceed them but not fall below.',
+          "A legally binding agreement negotiated between a trade union (Gewerkschaft) and an employers' association, setting minimum wages, working hours, holiday entitlement, and other conditions for an entire sector or company. Workers covered by a Tarifvertrag receive at minimum the agreed conditions; individual contracts may exceed them but not fall below.",
       },
       {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'der Tarifvertrag'?",
+          question:
+            "What is the best guess for the meaning of 'der Tarifvertrag'?",
           options: [
-            { text: 'A legally binding wage and conditions agreement negotiated between unions and employers', isCorrect: true },
-            { text: 'An individual employment contract negotiated between one employee and their employer', isCorrect: false },
-            { text: 'A government regulation setting the national minimum wage', isCorrect: false },
+            {
+              text: 'A legally binding wage and conditions agreement negotiated between unions and employers',
+              isCorrect: true,
+            },
+            {
+              text: 'An individual employment contract negotiated between one employee and their employer',
+              isCorrect: false,
+            },
+            {
+              text: 'A government regulation setting the national minimum wage',
+              isCorrect: false,
+            },
           ],
         },
       },

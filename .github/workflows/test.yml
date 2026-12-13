@@ -36,6 +36,17 @@ jobs:
       - name: Setup Node.js ⚙️ - Cache dependencies ⚡ - Install dependencies 🔧
         uses: ./.github/workflows/setup-node
 
+      - name: Check formatting 💅
+        # Runs before the test steps because it needs nothing but
+        # node_modules, and a formatting failure is the cheapest possible
+        # signal. `continue-on-error` so a formatting miss still lets the
+        # test and coverage steps report — the job fails either way via the
+        # gate step at the end, but you get both answers from one run
+        # instead of having to fix formatting before you can see tests.
+        id: format
+        continue-on-error: true
+        run: cd website && yarn format:check
+
       - name: Generate Prisma client 🔧
         # backend/api/crosslex's tests import the generated client directly;
         # it's gitignored codegen output, never committed, so a fresh
@@ -69,6 +80,15 @@ jobs:
         # `test` script just echoes that tests are not implemented and
         # exits 0, so the fan-out still reaches it without failing.
         run: cd website && yarn test --coverage
+
+      - name: Fail if formatting check failed 🚦
+        # The formatting step above is continue-on-error so tests still run
+        # and report. This converts its outcome back into a job failure, so
+        # unformatted code cannot merge.
+        if: steps.format.outcome == 'failure'
+        run: |
+          echo "::error::Formatting check failed. Run 'yarn format' in website/ and commit the result."
+          exit 1
 
       - name: Report coverage 📊
         id: coverage

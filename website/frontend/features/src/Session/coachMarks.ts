@@ -23,7 +23,9 @@ const markCoachMarkSeen = (key: string): void => {
 const hasSeenCoachMark = (key: string): boolean => readSeenMarks().has(key);
 
 const useCoachMark = (key: string) => {
-  const [hasBeenDismissed, setHasBeenDismissed] = useState(() => hasSeenCoachMark(key));
+  const [hasBeenDismissed, setHasBeenDismissed] = useState(() =>
+    hasSeenCoachMark(key),
+  );
 
   const dismiss = useCallback(() => {
     markCoachMarkSeen(key);

@@ -65,7 +65,7 @@ export const rufen: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture cupping your hands around your mouth to rufen (call out) loudly.",
+              'Picture cupping your hands around your mouth to rufen (call out) loudly.',
           },
         ],
       },

@@ -47,7 +47,7 @@ const resolveVoiceId = async (requestedVoiceId?: string): Promise<string> => {
 const readJsonBody = (req: IncomingMessage): Promise<unknown> =>
   new Promise((resolve, reject) => {
     let raw = '';
-    req.on('data', (chunk) => {
+    req.on('data', chunk => {
       raw += chunk;
     });
     req.on('end', () => {
@@ -95,7 +95,9 @@ export const elevenLabsProxyPlugin = (): Plugin => ({
         const voices = await listVoices();
         sendJson(res, 200, { voices });
       } catch (err) {
-        sendJson(res, 502, { error: err instanceof Error ? err.message : String(err) });
+        sendJson(res, 502, {
+          error: err instanceof Error ? err.message : String(err),
+        });
       }
     });
 

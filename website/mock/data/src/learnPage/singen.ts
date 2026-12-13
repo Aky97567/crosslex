@@ -64,8 +64,7 @@ export const singen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture a choir bursting into song — 'Wir singen!'",
+            content: "Picture a choir bursting into song — 'Wir singen!'",
           },
         ],
       },

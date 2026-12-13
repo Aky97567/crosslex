@@ -17,8 +17,7 @@ export const fehlen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To not be present when expected, or to be missed by someone.',
+        meaning: 'To not be present when expected, or to be missed by someone.',
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -64,8 +63,7 @@ export const fehlen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture an empty chair at the table — 'Er fehlt heute.'",
+            content: "Picture an empty chair at the table — 'Er fehlt heute.'",
           },
         ],
       },

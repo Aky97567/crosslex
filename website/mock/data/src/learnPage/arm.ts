@@ -82,7 +82,7 @@ export const arm: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of someone with empty pockets — arm.",
+            content: 'Think of someone with empty pockets — arm.',
           },
         ],
       },

@@ -17,8 +17,7 @@ export const studieren: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To attend a university and take a course of academic study.',
+        meaning: 'To attend a university and take a course of academic study.',
       },
       {
         moduleType: 'meaningGuessQuestion',

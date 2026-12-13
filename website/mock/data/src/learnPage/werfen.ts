@@ -64,8 +64,7 @@ export const werfen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture a pitcher winding up to werfen the ball.",
+            content: 'Picture a pitcher winding up to werfen the ball.',
           },
         ],
       },

@@ -24,11 +24,21 @@ export const abmeldung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Abmeldung'?",
+          question:
+            "What is the best guess for the meaning of 'die Abmeldung'?",
           options: [
-            { text: 'Registering a new address at the local office', isCorrect: false },
-            { text: 'Formally deregistering your address when leaving', isCorrect: true },
-            { text: 'Cancelling a gym or streaming subscription', isCorrect: false },
+            {
+              text: 'Registering a new address at the local office',
+              isCorrect: false,
+            },
+            {
+              text: 'Formally deregistering your address when leaving',
+              isCorrect: true,
+            },
+            {
+              text: 'Cancelling a gym or streaming subscription',
+              isCorrect: false,
+            },
           ],
         },
       },
@@ -81,7 +91,7 @@ export const abmeldung: LearnPageContent = {
           {
             id: 2,
             content:
-              "An-meldung = check IN. Ab-meldung = check OUT. The prefix tells you the direction.",
+              'An-meldung = check IN. Ab-meldung = check OUT. The prefix tells you the direction.',
           },
         ],
       },

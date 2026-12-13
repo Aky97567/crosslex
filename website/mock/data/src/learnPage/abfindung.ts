@@ -24,11 +24,21 @@ export const abfindung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Abfindung'?",
+          question:
+            "What is the best guess for the meaning of 'die Abfindung'?",
           options: [
-            { text: 'A one-time payment made by an employer when terminating employment', isCorrect: true },
-            { text: 'A monthly bonus paid to employees for exceptional performance', isCorrect: false },
-            { text: 'A reimbursement of work-related expenses at the end of a contract', isCorrect: false },
+            {
+              text: 'A one-time payment made by an employer when terminating employment',
+              isCorrect: true,
+            },
+            {
+              text: 'A monthly bonus paid to employees for exceptional performance',
+              isCorrect: false,
+            },
+            {
+              text: 'A reimbursement of work-related expenses at the end of a contract',
+              isCorrect: false,
+            },
           ],
         },
       },

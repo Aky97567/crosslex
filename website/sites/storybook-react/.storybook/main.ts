@@ -32,13 +32,34 @@ const config: StorybookConfig = {
       plugins: [tailwindcss()],
       resolve: {
         alias: {
-          '@whitelotus/common-crosslex-view': resolve(__dirname, '../../../common/crosslex/view/src'),
-          '@whitelotus/config-tailwindcss': resolve(__dirname, '../../../config/tailwind'),
-          '@whitelotus/front-entities': resolve(__dirname, '../../../frontend/entities/src'),
-          '@whitelotus/front-features': resolve(__dirname, '../../../frontend/features/src'),
-          '@whitelotus/front-pages-react': resolve(__dirname, '../../../frontend/pages-react/src'),
-          '@whitelotus/front-shared': resolve(__dirname, '../../../frontend/shared/src'),
-          '@whitelotus/front-widgets': resolve(__dirname, '../../../frontend/widgets/src'),
+          '@whitelotus/common-crosslex-view': resolve(
+            __dirname,
+            '../../../common/crosslex/view/src',
+          ),
+          '@whitelotus/config-tailwindcss': resolve(
+            __dirname,
+            '../../../config/tailwind',
+          ),
+          '@whitelotus/front-entities': resolve(
+            __dirname,
+            '../../../frontend/entities/src',
+          ),
+          '@whitelotus/front-features': resolve(
+            __dirname,
+            '../../../frontend/features/src',
+          ),
+          '@whitelotus/front-pages-react': resolve(
+            __dirname,
+            '../../../frontend/pages-react/src',
+          ),
+          '@whitelotus/front-shared': resolve(
+            __dirname,
+            '../../../frontend/shared/src',
+          ),
+          '@whitelotus/front-widgets': resolve(
+            __dirname,
+            '../../../frontend/widgets/src',
+          ),
           '@whitelotus/mock-test': resolve(__dirname, '../../../mock/data/src'),
         },
       },

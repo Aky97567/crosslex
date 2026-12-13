@@ -24,7 +24,8 @@ export const fruehstueck: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'das Frühstück'?",
+          question:
+            "What is the best guess for the meaning of 'das Frühstück'?",
           options: [
             { text: 'breakfast, the first meal of the day', isCorrect: true },
             { text: 'lunch, the midday meal', isCorrect: false },

@@ -1,6 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ContentModule } from '@whitelotus/common-crosslex-view';
-import { renderContentModule, sortModulesByDisplayOrder } from './ContentModules';
+import {
+  renderContentModule,
+  sortModulesByDisplayOrder,
+} from './ContentModules';
 import { useCrosslexStorage } from './storage';
 import { CtaText } from '@whitelotus/front-shared';
 
@@ -61,7 +64,9 @@ const ExpandableSectionCard: React.FC<Props> = ({
   const sections = sortModulesByDisplayOrder(content.modules)
     .filter(m => m.moduleType !== 'wordIntro')
     .filter(m => !(m.moduleType === 'wordShowcase' && !m.wordShowcaseUrl))
-    .filter(m => !(m.moduleType === 'similarWords' && m.similarWords.length === 0))
+    .filter(
+      m => !(m.moduleType === 'similarWords' && m.similarWords.length === 0),
+    )
     .map(module => ({
       title: module.heading.text,
       content: renderContentModule({
@@ -122,9 +127,9 @@ const ExpandableSectionCard: React.FC<Props> = ({
             ref={el => (cardRefs.current[index] = el)}
           >
             <div
-              className={`absolute inset-0 preserve-3d h-full w-full cursor-pointer rounded-md border-2 bg-brand border-brand shadow-lg text-center flex items-center justify-center ${
+              className={`absolute inset-0 flex h-full w-full cursor-pointer items-center justify-center rounded-md border-2 border-brand bg-brand text-center shadow-lg preserve-3d ${
                 animatingCardIndex === index
-                  ? 'animate-flipAndExpand z-20 opacity-0'
+                  ? 'z-20 animate-flipAndExpand opacity-0'
                   : ''
               }`}
               onClick={() => handleCardClick(index)}
@@ -139,11 +144,11 @@ const ExpandableSectionCard: React.FC<Props> = ({
       {activeSection !== null && (
         <div
           ref={expandedCardRef}
-          className={`fixed z-30 bg-transparent rounded-lg shadow-xl overflow-auto p-10 flex items-center justify-center ${
+          className={`shadow-xl fixed z-30 flex items-center justify-center overflow-auto rounded-lg bg-transparent p-10 ${
             !animated ? 'inset-0' : ''
           }`}
         >
-          <div className={`px-40 text-center}`}>
+          <div className={`text-center} px-40`}>
             {sections[activeSection].content}
           </div>
         </div>

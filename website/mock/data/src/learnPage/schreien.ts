@@ -56,7 +56,7 @@ export const schreien: LearnPageContent = {
             article: null,
             translation: 'to roar, bellow',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],
@@ -73,7 +73,7 @@ export const schreien: LearnPageContent = {
           {
             id: 2,
             content:
-              "Picture a horror movie moment where someone schreit loudly.",
+              'Picture a horror movie moment where someone schreit loudly.',
           },
         ],
       },

@@ -26,8 +26,14 @@ export const behoerde: LearnPageContent = {
         meaningBestGuessQuestion: {
           question: "What is the best guess for the meaning of 'die Behörde'?",
           options: [
-            { text: 'A private company offering public services', isCorrect: false },
-            { text: 'A government authority or public office', isCorrect: true },
+            {
+              text: 'A private company offering public services',
+              isCorrect: false,
+            },
+            {
+              text: 'A government authority or public office',
+              isCorrect: true,
+            },
             { text: 'A type of postal service', isCorrect: false },
           ],
         },

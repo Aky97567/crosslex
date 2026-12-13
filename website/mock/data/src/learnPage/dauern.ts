@@ -17,8 +17,7 @@ export const dauern: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To continue for a certain period of time.',
+        meaning: 'To continue for a certain period of time.',
       },
       {
         moduleType: 'meaningGuessQuestion',

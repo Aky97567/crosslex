@@ -23,7 +23,8 @@ export const zustellung: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'die Zustellung'?",
+          question:
+            "What is the best guess for the meaning of 'die Zustellung'?",
           options: [
             { text: 'delivery (of a document, letter)', isCorrect: true },
             { text: 'a collection', isCorrect: false },
@@ -72,7 +73,7 @@ export const zustellung: LearnPageContent = {
           {
             id: 2,
             content:
-              "Think of the postal worker placing a letter at your door — Zustellung.",
+              'Think of the postal worker placing a letter at your door — Zustellung.',
           },
         ],
       },

@@ -45,7 +45,8 @@ export const zufrieden: LearnPageContent = {
         heading: { text: 'Comparison' },
         positivPredicativ: 'Der Kunde ist {{zufrieden}}.',
         positivAttributiv: 'Das ist ein {{zufriedener}} Kunde.',
-        komparativPredicativ: 'Ich bin mit diesem Ergebnis {{zufriedener}} als mit dem letzten.',
+        komparativPredicativ:
+          'Ich bin mit diesem Ergebnis {{zufriedener}} als mit dem letzten.',
         komparativAttributiv: 'Das ist der {{zufriedenere}} Kunde.',
         superlativPredicativ: 'Der Kunde war {{am zufriedensten}}.',
         superlativAttributiv: 'Das war der {{zufriedenste}} Kunde des Tages.',
@@ -81,7 +82,7 @@ export const zufrieden: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of inner peace and contentment — zufrieden.",
+            content: 'Think of inner peace and contentment — zufrieden.',
           },
         ],
       },

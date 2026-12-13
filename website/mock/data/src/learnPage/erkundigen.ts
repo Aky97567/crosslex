@@ -23,7 +23,8 @@ export const erkundigen: LearnPageContent = {
         moduleType: 'meaningGuessQuestion',
         heading: { text: 'Guess the Meaning' },
         meaningBestGuessQuestion: {
-          question: "What is the best guess for the meaning of 'sich erkundigen'?",
+          question:
+            "What is the best guess for the meaning of 'sich erkundigen'?",
           options: [
             { text: 'to inquire, ask about', isCorrect: true },
             { text: 'to answer', isCorrect: false },
@@ -71,8 +72,7 @@ export const erkundigen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Think of scouting for information — sich erkundigen.",
+            content: 'Think of scouting for information — sich erkundigen.',
           },
         ],
       },

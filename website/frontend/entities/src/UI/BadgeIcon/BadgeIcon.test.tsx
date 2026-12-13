@@ -48,9 +48,7 @@ describe('BadgeIcon', () => {
   });
 
   it('highlights the medallion when earned', () => {
-    const { container } = render(
-      <BadgeIcon earned name="One week" days={7} />,
-    );
+    const { container } = render(<BadgeIcon earned name="One week" days={7} />);
 
     expect(container.firstElementChild?.className).toContain('opacity-100');
     expect(screen.getByText('7d').className).toContain('bg-brand');

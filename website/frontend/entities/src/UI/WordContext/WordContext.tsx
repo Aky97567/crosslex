@@ -1,5 +1,8 @@
 import React from 'react';
-import { Heading, parseAnnotatedParagraph } from '@whitelotus/common-crosslex-view';
+import {
+  Heading,
+  parseAnnotatedParagraph,
+} from '@whitelotus/common-crosslex-view';
 import { BodyText, Card } from '@whitelotus/front-shared';
 
 type WordContextProps = {
@@ -16,7 +19,7 @@ type WordContextProps = {
 const renderSentence = (sentence: string): React.ReactNode =>
   parseAnnotatedParagraph(sentence).map((seg, i) =>
     seg.marked ? (
-      <span key={i} className="text-brand font-semibold">
+      <span key={i} className="font-semibold text-brand">
         {seg.text}
       </span>
     ) : (

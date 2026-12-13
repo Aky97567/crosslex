@@ -56,7 +56,7 @@ export const brechen: LearnPageContent = {
             article: null,
             translation: 'to break, shatter',
             similarityScore: 4,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],
@@ -72,8 +72,7 @@ export const brechen: LearnPageContent = {
           },
           {
             id: 2,
-            content:
-              "Picture a glass shattering on the floor — 'Es bricht!'",
+            content: "Picture a glass shattering on the floor — 'Es bricht!'",
           },
         ],
       },

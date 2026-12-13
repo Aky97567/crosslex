@@ -63,7 +63,8 @@ export const vergessen: LearnPageContent = {
           },
           {
             id: 2,
-            content: "Think of something slipping out of your memory — vergessen.",
+            content:
+              'Think of something slipping out of your memory — vergessen.',
           },
         ],
       },

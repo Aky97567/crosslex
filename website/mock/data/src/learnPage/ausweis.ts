@@ -27,8 +27,14 @@ export const ausweis: LearnPageContent = {
           question: "What is the best guess for the meaning of 'der Ausweis'?",
           options: [
             { text: 'An official ID or identity document', isCorrect: true },
-            { text: 'A written statement of income for tax purposes', isCorrect: false },
-            { text: 'A printed receipt for a government payment', isCorrect: false },
+            {
+              text: 'A written statement of income for tax purposes',
+              isCorrect: false,
+            },
+            {
+              text: 'A printed receipt for a government payment',
+              isCorrect: false,
+            },
           ],
         },
       },

@@ -17,8 +17,7 @@ export const stimmen: LearnPageContent = {
       {
         moduleType: 'wordMeaning',
         heading: { text: 'Meaning' },
-        meaning:
-          'To be true or correct, or to agree with the facts.',
+        meaning: 'To be true or correct, or to agree with the facts.',
       },
       {
         moduleType: 'meaningGuessQuestion',
@@ -56,7 +55,7 @@ export const stimmen: LearnPageContent = {
             article: null,
             translation: 'to be correct, apply (formal)',
             similarityScore: 3,
-            level: ["B1"],
+            level: ['B1'],
             cefrRelevant: true,
           },
         ],
