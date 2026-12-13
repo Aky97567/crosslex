@@ -38,6 +38,16 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg}'],
         cleanupOutdatedCaches: true,
+        // Storybook is copied into dist/storybook AFTER this build, so it is
+        // absent from the precache manifest — but the generated service
+        // worker still registers a catch-all NavigationRoute bound to the
+        // SPA's index.html at scope '/'. Without this denylist, a visitor
+        // who already has the worker installed navigates to /storybook and
+        // is served the app shell instead. It works for first-time visitors
+        // and for curl (neither goes through a worker), which is what makes
+        // it easy to miss. Any future non-SPA path under this domain needs
+        // adding here too.
+        navigateFallbackDenylist: [/^\/storybook\//],
       },
     }),
   ],
