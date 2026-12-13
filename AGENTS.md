@@ -13,14 +13,11 @@ All commands run from `website/`.
 ```bash
 # Dev servers
 yarn dev:crosslex-react  # Main app (Vite React SPA)
-yarn dev:crosslex-next   # Next.js app (legacy)
 yarn dev:storybook-react # React/Vite Storybook (port 6007)
 
 # Builds
 yarn build:crosslex-react   # Build React SPA (deployed to GitHub Pages)
 yarn build:storybook-react  # Build React/Vite Storybook
-yarn workspace @whitelotus/crosslex-next build   # Production build of Next.js app (legacy)
-yarn workspace @whitelotus/crosslex-next lint    # Lint Next.js app (legacy)
 
 # Testing (run inside a frontend package directory)
 yarn test                # Jest
@@ -58,7 +55,6 @@ The monorepo follows a layered frontend architecture (Feature-Sliced Design):
 ```
 website/
 ├── sites/crosslex-react/   # Main app (Vite React SPA, deployed to GitHub Pages)
-├── sites/crosslex-next/    # Next.js app (legacy, pages router)
 ├── sites/storybook-react/  # React/Vite Storybook (port 6007, deployed to GitHub Pages under /storybook)
 ├── frontend/
 │   ├── entities/         # Domain entities (data + UI)
@@ -67,16 +63,14 @@ website/
 │   ├── widgets/          # Standalone UI blocks
 │   └── shared/           # Reusable UI primitives (front-shared)
 ├── common/crosslex/view/ # Shared view logic across sites
-├── backend/runtime/      # App initialization / server-side bootstrap
 ├── lib/
 │   ├── core/             # logging, perf, types
-│   ├── external/next/    # Next.js server bindings
 │   └── system/           # app-tier and runtime utilities
 ├── config/tailwind/      # Shared Tailwind theme (theme.css, CSS-first)
 └── mock/data/            # Mock data for tests and Storybook
 ```
 
-**Import conventions**: All packages are imported via `@whitelotus/*` path aliases (defined in `tsconfig.base.json`). The main site (`sites/crosslex-next/next.config.mjs`) transpiles all monorepo packages via `transpilePackages`.
+**Import conventions**: All packages are imported via `@whitelotus/*` path aliases (defined in `tsconfig.base.json`). `sites/crosslex-react/vite.config.ts` aliases each one to its `src` directory.
 
 **Layer rules**: `entities` → `features` → `pages`/`widgets`. Shared utilities live in `lib/` or `frontend/shared/`. Do not import upward through layers.
 
@@ -97,7 +91,7 @@ website/
 
 ## CI
 
-GitHub Actions (`.github/workflows/publish.yml`) builds `crosslex-react` plus `storybook-react` (copied into `dist/storybook`) and deploys both to GitHub Pages on push to `main`. The `VITE_BASE` env var is set to `/crosslex/` in CI so asset paths resolve correctly under the GitHub Pages subpath.
+GitHub Actions (`.github/workflows/publish.yml`) builds `crosslex-react` plus `storybook-react` (copied into `dist/storybook`) and deploys both to GitHub Pages on push to `main`. `VITE_BASE` is `/` in CI — the site is served from the custom domain crosslex.app, not a Pages subpath. The same workflow builds Storybook and copies it to `dist/storybook`, published at crosslex.app/storybook.
 
 ## FSD Component Rules
 
