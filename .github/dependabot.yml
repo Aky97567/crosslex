@@ -1,11 +1,40 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
-
+# Docs: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+#
+# Note on `package-ecosystem: npm`: that identifier covers npm, Yarn AND
+# pnpm — there is no separate "yarn" value. This file used to say "yarn",
+# which Dependabot does not recognise, so the weekly version-update schedule
+# below never ran. The only Dependabot PRs this repo has ever received were
+# grouped SECURITY updates, which fire from the repo-level
+# automated-security-fixes setting rather than from this file. That is how
+# ~300 alerts accumulated: nothing bumped a package until it became a
+# vulnerability, and then it arrived as an unmergeable 13-package batch.
 version: 2
 updates:
-  - package-ecosystem: "yarn" # See documentation for possible values
-    directory: "/website/" # Location of package manifests
+  - package-ecosystem: "npm"
+    directory: "/website/"
     schedule:
       interval: "weekly"
+    # Two batches instead of one wall of changes: dev tooling can be
+    # reviewed and merged quickly, while anything that ships to a browser
+    # or runs in the API deserves a closer look.
+    groups:
+      dev-tooling:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
+      runtime-minor-patch:
+        dependency-type: "production"
+        update-types: ["minor", "patch"]
+    # Majors stay ungrouped so each arrives as its own reviewable PR —
+    # Vite 5→8 and Tailwind 3→4 were each a day's work on their own.
+    open-pull-requests-limit: 8
+
+  # Not configured before, so nothing has ever watched the actions pinned in
+  # .github/workflows — actions/checkout@v4, actions/github-script@v7,
+  # getsentry/coverage-action@0.3.8, actions/deploy-pages@v4.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      github-actions:
+        patterns: ["*"]
