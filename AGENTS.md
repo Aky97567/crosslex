@@ -32,19 +32,37 @@ yarn format:check        # Prettier --check — CI runs this and fails on drift
 # Tailwind class linting (from website/)
 yarn lint:tw             # oxlint-tailwindcss — CI runs this; errors fail the build
 
-# Linting (inside a frontend package)
-yarn lint:js             # ESLint
-yarn lint:css            # Stylelint
+
+# Linting (from website/, covers the whole workspace)
+yarn lint:js             # ESLint — CI runs this; errors fail the build
 ```
 
 To run a single test file: `yarn test <path-to-file>` from within the relevant package.
 
 **Formatting and Tailwind linting are enforced.**
-`.github/workflows/test.yml` runs `yarn format:check` and `yarn lint:tw` and
-fails the job on drift or on any lint *error*, and a `pre-commit` hook
-(`.githooks/pre-commit` → `lint-staged` → `oxlint --fix` then Prettier) fixes
-staged files automatically and blocks the commit on an unfixable error, so a
-normal commit cannot introduce either. `core.hooksPath` is
+`.github/workflows/test.yml` runs `yarn format:check`, `yarn lint:js` and
+`yarn lint:tw`, and fails the job on drift or on any lint *error*. A
+`pre-commit` hook (`.githooks/pre-commit` → `lint-staged` → `eslint --fix`,
+`oxlint --fix`, then Prettier, **in that order**) fixes staged files
+automatically and blocks the commit on an unfixable error, so a normal commit
+cannot introduce any of them.
+
+**`yarn lint:js` notes.** The config is `eslint.config.mjs` at the workspace
+root — flat config, ESLint 9. It is deliberately **not** type-aware: the
+type-checked rule set needs a tsconfig per package and is far slower, and
+`tsc --noEmit` already covers types. This catches what it cannot, chiefly
+React hook order and dependency arrays. Three `react-hooks/exhaustive-deps`
+warnings are known and left as warnings on purpose — adding a missing
+dependency changes when an effect re-runs, which needs per-case thought.
+`@typescript-eslint/no-explicit-any` is an **error** in application code and
+scoped off for `lib/core/logging`, whose payload parameter is
+`Record<string, any>` by intent. Note flat config is last-match-wins, so any
+new override block has to go **after** the base block.
+
+There are no per-package lint scripts any more: `eslint` is not resolvable
+from a workspace under Yarn 4's node-modules linker unless that package
+declares it, and the old `lint:js` scripts also pointed at a `test/` directory
+that does not exist. One root script instead, like `format` and `lint:tw`. `core.hooksPath` is
 wired by the root `prepare` script, so a fresh clone picks it up on
 `yarn install`. Bypass with `git commit --no-verify` only when you mean it.
 

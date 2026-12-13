@@ -47,6 +47,17 @@ jobs:
         continue-on-error: true
         run: cd website && yarn format:check
 
+      - name: Lint JS/TS 🧹
+        # There was no ESLint config in this repo at all, so every package's
+        # lint:js had been failing with "couldn't find an eslint.config file".
+        # Not type-aware on purpose — `tsc --noEmit` already covers types; this
+        # catches what it cannot, chiefly React hook order and dependency
+        # arrays. Same continue-on-error + later-gate shape as the steps
+        # around it, so one run reports formatting, lint and tests together.
+        id: lint_js
+        continue-on-error: true
+        run: cd website && yarn lint:js
+
       - name: Lint Tailwind classes 🎨
         # oxlint-tailwindcss reads config/tailwind/theme.css, so it knows which
         # classes this project's replaced scales actually define — the guard
@@ -93,6 +104,12 @@ jobs:
         # `test` script just echoes that tests are not implemented and
         # exits 0, so the fan-out still reaches it without failing.
         run: cd website && yarn test --coverage
+
+      - name: Fail if the JS/TS lint failed 🚦
+        if: steps.lint_js.outcome == 'failure'
+        run: |
+          echo "::error::ESLint failed. Run 'yarn lint:js' in website/ (add --fix for the autofixable rules)."
+          exit 1
 
       - name: Fail if the Tailwind lint failed 🚦
         if: steps.lint_tw.outcome == 'failure'

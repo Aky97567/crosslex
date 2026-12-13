@@ -5,15 +5,11 @@
   "main": "src/index",
   "description": "Exports feature modules to be used in the construction of pages and process for the Crosslex site",
   "scripts": {
-    "check:precommit": "lint-staged",
     "test": "vitest run",
     "test:ci": "vitest run --coverage",
     "test:coverage": "vitest run --coverage",
     "test:watch": "vitest",
-    "test:update": "vitest run -u",
-    "lint": "yarn lint:js && yarn lint:css",
-    "lint:js": "eslint src test",
-    "lint:css": "stylelint \"src/**/*.styles.{ts,tsx}\""
+    "test:update": "vitest run -u"
   },
   "devDependencies": {
     "@testing-library/react": "^16",

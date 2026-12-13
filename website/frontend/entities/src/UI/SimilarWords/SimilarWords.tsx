@@ -48,8 +48,11 @@ export const SimilarWords: React.FC<SimilarWordsProps> = ({
   onClose,
   showContent = true,
 }) => {
-  if (!similarWords || similarWords.length === 0) return null;
-
+  // Every hook below must run unconditionally. The "nothing to show" early
+  // return lives AFTER them, just above the JSX — moving it back up here
+  // would make hook order depend on `similarWords`, and React throws
+  // "Rendered more hooks than during the previous render" the moment this
+  // component goes from empty to non-empty while mounted.
   const [maxWidth, setMaxWidth] = useState<number | null>(null);
   const wordRefs = useRef<Array<HTMLSpanElement | null>>([]);
 
@@ -89,6 +92,8 @@ export const SimilarWords: React.FC<SimilarWordsProps> = ({
       getColorShadeFromSimilarityScore(index, palette),
     );
   }, [palette]);
+
+  if (!similarWords || similarWords.length === 0) return null;
 
   return (
     <Card
