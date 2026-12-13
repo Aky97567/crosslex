@@ -1,0 +1,34 @@
+{
+  "jsPlugins": ["oxlint-tailwindcss"],
+  "settings": {
+    "tailwindcss": {
+      "entryPoint": "config/tailwind/theme.css"
+    }
+  },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/storybook-static/**",
+    "**/coverage/**",
+    "**/src/generated/**",
+    "**/node_modules/**"
+  ],
+  "rules": {
+    "tailwindcss/no-unknown-classes": "warn",
+    "tailwindcss/no-hardcoded-colors": "warn",
+    "tailwindcss/no-conflicting-classes": "error",
+    "tailwindcss/no-contradicting-variants": "error",
+    "tailwindcss/no-dark-without-light": "error",
+    "tailwindcss/no-duplicate-classes": "error",
+    "tailwindcss/no-dynamic-classes": "error",
+    "tailwindcss/enforce-canonical": "error",
+    "tailwindcss/enforce-negative-arbitrary-values": "error",
+    "tailwindcss/no-deprecated-classes": "error",
+    "tailwindcss/no-unnecessary-arbitrary-value": "error",
+    "tailwindcss/enforce-consistent-important-position": "error",
+    "tailwindcss/enforce-consistent-variable-syntax": "error",
+    "tailwindcss/enforce-shorthand": "error",
+    "tailwindcss/no-unnecessary-whitespace": "error",
+    "tailwindcss/consistent-variant-order": "error",
+    "tailwindcss/enforce-sort-order": "off"
+  }
+}

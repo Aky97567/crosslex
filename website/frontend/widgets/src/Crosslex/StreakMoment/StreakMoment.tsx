@@ -92,7 +92,7 @@ const StreakMoment: React.FC<Props> = ({
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-40 py-60 text-center">
-      <FlameAnimation file={randomFile} className="mb-10 h-[160px] w-[160px]" />
+      <FlameAnimation file={randomFile} className="mb-10 size-[160px]" />
       <p className="mb-10 animate-count-in text-lg font-bold text-text">
         {streakCount}
       </p>

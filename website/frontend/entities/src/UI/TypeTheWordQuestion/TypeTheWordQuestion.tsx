@@ -242,7 +242,7 @@ const TypeTheWordQuestion: React.FC<Props> = ({
           autoCapitalize="none"
           spellCheck={false}
           aria-label={`Type the German word for ${translation}`}
-          className="pointer-events-none absolute top-0 left-0 h-px w-px overflow-hidden opacity-0"
+          className="pointer-events-none absolute top-0 left-0 size-px overflow-hidden opacity-0"
         />
       </div>
 

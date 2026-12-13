@@ -139,7 +139,7 @@ const AppInner: React.FC = () => {
             sampleLearnPageContentList[previewWordKey as SampleContentKey]
               ?.content;
           return content ? (
-            <div className="mx-auto max-w-4xl px-20 py-20">
+            <div className="mx-auto max-w-4xl p-20">
               <button
                 onClick={() => setPhase('dashboard')}
                 className="mb-20 text-sm text-text opacity-70 transition-opacity hover:opacity-100"

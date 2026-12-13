@@ -3,9 +3,23 @@ export type ChangelogEntry = {
   returningUser: { heading: string; body: string; changes: string[] };
 };
 
-export const CURRENT_BUILD_ID = 'alpha-2026-12-11-tailwind-v4';
+export const CURRENT_BUILD_ID = 'alpha-2026-12-13-class-linting';
 
 export const CHANGELOG: Record<string, ChangelogEntry> = {
+  'alpha-2026-12-13-class-linting': {
+    newUser: {
+      heading: "You're testing Crosslex Alpha",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
+      cta: "Let's go →",
+    },
+    returningUser: {
+      heading: "You're back — something's new",
+      body: 'One layout fix, found by a new check that catches styles which silently do nothing.',
+      changes: [
+        "Fix: the expanded section on a word's detail view is now centred — a typo meant the centring was never applied",
+      ],
+    },
+  },
   'alpha-2026-12-11-tailwind-v4': {
     newUser: {
       heading: "You're testing Crosslex Alpha",
