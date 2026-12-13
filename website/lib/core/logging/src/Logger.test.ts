@@ -23,10 +23,7 @@ describe('level filtering', () => {
     logger.warn('at the threshold');
     logger.error('above it');
 
-    expect(entries.map((e) => e.level)).toEqual([
-      LogLevel.Warn,
-      LogLevel.Error,
-    ]);
+    expect(entries.map(e => e.level)).toEqual([LogLevel.Warn, LogLevel.Error]);
   });
 
   it('drops everything below the configured level', () => {
@@ -126,7 +123,7 @@ describe('entry shape', () => {
     logger.warn('d');
     logger.error('e');
 
-    expect(entries.map((e) => e.level)).toEqual([
+    expect(entries.map(e => e.level)).toEqual([
       LogLevel.Trace,
       LogLevel.Debug,
       LogLevel.Info,

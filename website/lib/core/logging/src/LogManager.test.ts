@@ -29,7 +29,7 @@ function managerFor(id = freshId()) {
 afterEach(() => {
   // Without this the Map grows for the whole run and listeners registered by
   // one test stay attached for the next.
-  createdIds.splice(0).forEach((id) => LogManager.disposeInstance(id));
+  createdIds.splice(0).forEach(id => LogManager.disposeInstance(id));
   vi.restoreAllMocks();
 });
 
@@ -70,7 +70,7 @@ describe('configure', () => {
     const entries: LogEntry[] = [];
 
     manager.configure({ minLevels: { '': LogLevel.Trace } } as never);
-    manager.registerTarget((e) => entries.push(e));
+    manager.registerTarget(e => entries.push(e));
     manager.getLogger('anything').trace('still reaches a target');
 
     expect(entries).toHaveLength(1);
@@ -91,7 +91,7 @@ describe('getLogger module matching', () => {
     const { manager } = managerFor();
     const entries: LogEntry[] = [];
     manager.configure({ minLevels, format: 'ecs' });
-    manager.registerTarget((e) => entries.push(e));
+    manager.registerTarget(e => entries.push(e));
 
     const logger = manager.getLogger(module);
     logger.trace('t');
@@ -100,7 +100,7 @@ describe('getLogger module matching', () => {
     logger.warn('w');
     logger.error('e');
 
-    return entries.map((e) => e.level);
+    return entries.map(e => e.level);
   }
 
   it('applies the catch-all when no more specific key matches', () => {
@@ -296,9 +296,7 @@ describe('registerConsoleLogger', () => {
 
     manager.getLogger('session').info('pool exhausted');
 
-    expect(spies.info).toHaveBeenCalledWith(
-      `[${id}][session] pool exhausted`,
-    );
+    expect(spies.info).toHaveBeenCalledWith(`[${id}][session] pool exhausted`);
   });
 
   it('passes data through as a second console argument', () => {
