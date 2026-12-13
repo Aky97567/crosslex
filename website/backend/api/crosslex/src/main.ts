@@ -4,9 +4,14 @@ import cookieParser from 'cookie-parser';
 
 import { AppModule } from './app.module';
 import { getCorsOptions } from './cors.config';
+import { EcsLoggerService } from './logging';
 
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create(AppModule);
+  // bufferLogs holds Nest's own bootstrap output until useLogger runs, so
+  // even the startup lines come out as ECS JSON rather than Nest's
+  // colourised console format.
+  const app = await NestFactory.create(AppModule, { bufferLogs: true });
+  app.useLogger(new EcsLoggerService());
   app.use(cookieParser());
   app.enableCors(getCorsOptions());
   app.useGlobalPipes(

@@ -104,9 +104,7 @@ website/
 │   ├── widgets/          # Standalone UI blocks
 │   └── shared/           # Reusable UI primitives (front-shared)
 ├── common/crosslex/view/ # Shared view logic across sites
-├── lib/
-│   ├── core/             # logging, perf, types
-│   └── system/           # app-tier and runtime utilities
+├── lib/core/logging/     # ECS-formatted logger, used by the API
 ├── config/tailwind/      # Shared Tailwind theme (theme.css, CSS-first)
 └── mock/data/            # Mock data for tests and Storybook
 ```

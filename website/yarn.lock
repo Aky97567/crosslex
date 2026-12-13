@@ -9517,6 +9517,7 @@ __metadata:
     "@types/pg": "npm:^8"
     "@types/supertest": "npm:^7.2.1"
     "@vitest/coverage-v8": "npm:^5.1.2"
+    "@whitelotus/lib-core-logging": "npm:*"
     argon2: "npm:^0.45.1"
     class-transformer: "npm:^0.5.1"
     class-validator: "npm:^0.15.1"
@@ -9664,39 +9665,6 @@ __metadata:
   resolution: "@whitelotus/lib-core-logging@workspace:lib/core/logging"
   dependencies:
     "@vitest/coverage-v8": "npm:^5.1.2"
-    vite: "npm:^8.0.0"
-    vitest: "npm:^5.1.2"
-  languageName: unknown
-  linkType: soft
-
-"@whitelotus/lib-core-perf@workspace:lib/core/perf":
-  version: 0.0.0-use.local
-  resolution: "@whitelotus/lib-core-perf@workspace:lib/core/perf"
-  dependencies:
-    "@vitest/coverage-v8": "npm:^5.1.2"
-    vite: "npm:^8.0.0"
-    vitest: "npm:^5.1.2"
-  languageName: unknown
-  linkType: soft
-
-"@whitelotus/lib-sys-app@npm:*, @whitelotus/lib-sys-app@workspace:lib/system/app":
-  version: 0.0.0-use.local
-  resolution: "@whitelotus/lib-sys-app@workspace:lib/system/app"
-  dependencies:
-    "@vitest/coverage-v8": "npm:^5.1.2"
-    "@whitelotus/lib-core-logging": "npm:*"
-    vite: "npm:^8.0.0"
-    vitest: "npm:^5.1.2"
-  languageName: unknown
-  linkType: soft
-
-"@whitelotus/lib-sys-runtime@workspace:lib/system/runtime":
-  version: 0.0.0-use.local
-  resolution: "@whitelotus/lib-sys-runtime@workspace:lib/system/runtime"
-  dependencies:
-    "@vitest/coverage-v8": "npm:^5.1.2"
-    "@whitelotus/lib-core-logging": "npm:*"
-    "@whitelotus/lib-sys-app": "npm:*"
     vite: "npm:^8.0.0"
     vitest: "npm:^5.1.2"
   languageName: unknown
