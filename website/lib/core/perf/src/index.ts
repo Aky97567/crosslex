@@ -1,1 +1,0 @@
-export { withDuration } from './withDuration';
