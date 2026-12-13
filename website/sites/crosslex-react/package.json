@@ -26,12 +26,12 @@
     "@types/react": "18.3.5",
     "@types/react-dom": "18.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "@vitest/coverage-v8": "^5.0.3",
+    "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^27.0.0",
     "tailwindcss": "^4",
     "typescript": "5.5.4",
     "vite": "^8.0.0",
     "vite-plugin-pwa": "^2.0.0",
-    "vitest": "^5.0.3"
+    "vitest": "^5.1.2"
   }
 }
