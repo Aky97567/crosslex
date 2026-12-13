@@ -77,7 +77,7 @@ The project is organized into several workspaces:
 
 ## Prerequisites
 
-- Node.js (version compatible with Next.js 14)
+- Node.js 20.11 or newer (the Vite config uses `import.meta.dirname`)
 - Yarn (version 4.5.1)
 
 ## Setup
@@ -94,7 +94,6 @@ To run the project in development mode, run one of the following from `website/`
 
 ```
 yarn dev:crosslex-react  # Main app (Vite React SPA)
-yarn dev:crosslex-next   # Next.js app (legacy)
 ```
 
 ## Available Scripts
@@ -102,7 +101,6 @@ yarn dev:crosslex-next   # Next.js app (legacy)
 All commands run from `website/`.
 
 - `yarn dev:crosslex-react`: Run the main app (Vite React SPA) in development mode
-- `yarn dev:crosslex-next`: Run the Next.js app (legacy) in development mode
 - `yarn dev:storybook-react`: Start the React/Vite Storybook (port 6007)
 - `yarn build:storybook-react`: Build the React/Vite Storybook (deployed to GitHub Pages under `/storybook`)
 
@@ -117,10 +115,10 @@ Locally: `yarn dev:storybook-react` (port 6007).
 
 ## Tech Stack
 
-- Vite 5 + React 18 (main app)
-- Next.js 14 (legacy)
+- Vite 8 + React 18 (main app)
+- NestJS 11 + GraphQL + Prisma 7 (API)
 - TypeScript
-- Tailwind CSS
+- Tailwind CSS v4 (CSS-first)
 
 ## Development Tools
 

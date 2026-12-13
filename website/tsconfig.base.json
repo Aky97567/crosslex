@@ -17,15 +17,12 @@
     "paths": {
       "@/*": ["./*"],
       "@whitelotus/back-api-crosslex": ["backend/api/crosslex/src"],
-      "@whitelotus/back-runtime-crosslex": ["backend/runtime/crosslex/src"],
       "@whitelotus/common-crosslex-view": ["common/crosslex/view/src"],
       "@whitelotus/front-entities": ["frontend/entities/src"],
       "@whitelotus/front-features": ["frontend/features/src"],
-      "@whitelotus/front-pages-next": ["frontend/pages-next/src"],
       "@whitelotus/front-pages-react": ["frontend/pages-react/src"],
       "@whitelotus/front-shared": ["frontend/shared/src"],
       "@whitelotus/front-widgets": ["frontend/widgets/src"],
-      "@whitelotus/lib-ext-next": ["lib/external/next/src"],
       "@whitelotus/mock-test": ["mock/data/src"]
     },
     "resolveJsonModule": true,
