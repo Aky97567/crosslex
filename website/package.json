@@ -37,12 +37,6 @@
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@chromatic-com/storybook": "1.4.0",
-    "@storybook/addon-controls": "7.6.10",
-    "@storybook/addon-essentials": "7.6.10",
-    "@storybook/addon-interactions": "7.6.10",
-    "@storybook/addon-links": "7.6.10",
-    "@storybook/testing-library": "0.2.2",
     "@types/eslint": "8.56.12",
     "@types/node": "^22",
     "@types/react": "^18.3.5",
@@ -52,14 +46,12 @@
     "eslint": "^9.9.1",
     "eslint-plugin-react-hooks": "^5",
     "eslint-plugin-react-refresh": "^0.5.8",
-    "eslint-plugin-storybook": "^0.8.0",
     "lint-staged": "^15",
     "oxlint": "^1.97.0",
     "oxlint-tailwindcss": "^1.17.3",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "prisma": "^5.1.1",
-    "storybook": "7.6.10",
     "typescript": "^5.5.4"
   }
 }

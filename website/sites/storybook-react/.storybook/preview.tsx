@@ -1,8 +1,10 @@
 import './tailwind.css';
 import { useEffect } from 'react';
 
+// Storybook 9 removed actions.argTypesRegex — on* props are no longer
+// auto-wired to spies. Stories that want an action logged pass fn() from
+// 'storybook/test' in their own args instead.
 export const parameters = {
-  actions: { argTypesRegex: '^on[A-Z].*' },
   controls: {
     matchers: {
       color: /(background|color)$/i,
@@ -58,3 +60,7 @@ export const decorators = [
     return <Story />;
   },
 ];
+
+// Replaces main.ts's docs.autodocs, removed in Storybook 8: the tag applied
+// globally here gives every story a generated docs page, as before.
+export const tags = ['autodocs'];
