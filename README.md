@@ -108,11 +108,12 @@ All commands run from `website/`.
 
 ## Component Storybook
 
-You can view the current state of the components in our Storybook, which is statically deployed on GitHub Pages:
+The component library is published alongside the app, at
+**[crosslex.app/storybook](https://crosslex.app/storybook/)** — 128 stories
+covering the shared UI primitives, domain entities and widgets. It is rebuilt
+and redeployed by `publish.yml` on every push to `main`.
 
-[Crosslex Storybook](https://aky97567.github.io/crosslex/storybook/)
-
-This Storybook provides a live demonstration of our components, making it easier for developers to understand and work with the UI elements of the project.
+Locally: `yarn dev:storybook-react` (port 6007).
 
 ## Tech Stack
 
