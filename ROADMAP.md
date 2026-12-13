@@ -54,7 +54,6 @@ Work explicitly postponed, with a reason. Full reasoning lives at the linked sou
 - **Frontend auth integration** (login/signup UI) — see `backend/api/crosslex/DECISIONS.md` ("Product scope")
 - **Word content full DB migration** (off static `mock/data/`) — see `backend/api/crosslex/DECISIONS.md` ("Product scope")
 - **Video player for `WordShowcase`** — `frontend/entities/src/UI/WordShowcase/WordShowcase.tsx:30` (`TODO: add video player`); also still noted in `PRODUCT.md` ("Word Content Schema" → `wordShowcase`); no urgency, left there deliberately for now
-- **Custom error type for guard utility** — `lib/core/types/src/guard.ts:5` (`@todo: implement a custom error type here (or even passed in as part of the options)`); minor internal ergonomics improvement only, no urgency
 
 ## Open decisions
 Design questions with no answer yet — need a decision before the related work can start.

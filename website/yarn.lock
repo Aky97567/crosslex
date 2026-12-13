@@ -9636,17 +9636,6 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@whitelotus/lib-core-types@workspace:lib/core/types":
-  version: 0.0.0-use.local
-  resolution: "@whitelotus/lib-core-types@workspace:lib/core/types"
-  dependencies:
-    "@vitest/coverage-v8": "npm:^5.0.3"
-    jsonschema: "npm:1.4.1"
-    vite: "npm:^8.0.0"
-    vitest: "npm:^5.0.3"
-  languageName: unknown
-  linkType: soft
-
 "@whitelotus/lib-sys-app@npm:*, @whitelotus/lib-sys-app@workspace:lib/system/app":
   version: 0.0.0-use.local
   resolution: "@whitelotus/lib-sys-app@workspace:lib/system/app"
@@ -15507,13 +15496,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jsonschema@npm:1.4.1":
-  version: 1.4.1
-  resolution: "jsonschema@npm:1.4.1"
-  checksum: 10c0/c3422d3fc7d33ff7234a806ffa909bb6fb5d1cd664bea229c64a1785dc04cbccd5fc76cf547c6ab6dd7881dbcaf3540a6a9f925a5956c61a9cd3e23a3c1796ef
-  languageName: node
-  linkType: hard
-
 "jsonwebtoken@npm:9.0.3, jsonwebtoken@npm:^9.0.0":
   version: 9.0.3
   resolution: "jsonwebtoken@npm:9.0.3"
@@ -19000,7 +18982,6 @@ __metadata:
     eslint-plugin-react-hooks: "npm:^4.6.2"
     eslint-plugin-react-refresh: "npm:^0.4.11"
     eslint-plugin-storybook: "npm:^0.8.0"
-    jsonschema: "npm:1.4.1"
     lint-staged: "npm:^15"
     oxlint: "npm:^1.97.0"
     oxlint-tailwindcss: "npm:^1.17.3"
