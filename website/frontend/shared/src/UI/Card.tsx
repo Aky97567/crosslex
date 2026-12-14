@@ -29,6 +29,7 @@ const Card: FC<CardProps> = ({
           {needClose && (
             <button
               onClick={onClose}
+              aria-label="Close"
               className="text-text hover:text-brand focus:outline-hidden"
             >
               <svg
