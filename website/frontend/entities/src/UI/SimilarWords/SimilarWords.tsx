@@ -105,7 +105,10 @@ export const SimilarWords: React.FC<SimilarWordsProps> = ({
       <div className="mb-10 flex justify-center">
         <table>
           <tbody>
-            {similarWords
+            {/* Copy before sorting: Array.prototype.sort mutates, and this
+                array is a prop — sorting it in place silently reorders
+                whatever the parent holds. */}
+            {[...similarWords]
               .sort((a, b) => b.similarityScore - a.similarityScore)
               .map((similarWord, index) => (
                 <tr key={index} className="mb-10 text-md md:text-lg">
