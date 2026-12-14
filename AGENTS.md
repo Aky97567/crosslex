@@ -30,7 +30,7 @@ yarn format              # Prettier --write
 yarn format:check        # Prettier --check — CI runs this and fails on drift
 
 # Tailwind class linting (from website/)
-yarn lint:tw             # oxlint-tailwindcss — CI runs this; errors fail the build
+yarn lint:tw             # oxlint-tailwindcss — CI runs this; errors AND a 27th warning fail the build
 
 
 # Linting (from website/, covers the whole workspace)
@@ -132,7 +132,15 @@ CI. Two things to know about its configuration:
 - `no-unknown-classes` and `no-hardcoded-colors` are **`warn`** — there are 26
   known pre-existing violations, listed as a burn-down in
   `2026-12-13-oxlint-tailwindcss.md`. Every other rule is **`error`** and
-  currently at zero, so CI fails on any new one. Do not add to the warnings.
+  currently at zero, so CI fails on any new one.
+- **A 27th warning fails the build.** `lint:tw` carries
+  `--max-warnings 26`, so the known violations pass but any *net-new* dead
+  class or hardcoded colour breaks CI. That is the gate: adding to the
+  warnings is not possible without also lowering the budget, which is the
+  wrong direction. **When you burn one down, lower the number** — the budget
+  only ratchets tighter. Flip `no-unknown-classes` to `error` and drop the
+  flag once it reaches zero. Caveat: it is a *count*, so removing one dead
+  class and adding another nets out — review still matters.
 - `enforce-sort-order` is **off** on purpose: `prettier-plugin-tailwindcss`
   already sorts classes on every commit, and one owner per concern avoids two
   tools fighting. If you run `oxlint --fix`, run `yarn format` after it — its
@@ -142,9 +150,21 @@ For a genuinely non-Tailwind class (a `querySelector` hook, say), annotate the
 line with `// oxlint-disable-next-line tailwindcss/<rule>` and say why —
 see `TabbedCarousel.tsx` for the pattern.
 
+**Agents get told immediately.** `.claude/settings.json` registers a
+`PostToolUse` hook on `Edit|Write` that runs `oxlint` and `eslint` on the file
+just written and feeds any finding straight back, so a dead class surfaces in
+the same turn it was typed rather than at commit. It only inspects
+`.ts`/`.tsx` under `website/` and is silent otherwise. This covers Claude Code
+sessions only — the pre-commit hook and CI are what cover everyone else, so
+all three layers matter.
+
 **IMPORTANT — custom Tailwind scale**: This project *replaces* (not extends) almost every default Tailwind scale, so stock utilities like `mb-6`, `gap-8` or `text-base` compile to **no CSS at all** and fail silently. Before using any utility class, read `config/tailwind/theme.css` to check the actual values. Each replaced scale is cleared with `--<namespace>-*: initial` before redefinition, so anything absent from that file does not exist. Key overrides:
 - `--text-*` (fontSize): `text-sm` = 1rem (16px), `text-md` = 1.555rem (~25px), `text-lg` = 2.111rem (~34px) — these are NOT standard Tailwind sizes
-- `--spacing-*`: 5=2px, 10=4px, 15=6px, 20=8px, 30=12px, 40=16px, 50=24px, 60=32px — unitless numbers, not rems
+- `--spacing-*`: 0, 5=2px, 10=4px, 15=6px, 20=8px, 30=12px, 40=16px,
+  50=24px, 60=32px, 70=40px, 80=48px, 90=64px, 100=72px, 110=96px,
+  120=112px, 130=128px, 140=144px, 150=160px — unitless numbers, not rems.
+  (This list previously stopped at 60, which made the larger steps look
+  nonexistent.)
 - `--breakpoint-*` (screens): sm=375px, md=768px, lg=992px, xl=1280px
 
 ## CI

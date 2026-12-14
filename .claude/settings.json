@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r \".tool_response.filePath // .tool_input.file_path // empty\" | { read -r f || exit 0; case \"$f\" in *.ts|*.tsx) ;; *) exit 0 ;; esac; case \"$f\" in */website/*) ;; *) exit 0 ;; esac; root=\"${f%%/website/*}/website\"; cd \"$root\" || exit 0; out=$( { npx --no-install oxlint --config .oxlintrc.json \"$f\"; npx --no-install eslint \"$f\"; } 2>&1 | grep -vE \"^$|Found [0-9]+ warning\" ); [ -n \"$out\" ] && { printf \"%s\\n\" \"$out\" >&2; exit 2; }; exit 0; }",
+            "timeout": 60,
+            "statusMessage": "Linting edited file..."
+          }
+        ]
+      }
+    ]
+  }
+}

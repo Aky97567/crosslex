@@ -26,7 +26,7 @@
     "dev:storybook-react": "cd sites/storybook-react && yarn run start",
     "prepare": "cd .. && git config --local core.hooksPath .githooks && git config --local blame.ignoreRevsFile .git-blame-ignore-revs || true",
     "lint:js": "eslint \"{frontend,common,sites,lib,backend,mock}/**/src/**/*.{ts,tsx}\"",
-    "lint:tw": "oxlint --config .oxlintrc.json .",
+    "lint:tw": "oxlint --config .oxlintrc.json --max-warnings 26 .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "yarn workspaces foreach --worktree --parallel --exclude . run test",
