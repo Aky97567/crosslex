@@ -152,6 +152,22 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           directory: website
+          # Without this the action globs `website/**/lcov.info` (and clover /
+          # cobertura / istanbul / jacoco) with NO node_modules exclusion, and
+          # `tsconfig-paths-webpack-plugin` — a transitive dep of @nestjs/cli —
+          # ships its own coverage reports in THREE formats describing the same
+          # four files. All three were parsed and summed, so a dependency's
+          # test coverage counted toward this project's, three times over:
+          # 487 phantom statements and 354 phantom hits, overstating project
+          # coverage by about 7 points (41.31% real, 48.31% reported).
+          #
+          # The value needs the globs. `exclude` is applied as
+          # `!${path.join(directory, e)}`, so a bare `node_modules` becomes
+          # `!website/node_modules`, which matches the directory and not the
+          # files beneath it. Both patterns are listed because workspaces have
+          # their own nested node_modules (119 of them) — only the hoisted copy
+          # ships reports today, but a future dependency need not.
+          exclude: node_modules/**,**/node_modules/**
           enable-tests: false
           post-pr-comment: true
           fail-ci-if-error: false
