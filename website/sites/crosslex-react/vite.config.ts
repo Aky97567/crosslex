@@ -73,7 +73,10 @@ export default defineConfig({
         // and for curl (neither goes through a worker), which is what makes
         // it easy to miss. Any future non-SPA path under this domain needs
         // adding here too.
-        navigateFallbackDenylist: [/^\/storybook\//],
+        // Every non-SPA path served from this domain has to be listed
+        // here, or the service worker answers its navigation with the app
+        // shell. /storybook was the first; privacy.html is the second.
+        navigateFallbackDenylist: [/^\/storybook\//, /^\/privacy\.html$/],
       },
     }),
   ],

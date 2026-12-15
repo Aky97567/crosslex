@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# The Storybook build is published under /storybook for development
+# reference, not as app content — it carries no learner-facing information
+# and would only dilute what a crawler indexes.
+Disallow: /storybook/
+
+Sitemap: https://crosslex.app/sitemap.xml
