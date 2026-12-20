@@ -31,6 +31,13 @@ jobs:
         run: cd website && yarn build:crosslex-react
         env:
           VITE_BASE: /
+          # A repository VARIABLE, not a secret: the beacon token is served in
+          # the page HTML, so it is public by construction and marking it
+          # secret would only make CI logs harder to read. If the variable is
+          # unset the Vite plugin injects nothing and the site simply ships
+          # without analytics — no broken script, no build failure. Set it at
+          # Settings → Secrets and variables → Actions → Variables.
+          VITE_CF_BEACON_TOKEN: ${{ vars.CF_BEACON_TOKEN }}
 
       - name: Build Storybook 🏗️
         run: cd website && yarn build:storybook-react

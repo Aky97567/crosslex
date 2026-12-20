@@ -193,6 +193,12 @@ Detailed guides live in `docs/` — read the relevant one **before** touching th
 - **Word content** (`mock/data/src/learnPage/`, themes, A2/B1 guidelines, trennbar rules): read `docs/word-content.md` before adding or editing any word data.
 - **Session loop** (`frontend/features/src/Session/`, the Session* widgets): read `docs/session-loop.md` before changing scheduling, exercises, or their storage. Invariant: the `crosslex:exercise_log` localStorage entry is **append-only** — never mutate or rewrite existing events.
 - **Alpha announcement widget** (`frontend/widgets/src/Crosslex/AlphaAnnouncement/`): read `docs/alpha-announcement.md`.
+- **Analytics** (the Cloudflare beacon, `public/privacy.html`, cookie-banner
+  and Impressum implications): read `docs/analytics.md` before adding any
+  tracking, event or third-party script. Key invariant: **nothing about a
+  user's learning leaves their device**, and nothing analytics-related may
+  write to the device — doing so would require a real consent banner where
+  today there is correctly none.
 
 ## Release Rule — Changelog Before Merge
 

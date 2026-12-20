@@ -6,11 +6,49 @@ import { VitePWA } from 'vite-plugin-pwa';
 
 const base = process.env.VITE_BASE ?? '/';
 
+// Cloudflare Web Analytics. Injected only when the token is set, so local dev
+// and any preview build send no beacon at all and stay free of third-party
+// requests — the token is supplied by CI, not committed. If it is unset the
+// plugin contributes nothing, which is why this is a conditional injection
+// rather than a `%VITE_%` placeholder in index.html: an unsubstituted
+// placeholder would ship a script tag with a broken token.
+//
+// Chosen over a self-hosted or paid tool because it is free with no usage cap,
+// sets no cookie and writes nothing to the device (so it triggers no TDDDG
+// § 25 consent requirement), and above all because the exit cost is one line —
+// see docs/analytics.md.
+const cfBeaconToken = process.env.VITE_CF_BEACON_TOKEN;
+
+const cloudflareWebAnalytics = () => ({
+  name: 'cloudflare-web-analytics',
+  transformIndexHtml: () =>
+    cfBeaconToken
+      ? [
+          {
+            tag: 'script',
+            attrs: {
+              // `type="module"`, not `defer`, because that is the form
+              // Cloudflare's own dashboard snippet currently hands out.
+              // Modules are deferred by default, so the loading behaviour is
+              // the same — but the beacon is served as a module, and matching
+              // the vendor's documented tag is safer than relying on it
+              // staying classic-script compatible.
+              type: 'module',
+              src: 'https://static.cloudflareinsights.com/beacon.min.js',
+              'data-cf-beacon': JSON.stringify({ token: cfBeaconToken }),
+            },
+            injectTo: 'body' as const,
+          },
+        ]
+      : [],
+});
+
 export default defineConfig({
   base,
   plugins: [
     react(),
     tailwindcss(),
+    cloudflareWebAnalytics(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'icons/*.png'],

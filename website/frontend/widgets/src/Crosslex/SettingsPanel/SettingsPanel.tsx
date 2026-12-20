@@ -55,6 +55,19 @@ const SettingsPanel: React.FC<Props> = ({ isOpen, onClose }) => (
         <StorageSection />
         <Divider />
         <KnownWordsSection />
+        <Divider />
+        {/* The privacy notice lived at /privacy.html with nothing linking to
+            it, so the only way to reach it was to type the URL. That matters
+            now that visits are counted: a disclosure nobody can find does not
+            disclose anything. Plain anchor rather than a router link because
+            the page is a static file outside the SPA — see the service
+            worker's navigateFallbackDenylist in vite.config.ts. */}
+        <a
+          href="/privacy.html"
+          className="block text-sm text-brand underline opacity-70"
+        >
+          Privacy notice
+        </a>
       </div>
     </div>
   </>
