@@ -11,5 +11,5 @@
     "useDefineForClassFields": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["src", "server", "vite.config.ts"]
+  "include": ["src", "server"]
 }
