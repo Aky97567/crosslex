@@ -154,7 +154,7 @@ const CrosslexStorageProvider: React.FC<Props> = ({ adapter, children }) => {
 
       refresh: () => setSnapshot(adapter.read()),
     }),
-    [snapshot, practicedToday, metricsSummary, wordMetrics],
+    [adapter, snapshot, practicedToday, metricsSummary, wordMetrics],
   );
 
   return (
