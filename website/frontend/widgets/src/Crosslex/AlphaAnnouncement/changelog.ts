@@ -3,9 +3,25 @@ export type ChangelogEntry = {
   returningUser: { heading: string; body: string; changes: string[] };
 };
 
-export const CURRENT_BUILD_ID = 'alpha-2026-12-13-class-linting';
+export const CURRENT_BUILD_ID = 'alpha-2026-12-20-visit-counting';
 
 export const CHANGELOG: Record<string, ChangelogEntry> = {
+  'alpha-2026-12-20-visit-counting': {
+    newUser: {
+      heading: "You're testing Crosslex Alpha",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
+      cta: "Let's go →",
+    },
+    returningUser: {
+      heading: "You're back — something's new",
+      body: 'One change worth telling you about, because it affects privacy rather than how the app works.',
+      changes: [
+        'Crosslex now counts page visits, so it is possible to tell whether anyone is actually using it. No cookies, nothing stored on your device, and no identifier — which is why there is still no cookie banner',
+        'Nothing about your learning is included: not the words you studied, how you answered, your level, your streak or your settings. That all still stays on your device and goes nowhere',
+        'The full privacy notice is now reachable from Settings, instead of only by typing the URL',
+      ],
+    },
+  },
   'alpha-2026-12-13-class-linting': {
     newUser: {
       heading: "You're testing Crosslex Alpha",

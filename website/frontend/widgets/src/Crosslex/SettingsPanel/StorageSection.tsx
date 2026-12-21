@@ -38,7 +38,8 @@ export const StorageSection: React.FC = () => {
         <span className="text-text tabular-nums">{formatBytes(total)}</span>
       </div>
       <p className="mt-10 text-sm text-text opacity-60">
-        All data is stored locally in your browser and never sent to a server.
+        Everything listed here is stored locally in your browser and never sent
+        to a server.
       </p>
     </div>
   );
