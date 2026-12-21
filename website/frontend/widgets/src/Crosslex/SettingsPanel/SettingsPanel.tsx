@@ -62,12 +62,14 @@ const SettingsPanel: React.FC<Props> = ({ isOpen, onClose }) => (
             disclose anything. Plain anchor rather than a router link because
             the page is a static file outside the SPA — see the service
             worker's navigateFallbackDenylist in vite.config.ts. */}
-        <a
-          href="/privacy.html"
-          className="block text-sm text-brand underline opacity-70"
-        >
-          Privacy notice
-        </a>
+        <div className="flex gap-20 text-sm opacity-70">
+          <a href="/privacy.html" className="text-brand underline">
+            Privacy notice
+          </a>
+          <a href="/impressum.html" className="text-brand underline">
+            Impressum
+          </a>
+        </div>
       </div>
     </div>
   </>
