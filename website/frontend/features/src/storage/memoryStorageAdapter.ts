@@ -8,7 +8,10 @@ import type {
 } from '../Session/sessionStorage';
 import type { StoragePort, StorageSnapshot } from './storagePort';
 
-const DEFAULT_SNAPSHOT: StorageSnapshot = {
+// A factory, not a constant: a shared object would hand every adapter the
+// same exerciseLog/wordsSeen/knownWords references, so one adapter mutating
+// them would change the defaults for every adapter created afterwards.
+const defaultSnapshot = (): StorageSnapshot => ({
   exerciseLog: [],
   wordsSeen: {},
   streak: null,
@@ -23,17 +26,26 @@ const DEFAULT_SNAPSHOT: StorageSnapshot = {
   hardcoreMode: false,
   mobileFullView: false,
   knownWordConfirmed: false,
-};
+});
 
 export class MemoryStorageAdapter implements StoragePort {
   private snapshot: StorageSnapshot;
 
   constructor(initial: Partial<StorageSnapshot> = {}) {
-    this.snapshot = { ...DEFAULT_SNAPSHOT, ...initial };
+    this.snapshot = { ...defaultSnapshot(), ...initial };
   }
 
+  // Copies the mutable containers, not just the top level: components hold
+  // this object as React state, and a consumer mutating a nested array would
+  // otherwise change stored state invisibly and without a re-render.
   read(): StorageSnapshot {
-    return { ...this.snapshot };
+    return {
+      ...this.snapshot,
+      exerciseLog: [...this.snapshot.exerciseLog],
+      wordsSeen: { ...this.snapshot.wordsSeen },
+      knownWords: [...this.snapshot.knownWords],
+      streak: this.snapshot.streak ? { ...this.snapshot.streak } : null,
+    };
   }
 
   // Mirrors sessionStorage.ts's writeActiveLevel: changing level also
