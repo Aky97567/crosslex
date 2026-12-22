@@ -3321,13 +3321,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nestjs/passport@npm:^11.0.5":
-  version: 11.0.5
-  resolution: "@nestjs/passport@npm:11.0.5"
+"@nestjs/passport@npm:^12.0.2":
+  version: 12.0.2
+  resolution: "@nestjs/passport@npm:12.0.2"
   peerDependencies:
-    "@nestjs/common": ^10.0.0 || ^11.0.0
+    "@nestjs/common": ^11.0.0 || ^12.0.0
     passport: ^0.5.0 || ^0.6.0 || ^0.7.0
-  checksum: 10c0/24175f6791abf02b70c3c0705ce56fefd3981fdece0da7e58325f790ce71aa6932b31a87a2ceaa52b6d9d8edab3a7c049f6081e4b4d59bcdfcaa00383b64ae02
+  checksum: 10c0/dd5a88df4cfb2bcbf846d0dde386dc767523a311e336966bc0bc43d9584c48d518dbc8419d132d360cc2b6db7946c170b8724eec8768d6c1b3780cf823559ed7
   languageName: node
   linkType: hard
 
@@ -6511,7 +6511,7 @@ __metadata:
     "@nestjs/core": "npm:^11.1.0"
     "@nestjs/graphql": "npm:^13.1.0"
     "@nestjs/jwt": "npm:^11.0.2"
-    "@nestjs/passport": "npm:^11.0.5"
+    "@nestjs/passport": "npm:^12.0.2"
     "@nestjs/platform-express": "npm:^11.1.0"
     "@nestjs/schematics": "npm:^11.1.0"
     "@nestjs/testing": "npm:^11.1.0"
