@@ -44,7 +44,7 @@
     "@typescript-eslint/eslint-plugin": "^8",
     "@typescript-eslint/parser": "^8",
     "eslint": "^9.9.1",
-    "eslint-plugin-react-hooks": "^5",
+    "eslint-plugin-react-hooks": "^7",
     "eslint-plugin-react-refresh": "^0.5.8",
     "lint-staged": "^15",
     "oxlint": "^1.97.0",
