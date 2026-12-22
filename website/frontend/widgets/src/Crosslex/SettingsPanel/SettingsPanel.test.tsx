@@ -59,6 +59,16 @@ describe('every section is mounted', () => {
 
     expect(link.getAttribute('href')).toBe('/privacy.html');
   });
+
+  it('links to the Impressum', () => {
+    // Same reasoning, and it is a legal requirement under DDG §5 that it be
+    // reachable — an Impressum nobody can find does not discharge the duty.
+    renderPanel(true);
+
+    const link = screen.getByRole('link', { name: 'Impressum' });
+
+    expect(link.getAttribute('href')).toBe('/impressum.html');
+  });
 });
 
 describe('open and closed', () => {
