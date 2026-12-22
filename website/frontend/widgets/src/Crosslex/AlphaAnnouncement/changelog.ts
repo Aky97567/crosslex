@@ -3,9 +3,24 @@ export type ChangelogEntry = {
   returningUser: { heading: string; body: string; changes: string[] };
 };
 
-export const CURRENT_BUILD_ID = 'alpha-2026-12-20-visit-counting';
+export const CURRENT_BUILD_ID = 'alpha-2026-12-21-legal-pages';
 
 export const CHANGELOG: Record<string, ChangelogEntry> = {
+  'alpha-2026-12-21-legal-pages': {
+    newUser: {
+      heading: "You're testing Crosslex Alpha",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
+      cta: "Let's go →",
+    },
+    returningUser: {
+      heading: "You're back — something's new",
+      body: 'Housekeeping rather than features: you can now see who runs this and what your rights are.',
+      changes: [
+        'There is now an Impressum naming who operates Crosslex, reachable from Settings',
+        'The privacy notice says who the controller is, how long anything is kept, what your rights under the GDPR are, and which authority to complain to — it was honest before, but incomplete',
+      ],
+    },
+  },
   'alpha-2026-12-20-visit-counting': {
     newUser: {
       heading: "You're testing Crosslex Alpha",

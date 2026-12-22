@@ -70,6 +70,10 @@
         color: var(--muted);
         margin-top: 0;
       }
+      .small {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
       ul {
         padding-left: 1.2rem;
       }
@@ -85,7 +89,7 @@
   <body>
     <main>
       <h1>Privacy</h1>
-      <p class="lede">Last updated 20 December 2026</p>
+      <p class="lede">Last updated 21 December 2026</p>
 
       <p>
         Crosslex keeps everything it knows about you in your own browser. No
@@ -93,6 +97,23 @@
         can see your progress. Visits to the site are counted in aggregate so
         the operator knows roughly how many people use it; that count carries
         nothing about you or what you did, and is described below.
+      </p>
+
+      <h2>Who is responsible</h2>
+      <p>
+        The controller for the processing described here, in the sense of Art.
+        4(7) GDPR, is:
+      </p>
+      <p>
+        Akshay Choudhry<br />
+        Pfarrfeldstr. 5<br />
+        96050 Bamberg, Germany<br />
+        <a href="mailto:aky97567@gmail.com">aky97567@gmail.com</a>
+      </p>
+      <p class="small">
+        Full provider details are in the
+        <a href="/impressum.html">Impressum</a>. No data protection officer is
+        appointed; the thresholds in Art. 37 GDPR and § 38 BDSG are not met.
       </p>
 
       <h2>What is stored, and where</h2>
@@ -199,6 +220,57 @@
         browser. Either removes everything above, permanently and immediately.
       </p>
 
+      <h2>How long any of it is kept</h2>
+      <ul>
+        <li>
+          <strong>On your device:</strong> until you delete it. Nothing expires
+          on its own, because nothing is on a server waiting to be cleaned up —
+          see "Deleting your data" above.
+        </li>
+        <li>
+          <strong>Visit counts:</strong> retained by Cloudflare under its own
+          schedule for its Web Analytics product. Because the counts carry no
+          identifier, they cannot be traced back to you or deleted individually.
+        </li>
+        <li>
+          <strong>Server logs:</strong> GitHub retains request logs under
+          GitHub's own policy, linked above. The operator never sees them.
+        </li>
+      </ul>
+
+      <h2>Your rights</h2>
+      <p>Under the GDPR you may at any time:</p>
+      <ul>
+        <li>ask what is held about you and get a copy (Art. 15)</li>
+        <li>have inaccurate data corrected (Art. 16)</li>
+        <li>have data erased (Art. 17)</li>
+        <li>have processing restricted (Art. 18)</li>
+        <li>receive your data in a portable form (Art. 20)</li>
+        <li>
+          <strong>object to processing based on legitimate interest</strong>,
+          which here means the visit counting (Art. 21)
+        </li>
+      </ul>
+      <p>
+        An honest note on what those are worth here. Your learning data never
+        reaches the operator, so there is nothing to disclose, correct, export
+        or erase on request — you already hold all of it, and Settings deletes
+        it outright. The visit counts carry no identifier, so they cannot be
+        linked to you in order to act on a request either. The most effective
+        way to exercise the objection right is simply to block the counting
+        script, which any tracker blocker does and which changes nothing about
+        how the app works.
+      </p>
+      <p>
+        To raise any of this, write to the address above. You also have the
+        right to complain to a supervisory authority (Art. 77). The competent
+        one here is the
+        <a href="https://www.lda.bayern.de/" rel="noreferrer"
+          >Bayerisches Landesamt für Datenschutzaufsicht (BayLDA)</a
+        >, Promenade 18, 91522 Ansbach — though you may approach the authority
+        where you live or work instead.
+      </p>
+
       <h2>If accounts are added later</h2>
       <p>
         Crosslex is in alpha and has no accounts today. If optional sign-in is
@@ -207,7 +279,10 @@
       </p>
 
       <footer>
-        <p><a href="/">← Back to Crosslex</a></p>
+        <p>
+          <a href="/">← Back to Crosslex</a> &nbsp;·&nbsp;
+          <a href="/impressum.html">Impressum</a>
+        </p>
       </footer>
     </main>
   </body>
