@@ -46,7 +46,10 @@ const SessionComplete: React.FC<Props> = ({
           <p>
             Accuracy: <span className="font-bold">{accuracy}%</span>
           </p>
-          {streakCount && streakCount > 0 && (
+          {/* (streakCount ?? 0) rather than `streakCount &&`: a streakCount of
+              0 makes the guard evaluate to the number 0, which React renders
+              as a stray "0" on the page rather than rendering nothing. */}
+          {(streakCount ?? 0) > 0 && (
             <p>
               Streak:{' '}
               <span className="font-bold">
