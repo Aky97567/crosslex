@@ -15,7 +15,7 @@
     "@whitelotus/common-crosslex-view": "*",
     "@whitelotus/front-features": "*",
     "@whitelotus/front-shared": "*",
-    "react": "18.3.1",
+    "react": "19.3.1",
     "react-dom": "18.3.1"
   },
   "devDependencies": {
