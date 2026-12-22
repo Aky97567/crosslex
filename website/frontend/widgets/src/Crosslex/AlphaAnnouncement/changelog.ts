@@ -3,9 +3,24 @@ export type ChangelogEntry = {
   returningUser: { heading: string; body: string; changes: string[] };
 };
 
-export const CURRENT_BUILD_ID = 'alpha-2026-12-21-legal-pages';
+export const CURRENT_BUILD_ID = 'alpha-2026-12-22-settings-fixes';
 
 export const CHANGELOG: Record<string, ChangelogEntry> = {
+  'alpha-2026-12-22-settings-fixes': {
+    newUser: {
+      heading: "You're testing Crosslex Alpha",
+      body: 'Crosslex is a German vocabulary trainer — built for adults navigating real life in Germany. Choose your level, pick a session length and learning pace, and Crosslex will guide you through words and exercises. Your feedback shapes what we build next.',
+      cta: "Let's go →",
+    },
+    returningUser: {
+      heading: "You're back — something's new",
+      body: 'Two display fixes, both found while writing tests for screens that had none.',
+      changes: [
+        'Fix: Settings → Storage usage now names what it is listing. Five of its eight rows showed the raw storage key instead of a label, so you were reading things like "crosslex:words_seen:b1" rather than "Words seen"',
+        'Fix: the session summary no longer prints a stray "0" after your accuracy when there is no streak to report',
+      ],
+    },
+  },
   'alpha-2026-12-21-legal-pages': {
     newUser: {
       heading: "You're testing Crosslex Alpha",

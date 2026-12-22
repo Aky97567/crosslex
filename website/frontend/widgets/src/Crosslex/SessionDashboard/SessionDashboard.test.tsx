@@ -273,3 +273,83 @@ describe('word metrics panel', () => {
     expect(screen.getByText('Start a session')).toBeTruthy();
   });
 });
+
+describe('the learning rate at every breakpoint', () => {
+  // The rate is offered three times over -- a select for tablet, another for
+  // mobile, and SelectableCards for desktop -- each wired separately to
+  // handleRateChange. CSS hides two of the three, but jsdom applies no CSS,
+  // so all three are reachable here and each wiring can be checked.
+  const rateSelects = () =>
+    screen
+      .getAllByRole('combobox')
+      .filter(el =>
+        Array.from(el.querySelectorAll('option')).some(o =>
+          o.textContent?.startsWith('Balanced'),
+        ),
+      );
+
+  it('offers it in two selects and one card group', () => {
+    renderDashboard();
+
+    // The selects label their options "Balanced — subtitle"; only the desktop
+    // cards render the bare label.
+    expect(rateSelects()).toHaveLength(2);
+    expect(screen.getAllByText('Balanced')).toHaveLength(1);
+  });
+
+  it('persists a change made in either select', () => {
+    const { adapter } = renderDashboard();
+
+    rateSelects().forEach((select, i) => {
+      const target = i === 0 ? 'intensive' : 'balanced';
+      fireEvent.change(select, { target: { value: target } });
+      expect(adapter.read().learningRate).toBe(target);
+    });
+  });
+
+  it('persists a change made from the desktop cards', () => {
+    // The cards call handleRateChange directly rather than through a change
+    // event, so this is a separate path from both selects.
+    const { adapter } = renderDashboard();
+
+    const card = screen
+      .getAllByText('Intensive')
+      .map(el => el.closest('button, [role="button"]'))
+      .find((el): el is HTMLElement => el !== null)!;
+    fireEvent.click(card);
+
+    expect(adapter.read().learningRate).toBe('intensive');
+  });
+});
+
+describe('the adjective-grammar filter group', () => {
+  // getThemesForPool only surfaces a theme once at least five words in the
+  // level carry it. A1 has ten irregular-comparison words and A2 eight, but
+  // B1 -- the default the rest of this suite runs at -- has two, so the
+  // optgroup is absent there and present at A1. That threshold is the whole
+  // behaviour: a filter leading to a three-word pool is worse than no filter.
+  const renderAtLevel = (activeLevel: 'a1' | 'b1') => {
+    const adapter: MemoryStorageAdapter = createMemoryAdapter({
+      wordsSeen: {},
+      learningRate: 'balanced',
+      activeLevel,
+    });
+    render(
+      <CrosslexStorageProvider adapter={adapter}>
+        <SessionDashboard onStart={vi.fn()} coachMarksEnabled={false} />
+      </CrosslexStorageProvider>,
+    );
+  };
+
+  it('appears at a level with enough irregular-comparison words', () => {
+    renderAtLevel('a1');
+
+    expect(screen.getByText('Irregular comparison')).toBeTruthy();
+  });
+
+  it('is absent at a level that has too few', () => {
+    renderAtLevel('b1');
+
+    expect(screen.queryByText('Irregular comparison')).toBeNull();
+  });
+});

@@ -11,10 +11,20 @@ const formatBytes = (bytes: number): string => {
 const SHORT_KEY: Record<string, string> = {
   'crosslex:words_seen': 'Words seen',
   'crosslex:exercise_log': 'Exercise log',
+  'crosslex:known_words': 'Known words',
   'crosslex:learning_rate': 'Learning rate',
   'crosslex:session_timeout': 'Session timeout',
+  'crosslex:known_word_confirmed': 'Known-word prompt',
   'crosslex:seen_build': 'Seen build',
+  'crosslex:level': 'Active level',
 };
+
+// readStorageUsage reports the leveled keys with their ':{level}' suffix
+// (crosslex:words_seen:b1), so a direct lookup misses every one of them and
+// the panel falls back to showing the raw storage key. Strip the suffix
+// before looking the label up.
+const labelFor = (key: string): string =>
+  SHORT_KEY[key] ?? SHORT_KEY[key.replace(/:(a1|a2|b1|b2)$/, '')] ?? key;
 
 export const StorageSection: React.FC = () => {
   const usage = readStorageUsage();
@@ -26,9 +36,7 @@ export const StorageSection: React.FC = () => {
       <ul className="space-y-8">
         {usage.map(({ key, bytes }) => (
           <li key={key} className="flex justify-between text-sm">
-            <span className="text-text opacity-70">
-              {SHORT_KEY[key] ?? key}
-            </span>
+            <span className="text-text opacity-70">{labelFor(key)}</span>
             <span className="text-text tabular-nums">{formatBytes(bytes)}</span>
           </li>
         ))}
