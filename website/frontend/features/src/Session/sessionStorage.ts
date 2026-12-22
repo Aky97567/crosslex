@@ -548,8 +548,15 @@ export const readStorageUsage = (): { key: string; bytes: number }[] => {
     'crosslex:seen_build',
     LEVEL_KEY,
   ];
-  return keys.map(key => ({
-    key,
-    bytes: new Blob([localStorage.getItem(key) ?? '']).size,
-  }));
+  // Guarded like every other read in this file. This one is reached from the
+  // settings panel, which the app keeps mounted at all times, so a browser
+  // that refuses a read would otherwise take the whole app down rather than
+  // just this panel. An unreadable key reports zero bytes.
+  return keys.map(key => {
+    let raw: string | null = null;
+    try {
+      raw = localStorage.getItem(key);
+    } catch {}
+    return { key, bytes: new Blob([raw ?? '']).size };
+  });
 };

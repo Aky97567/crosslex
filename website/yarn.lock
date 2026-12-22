@@ -6571,6 +6571,7 @@ __metadata:
   resolution: "@whitelotus/crosslex-react@workspace:sites/crosslex-react"
   dependencies:
     "@tailwindcss/vite": "npm:^4"
+    "@testing-library/react": "npm:^16"
     "@types/react": "npm:18.3.5"
     "@types/react-dom": "npm:18.3.0"
     "@vitejs/plugin-react": "npm:^6.3.1"
@@ -6623,6 +6624,7 @@ __metadata:
   resolution: "@whitelotus/front-pages-react@workspace:frontend/pages-react"
   dependencies:
     "@storybook/react": "npm:10.6.10"
+    "@testing-library/react": "npm:^16"
     "@vitest/coverage-v8": "npm:^5.1.2"
     "@whitelotus/common-crosslex-view": "npm:*"
     "@whitelotus/front-widgets": "npm:*"
