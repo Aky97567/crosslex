@@ -13,7 +13,7 @@
     "@whitelotus/front-shared": "*",
     "@whitelotus/front-widgets": "*",
     "@whitelotus/mock-test": "*",
-    "react": "18.3.1",
+    "react": "19.3.1",
     "react-dom": "18.3.1",
     "tailwindcss": "^4"
   },
@@ -23,7 +23,7 @@
     "@storybook/react": "10.6.10",
     "@storybook/react-vite": "10.6.10",
     "@tailwindcss/vite": "^4",
-    "@types/react": "18.3.5",
+    "@types/react": "19.3.4",
     "@types/react-dom": "18.3.0",
     "@vitejs/plugin-react": "^4.3.0",
     "storybook": "10.6.10",

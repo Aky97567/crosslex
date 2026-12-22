@@ -33,13 +33,13 @@
     "test:ci": "yarn workspaces foreach --worktree --parallel --exclude . run test:ci"
   },
   "dependencies": {
-    "react": "^18.3.1",
+    "react": "^19.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@types/eslint": "8.56.12",
     "@types/node": "^22",
-    "@types/react": "^18.3.5",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^18.3.0",
     "@typescript-eslint/eslint-plugin": "^8",
     "@typescript-eslint/parser": "^8",
