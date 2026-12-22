@@ -195,7 +195,10 @@ Detailed guides live in `docs/` — read the relevant one **before** touching th
 - **Alpha announcement widget** (`frontend/widgets/src/Crosslex/AlphaAnnouncement/`): read `docs/alpha-announcement.md`.
 - **Analytics** (the Cloudflare beacon, `public/privacy.html`, cookie-banner
   and Impressum implications): read `docs/analytics.md` before adding any
-  tracking, event or third-party script. Key invariant: **nothing about a
+  tracking, event or third-party script. Any new third-party script, network
+  request or stored field also obliges an update to
+  `docs/art-30-processing-record.md` — the Art. 30 record is wrong the moment
+  the code changes, not when a year passes. Key invariant: **nothing about a
   user's learning leaves their device**, and nothing analytics-related may
   write to the device — doing so would require a real consent banner where
   today there is correctly none.
