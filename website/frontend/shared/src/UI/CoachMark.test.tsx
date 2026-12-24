@@ -1,4 +1,10 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { CoachMark } from './CoachMark';
@@ -57,5 +63,66 @@ describe('CoachMark', () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+});
+
+describe('pausing on hover', () => {
+  // The ring is a countdown to auto-dismissal. Hovering is the learner
+  // reading it, so the countdown holds rather than pulling the tip away
+  // mid-sentence, and resumes with the time that was left.
+  it('holds the countdown while the pointer is over it', () => {
+    vi.useFakeTimers();
+    const onDismiss = vi.fn();
+    render(<CoachMark text="A tip" onDismiss={onDismiss} duration={1000} />);
+    const mark = screen.getByText('A tip').parentElement!;
+
+    act(() => void vi.advanceTimersByTime(400));
+    fireEvent.mouseEnter(mark);
+    act(() => void vi.advanceTimersByTime(5000));
+
+    expect(onDismiss).not.toHaveBeenCalled();
+    vi.useRealTimers();
+  });
+
+  it('resumes with only the remaining time, not a fresh countdown', () => {
+    vi.useFakeTimers();
+    const onDismiss = vi.fn();
+    render(<CoachMark text="A tip" onDismiss={onDismiss} duration={1000} />);
+    const mark = screen.getByText('A tip').parentElement!;
+
+    act(() => void vi.advanceTimersByTime(700));
+    fireEvent.mouseEnter(mark);
+    act(() => void vi.advanceTimersByTime(5000));
+    fireEvent.mouseLeave(mark);
+
+    // 300ms was left, so this is not yet enough.
+    act(() => void vi.advanceTimersByTime(299));
+    expect(onDismiss).not.toHaveBeenCalled();
+
+    act(() => void vi.advanceTimersByTime(1));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
+
+  it('survives repeated hovering without losing time', () => {
+    vi.useFakeTimers();
+    const onDismiss = vi.fn();
+    render(<CoachMark text="A tip" onDismiss={onDismiss} duration={1000} />);
+    const mark = screen.getByText('A tip').parentElement!;
+
+    for (let i = 0; i < 3; i++) {
+      act(() => void vi.advanceTimersByTime(200));
+      fireEvent.mouseEnter(mark);
+      act(() => void vi.advanceTimersByTime(1000));
+      fireEvent.mouseLeave(mark);
+    }
+
+    // 600ms of unhovered time has passed in total.
+    act(() => void vi.advanceTimersByTime(399));
+    expect(onDismiss).not.toHaveBeenCalled();
+
+    act(() => void vi.advanceTimersByTime(1));
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
   });
 });
