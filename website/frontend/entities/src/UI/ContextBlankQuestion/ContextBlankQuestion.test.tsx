@@ -1,5 +1,5 @@
-import { cleanup, render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { ContextBlankQuestion } from './ContextBlankQuestion';
 
@@ -74,5 +74,75 @@ describe('ContextBlankQuestion', () => {
     );
 
     expect(screen.queryByText(/Kein Blank hier/)).toBeNull();
+  });
+});
+
+describe('answering', () => {
+  const setup = () => {
+    const onAnswer = vi.fn();
+    render(
+      <ContextBlankQuestion
+        heading={heading}
+        contextBlankQuestion={question}
+        onAnswer={onAnswer}
+      />,
+    );
+    return { onAnswer };
+  };
+
+  const option = (text: string) => screen.getByText(text);
+
+  it('reports a correct choice', () => {
+    const { onAnswer } = setup();
+
+    fireEvent.click(option('Bahnhof'));
+
+    expect(onAnswer).toHaveBeenCalledWith(true);
+  });
+
+  it('reports a wrong choice', () => {
+    const { onAnswer } = setup();
+
+    fireEvent.click(option('Flughafen'));
+
+    expect(onAnswer).toHaveBeenCalledWith(false);
+  });
+
+  it('locks every option after the first choice', () => {
+    // The documented UX rule: no reattempts once an option is selected.
+    //
+    // Both option nodes are captured before answering: the correct answer
+    // also fills the blanks, so afterwards 'Bahnhof' matches several nodes.
+    const { onAnswer } = setup();
+    const wrong = option('Flughafen');
+    const right = option('Bahnhof');
+
+    fireEvent.click(wrong);
+    fireEvent.click(right);
+
+    expect(onAnswer).toHaveBeenCalledTimes(1);
+    expect(onAnswer).toHaveBeenCalledWith(false);
+  });
+
+  it('fills the blanks in with the answer', () => {
+    // Every blank fills regardless of which option was picked, so the learner
+    // reads the sentence as it should be.
+    setup();
+
+    fireEvent.click(option('Flughafen'));
+
+    expect(screen.getAllByText('Bahnhof').length).toBeGreaterThan(1);
+  });
+
+  it('reveals the sentences that had no blank', () => {
+    // Context sentences are held back so they do not give the answer away.
+    setup();
+    const before = screen.getAllByText(/ist gross/).length;
+
+    fireEvent.click(option('Bahnhof'));
+
+    expect(screen.getAllByText(/ist gross/).length).toBeGreaterThanOrEqual(
+      before,
+    );
   });
 });

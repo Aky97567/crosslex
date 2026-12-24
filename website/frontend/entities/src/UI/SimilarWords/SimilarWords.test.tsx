@@ -150,3 +150,66 @@ describe('palette', () => {
     expect(screen.getByText('Wohnung').style.color).not.toBe(sober);
   });
 });
+
+describe('the shared column width', () => {
+  it('widens every word to match the widest of them', () => {
+    // jsdom has no layout engine, so every element measures 0 wide and the
+    // "wider than the current max" branch never runs on its own. Measuring is
+    // the whole point of the effect: the words form a column, and a ragged
+    // one is what this prevents.
+    const widths: Record<string, number> = { Haus: 80, Wohnung: 140 };
+    const spy = vi
+      .spyOn(Element.prototype, 'getBoundingClientRect')
+      .mockImplementation(function (this: Element) {
+        // The measured spans carry the article too, so match on containment
+        // rather than on an exact word.
+        const text = this.textContent ?? '';
+        const key = Object.keys(widths).find(k => text.includes(k));
+        const w = key ? widths[key] : 0;
+        return {
+          width: w,
+          height: 0,
+          top: 0,
+          left: 0,
+          right: w,
+          bottom: 0,
+          x: 0,
+          y: 0,
+          toJSON: () => ({}),
+        } as DOMRect;
+      });
+
+    render(
+      <SimilarWords
+        heading={heading}
+        similarWords={[
+          {
+            word: 'Haus',
+            article: 'das',
+            translation: 'house',
+            similarityScore: 3,
+          },
+          {
+            word: 'Wohnung',
+            article: 'die',
+            translation: 'flat',
+            similarityScore: 4,
+          },
+        ]}
+      />,
+    );
+
+    // The widest measurement plus 16px of padding is applied to every word
+    // cell, so they line up as a column.
+    const sized = Array.from(
+      document.querySelectorAll<HTMLElement>('[style*="width"]'),
+    ).filter(el => el.style.width.endsWith('px'));
+
+    expect(sized.length).toBeGreaterThan(0);
+    // One cell per word at the widest measurement plus 16px of padding. The
+    // other inline widths in the tree belong to the strength indicators.
+    expect(sized.filter(el => el.style.width === '156px')).toHaveLength(2);
+
+    spy.mockRestore();
+  });
+});
