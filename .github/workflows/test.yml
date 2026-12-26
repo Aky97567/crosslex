@@ -148,7 +148,7 @@ jobs:
         # percentage swing that is a change in measurement, not in how
         # well the code is covered.
         if: always()
-        uses: getsentry/coverage-action@0.4.4
+        uses: getsentry/coverage-action@0.6.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           directory: website
